@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_request",
+  "revision_id": "r_bc1c7011ca83424e9604f0fac0cb00e1",
+  "parent_revision_id": "r_b4b120c843e34364851fcf8abd2f6c1b",
+  "selection_generation": 38,
+  "started_ns": 1794406105022462174,
+  "command": "run",
+  "label": "testata_arco2",
+  "model": {
+    "runtime": "build123d",
+    "params": null,
+    "validation_profile": "deliverable"
+  },
+  "legacy_baseline": "testata_arco",
+  "promotion_mode": "automatic",
+  "source": {
+    "name": "tasto.py",
+    "role": "source",
+    "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/source.py",
+    "sha256": "fef8c8792d6c7718e0816cd4bc7bf73fbfc3522667e3829012bb2f35cd5e6836",
+    "size_bytes": 18036
+  },
+  "content_sha256": "3da0a2d6532c1583bfbb810c5dd702c6419aa506054344b20dac7553f0568e5b"
+}

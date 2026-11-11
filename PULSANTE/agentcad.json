@@ -201,7 +201,49 @@
       "label": "specchiato",
       "status": "success",
       "path": "v33_specchiato/"
+    },
+    {
+      "version": 34,
+      "label": "testata_altezze",
+      "status": "success",
+      "path": "v34_testata_altezze/"
+    },
+    {
+      "version": 35,
+      "label": "testata_altezze2",
+      "status": "success",
+      "path": "v35_testata_altezze2/"
+    },
+    {
+      "version": 36,
+      "label": "testata_altezze3",
+      "status": "success",
+      "path": "v36_testata_altezze3/"
+    },
+    {
+      "version": 37,
+      "label": "testata_arco",
+      "status": "success",
+      "path": "v37_testata_arco/"
+    },
+    {
+      "version": 38,
+      "label": "testata_arco2",
+      "status": "success",
+      "path": "v38_testata_arco2/"
+    },
+    {
+      "version": 39,
+      "label": "linguette_49",
+      "status": "success",
+      "path": "v39_linguette_49/"
+    },
+    {
+      "version": 40,
+      "label": "linguette_49_orig",
+      "status": "success",
+      "path": "v40_linguette_49_orig/"
     }
   ],
-  "current": "specchiato"
+  "current": "linguette_49_orig"
 }

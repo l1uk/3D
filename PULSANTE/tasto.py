@@ -45,8 +45,14 @@ def plan_wire():
 
 # ---- Altezze del corpo (dallo schizzo, mm) ----
 # Il cielo e' una VOLTA bombata, non un piano inclinato. Quote agli angoli:
-z_FL = 6.84    # davanti-sinistra (bordo Y=0, X=0)
-z_FR = 10.08   # davanti-destra   (bordo Y=0, X=L)
+# Quote davanti tarate sullo schema del 2026-11-11 (reference/schema.png):
+# altezza da terra (punta dei piedini, gambe da clip_len=9) 15.61 al lato
+# corto basso e 18.71 a quello alto -> 6.61 e 9.71 sopra il bordo del guscio.
+# z_FR e' piu' alta di 9.71 perche' il raccordo della testata (R_testa) abbassa
+# la cima: tarata misurando la sagoma, il massimo risulta 18.71 da terra.
+# Lo schizzo vecchio dava 6.84 / 10.08. Le quote dietro restano quelle vecchie.
+z_FL = 6.61    # davanti-sinistra (bordo Y=0, X=0)
+z_FR = 10.07   # davanti-destra   (bordo Y=0, X=L), vedi sopra
 z_BR = 8.51    # dietro-destra    (bordo Y=H, X=L)
 z_BL = 5.3     # dietro-sinistra  (dallo schizzo lato sinistro ~4.9-5.9)
 
@@ -76,6 +82,24 @@ r_back    = 4.5    # raggio del raccordo ampio sul lato dietro (mm)
 crown     = 0.4    # bombatura della falda a meta' larghezza (mm)
 sporgenza = 0.3    # la sezione deborda dalla pianta, la pianta la rifila
 
+# Testata ALTA (X=L) arrotondata: nello schema laterale e nello schizzo vecchio
+# lo spigolo tetto/testata sul lato corto alto e' molto tondo, quello basso no.
+# Non uso il fillet di OCC (si propaga lungo tutto il contorno tangente): il
+# tetto cala con un arco di raggio R_testa negli ultimi R_testa mm in X.
+# Sul tratto dritto della testata e' un raccordo esatto; sugli angoli in
+# pianta (gia' arrotondati) il calo alla parete e' minore e sfuma da solo.
+R_testa = 4.0      # raggio del raccordo sulla testata alta (mm)
+
+def calo_testata(x, r=None):
+    """Quanto si abbassa il tetto alla stazione x per l'arco di raggio r
+    (centro a X = L - R_testa: archi concentrici per guscio e cavita')."""
+    r = R_testa if r is None else r
+    u = x - (L - R_testa)
+    if u <= 0:
+        return 0.0
+    u = min(u, r)
+    return r - sqrt(r * r - u * u)
+
 def larghezza(x):
     """Larghezza in Y del pezzo alla stazione x (lato dietro obliquo)."""
     return H_left + (H_right - H_left) * x / L
@@ -94,12 +118,17 @@ def quota_tetto(x, y):
     s = max(0.0, min(1.0, y / larghezza(x)))
     return zf + (zb - zf) * s + 4 * crown * s * (1 - s)
 
-def arco_trasversale(x):
+def arco_trasversale(x, r_calo=None):
     """Faccia-sezione nel piano YZ alla stazione x: fianco davanti, falda
     ad arco poco bombato che scende verso dietro, fianco dietro; poi i due
     spigoli alti raccordati (stretto davanti, ampio dietro). Tutti archi e
-    rette tangenti: niente ondulazioni da spline."""
+    rette tangenti: niente ondulazioni da spline.
+    r_calo: raggio dell'arco della testata (default R_testa; la cavita' usa
+    R_testa - top_thk, concentrico, cosi' il cielo resta spesso top_thk)."""
     zf, zb = quote_bordi(x)
+    c = calo_testata(x, r_calo)
+    zf, zb = zf - c, zb - c
+    rb = min(r_back, zb - 0.4)        # sulla testata il fianco dietro e' basso
     W = larghezza(x)
     y0, y1 = -sporgenza, W + sporgenza
     ym = 0.5 * (y0 + y1)
@@ -113,15 +142,20 @@ def arco_trasversale(x):
         vf = s.vertices().sort_by_distance(Vector(y0, zf, 0))[0]  # coord. locali
         fillet(vf, radius=r_front)
         vb = s.vertices().sort_by_distance(Vector(y1, zb, 0))[0]
-        fillet(vb, radius=r_back)
+        fillet(vb, radius=rb)
     return s.sketch
 
 # loft delle sezioni, poi intersezione col corpo base (silhouette in pianta)
-stazioni = [0.001] + [L * k / 8 for k in range(1, 8)] + [L - 0.001]
+# stazioni regolari + fitte nella testata alta, dove il tetto cala ad arco
+stazioni = sorted(set(
+    [0.001] + [L * k / 8 for k in range(1, 7)] +
+    [L - R_testa - 1.0] +
+    [L - R_testa * (1 - k / 8) for k in range(0, 8)] + [L - 0.001]))
 sezioni = [arco_trasversale(x) for x in stazioni]
 tetto = loft(sezioni)
 
 corpo = corpo & tetto
+
 
 # ---- Raccordo morbido dello spigolo tetto/fianco ----
 # Lo spigolo perimetrale in alto (dove la cupola incontra il fianco)
@@ -160,7 +194,7 @@ cav = extrude(cav_sk, amount=z_max + 5)
 # ha spessore costante. Rifaccio il loft delle sezioni traslate in -Z.
 cav_sezioni = []
 for x in stazioni:
-    sec = arco_trasversale(x)
+    sec = arco_trasversale(x, R_testa - top_thk)
     cav_sezioni.append(sec.moved(Location((0, 0, -top_thk))))
 cav_tetto = loft(cav_sezioni)
 cav = cav & cav_tetto
@@ -174,11 +208,12 @@ from math import cos, sin, pi
 #  Clip a scatto (4, agli angoli, orientate in diagonale)
 # =====================================================================
 clip_len    = 9.0    # lunghezza gamba sotto il guscio
-clip_w_top  = 4.3    # larghezza gamba all'attacco
+clip_w_top  = 4.9    # larghezza gamba all'attacco (PDF: 4,9 - prima letto 4,3)
 clip_w_bot  = 3.17   # larghezza gamba in punta
 clip_thk    = 2.12   # spessore gamba
 clip_depth  = 3.11   # profondita' totale gamba + dente
-hook_h      = 2.54   # altezza del dente
+hook_h      = 2.54   # altezza del dente (vista frontale)
+hook_face   = 1.18   # parete verticale del dente, sotto c'e' lo smusso dritto
 
 from math import asin
 def asin_ok(h, rr):
@@ -197,13 +232,15 @@ def clip_solid(r):
     centrata sulla direzione +X (= verso l'esterno dell'angolo)."""
     ri = r - clip_thk
     n = 8
-    pts = [(ri, clip_up), (r, clip_up), (r, -clip_len + hook_h),
-           (r + clip_hook_p, -clip_len + hook_h)]
-    # invito curvo: dalla punta del dente scende fino al filo gamba in fondo
-    for i in range(n - 1, -1, -1):
-        t = (pi / 2) * i / n
-        pts.append((r + clip_hook_p * sin(t), -clip_len + hook_h * (1 - cos(t))))
-    pts.append((ri, -clip_len))
+    # profilo dal PDF: gamba spessa clip_thk; dente che sporge clip_hook_p con
+    # parete verticale hook_face, poi smusso dritto fino al filo esterno della
+    # gamba in fondo (base piatta = 2,13 ~ clip_thk); dente alto hook_h in tutto.
+    pts = [(ri, clip_up), (r, clip_up),
+           (r, -clip_len + hook_h),                          # sottosquadro
+           (r + clip_hook_p, -clip_len + hook_h),
+           (r + clip_hook_p, -clip_len + hook_h - hook_face),  # parete verticale
+           (r, -clip_len),                                   # smusso dritto
+           (ri, -clip_len)]
     with BuildSketch(Plane.XZ) as s:
         with BuildLine():
             Polyline(*pts, close=True)
@@ -213,7 +250,8 @@ def clip_solid(r):
     # fascia rastremata (4.3 in alto -> 3.17 in fondo), lunga lungo +X
     with BuildSketch(Plane.YZ) as t:
         with BuildLine():
-            Polyline((-clip_w_top / 2, clip_up), (clip_w_top / 2, clip_up),
+            w_up = clip_w_top + (clip_w_top - clip_w_bot) * clip_up / clip_len
+            Polyline((-w_up / 2, clip_up), (w_up / 2, clip_up),
                      (clip_w_bot / 2, -clip_len), (-clip_w_bot / 2, -clip_len),
                      close=True)
         make_face()

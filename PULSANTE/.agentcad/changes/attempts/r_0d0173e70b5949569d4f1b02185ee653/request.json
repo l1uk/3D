@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_request",
+  "revision_id": "r_0d0173e70b5949569d4f1b02185ee653",
+  "parent_revision_id": "r_9ab84627e7bf4e6d81f2315644650523",
+  "selection_generation": 36,
+  "started_ns": 1794405754296313246,
+  "command": "run",
+  "label": "testata_altezze3",
+  "model": {
+    "runtime": "build123d",
+    "params": null,
+    "validation_profile": "deliverable"
+  },
+  "legacy_baseline": "testata_altezze2",
+  "promotion_mode": "automatic",
+  "source": {
+    "name": "tasto.py",
+    "role": "source",
+    "path": ".agentcad/changes/attempts/r_0d0173e70b5949569d4f1b02185ee653/source.py",
+    "sha256": "4089dc14534a1f9c4c3ce6cc9bdbfe51dad87bfb0269d51cfb72ef47fe94e8a8",
+    "size_bytes": 17777
+  },
+  "content_sha256": "65e4eae11d83302344287f8fe5854098aa5ab095e4213e2be844aa33bdf41f52"
+}

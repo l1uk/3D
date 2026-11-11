@@ -1,0 +1,53 @@
+{
+  "content_sha256": "8a23510234735f8453e87f3ceaf6182c3035edb9c575232a802921bef57e7035",
+  "deliverables": {
+    "cad": [
+      {
+        "name": "output.step",
+        "path": ".agentcad/changes/attempts/r_14d51b57bf174438b0f3740562b1a78e/geometry/output.step",
+        "role": "geometry",
+        "sha256": "65f5829bfb59e3cafe8cdb8430253410374492daac90737447c713556f7032e4",
+        "size_bytes": 1731777
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "name": "tasto.py",
+      "path": ".agentcad/changes/attempts/r_14d51b57bf174438b0f3740562b1a78e/source.py",
+      "role": "source",
+      "sha256": "b4dc031c971b5facf92d51c2014ea6acdb38b663fe34d0e58ade11cfccde55f1",
+      "size_bytes": 17611
+    },
+    {
+      "name": "output.step",
+      "path": ".agentcad/changes/attempts/r_14d51b57bf174438b0f3740562b1a78e/geometry/output.step",
+      "role": "geometry",
+      "sha256": "65f5829bfb59e3cafe8cdb8430253410374492daac90737447c713556f7032e4",
+      "size_bytes": 1731777
+    }
+  ],
+  "kind": "candidate",
+  "metadata": {
+    "command": "run",
+    "source_name": "tasto.py"
+  },
+  "model": {
+    "params": null,
+    "runtime": "build123d",
+    "validation_profile": "deliverable"
+  },
+  "model_fingerprint": "7b2cb7c8a45ac308e3a3b857bd478b3d8c1091c774cee8d546bf2a93fb331a1d",
+  "parent_revision_id": "r_d7d129a7f04f438ea3ed16ef6005d545",
+  "promotion_mode": "automatic",
+  "requested_change": "testata_altezze",
+  "revision_id": "r_14d51b57bf174438b0f3740562b1a78e",
+  "schema_version": 1,
+  "target_policies": {
+    "cad": {
+      "policy_id": "legacy-core-retention-deliverable",
+      "sha256": "71d0ff21d72a98eb190cd86958dc183e1589ce5178b716c3720e126220d12965",
+      "version": 1
+    }
+  }
+}

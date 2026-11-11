@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_request",
+  "revision_id": "r_62be8a64e8a74243ae186099c7d89c70",
+  "parent_revision_id": "r_17265cbafcad45bd8073e2ed62291a14",
+  "selection_generation": 40,
+  "started_ns": 1794406305433523584,
+  "command": "run",
+  "label": "linguette_49_orig",
+  "model": {
+    "runtime": "build123d",
+    "params": "specchiato=False",
+    "validation_profile": "deliverable"
+  },
+  "legacy_baseline": "linguette_49",
+  "promotion_mode": "automatic",
+  "source": {
+    "name": "tasto.py",
+    "role": "source",
+    "path": ".agentcad/changes/attempts/r_62be8a64e8a74243ae186099c7d89c70/source.py",
+    "sha256": "933f60eb1121bd88c43ec190c7dd8a9885c0895a2d4ff4dfc57f3d76fde8c654",
+    "size_bytes": 18451
+  },
+  "content_sha256": "7ef1fdc9695c468d879878797a00f1cbd01a5cd89acfea7bbcb44e148556c493"
+}

@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_outcome",
+  "core_sha256": "5eee15d44b0b88d060622233cf3efc8a68719766c233fe929989f75b73da37a6",
+  "response": {
+    "command": "run",
+    "status": "success",
+    "core": {
+      "status": "success",
+      "committed_at": "2026-11-11T14:08:38.009704+00:00"
+    },
+    "artifacts": {
+      "geometry_manifest": {
+        "status": "success"
+      },
+      "mesh_exports": {
+        "status": "skipped",
+        "message": "No optional mesh exports requested."
+      },
+      "renders": {
+        "status": "skipped",
+        "message": "No explicit renders requested."
+      },
+      "preview": {
+        "status": "success"
+      },
+      "parts_preview": {
+        "status": "success"
+      },
+      "viewer_glb": {
+        "status": "success"
+      },
+      "diff": {
+        "status": "success"
+      },
+      "viewer": {
+        "status": "success"
+      },
+      "browser": {
+        "status": "skipped",
+        "message": "Browser launch disabled with --no-view."
+      }
+    },
+    "runtime": "build123d",
+    "output_type": "single_part",
+    "version": 38,
+    "label": "testata_arco2",
+    "outputs": {
+      "step": "v38_testata_arco2/output.step",
+      "script": "v38_testata_arco2/script.py",
+      "geometry_manifest": "v38_testata_arco2/geometry_manifest.json"
+    },
+    "geometry_manifest": {
+      "path": "v38_testata_arco2/geometry_manifest.json",
+      "manifest_id": "740bd5e3837b2e787127feee15a3d87bd04421c2b88762c228533664e03b2002",
+      "version": 38,
+      "baseline_sha256": "d1c556c62492a66047603f1104857921d9728d9660009eda098e3b0f58e5352c",
+      "counts": {
+        "solids": 1,
+        "faces": 119,
+        "edges": 354,
+        "part_definitions": 1,
+        "assembly_definitions": 0,
+        "part_occurrences": 1,
+        "assembly_occurrences": 0
+      },
+      "recognition": {
+        "status": "not_available"
+      },
+      "root_occurrence_ids": [
+        "occurrence_v38_1"
+      ],
+      "root_occurrences_total": 1,
+      "sample_ids": {
+        "face": "face_v38_1",
+        "edge": "edge_v38_1"
+      },
+      "id_scope": "version_local",
+      "cross_version_correspondence": "not_available",
+      "lookup_example": "agentcad inspect v38_testata_arco2/output.step --id occurrence_v38_1",
+      "image_example": "agentcad inspect v38_testata_arco2/output.step --image"
+    },
+    "next_actions": [
+      "agentcad inspect v38_testata_arco2/output.step --report",
+      "agentcad inspect v38_testata_arco2/output.step --id occurrence_v38_1"
+    ],
+    "metrics": {
+      "bounding_box": {
+        "x": [
+          0.001,
+          38.919
+        ],
+        "y": [
+          -0.0,
+          23.3167
+        ],
+        "z": [
+          -9.0,
+          9.7266
+        ]
+      },
+      "dimensions": {
+        "x": 38.918,
+        "y": 23.3167,
+        "z": 18.7266
+      },
+      "volume": 2606.5184,
+      "surface_area": 3528.1321,
+      "center_of_mass": {
+        "x": 18.1026,
+        "y": 10.5199,
+        "z": 3.9651
+      },
+      "face_count": 119,
+      "edge_count": 354,
+      "is_valid": true,
+      "reliable": true
+    },
+    "validation": {
+      "profile": "deliverable",
+      "is_valid": true,
+      "first_failure": null,
+      "undetermined_layer": null,
+      "layers": {
+        "file_parse": {
+          "status": "pass",
+          "duration_ms": 0
+        },
+        "kernel_load": {
+          "status": "pass",
+          "duration_ms": 0
+        },
+        "brep_check": {
+          "status": "pass",
+          "errors": [],
+          "entities": [],
+          "entity_count": 0,
+          "evidence_truncated": false,
+          "duration_ms": 95
+        },
+        "shell_closure": {
+          "status": "pass",
+          "closed_shell_count": 1,
+          "open_shell_count": 0,
+          "loose_face_count": 0,
+          "loose_face_ids": [],
+          "free_edge_count": 0,
+          "free_edge_ids": [],
+          "free_edges": [],
+          "evidence_truncated": false,
+          "duration_ms": 1
+        },
+        "mesh_manifold": {
+          "deflection_mm": 0.049633,
+          "triangle_count": 5744,
+          "vertex_count": 2874,
+          "status": "pass",
+          "ladder_divisor": 1,
+          "requested_deflection_mm": 0.049633,
+          "worker": "in_process",
+          "duration_ms": 194
+        },
+        "structure": {
+          "status": "pass",
+          "solid_count": 1,
+          "shell_count": 1,
+          "face_count": 119,
+          "edge_count": 354,
+          "faces_outside_solids": 0,
+          "solids": [
+            {
+              "id": 1,
+              "volume": 2606.4879,
+              "bbox": {
+                "x": [
+                  0.001,
+                  38.919
+                ],
+                "y": [
+                  -0.0,
+                  23.3167
+                ],
+                "z": [
+                  -9.0,
+                  9.7266
+                ]
+              }
+            }
+          ],
+          "evidence_truncated": false,
+          "duration_ms": 412
+        },
+        "advisory": {
+          "status": "pass",
+          "min_face_area_mm2": 0.0227,
+          "max_tolerance_mm": 2e-06,
+          "flags": [],
+          "duration_ms": 181
+        }
+      },
+      "message": "The shape passed every deliverable validation layer.",
+      "repairs": [],
+      "worker": "subprocess",
+      "budget_s": 120.0,
+      "step_round_trip": {
+        "status": "pass",
+        "matches": true,
+        "before": {
+          "is_valid": true,
+          "solid_count": 1,
+          "layers": {
+            "brep_check": "pass",
+            "shell_closure": "pass",
+            "mesh_manifold": "pass",
+            "structure": "pass",
+            "advisory": "pass"
+          }
+        },
+        "after": {
+          "is_valid": true,
+          "solid_count": 1,
+          "layers": {
+            "brep_check": "pass",
+            "shell_closure": "pass",
+            "mesh_manifold": "pass",
+            "structure": "pass",
+            "advisory": "pass"
+          }
+        },
+        "differences": [],
+        "skipped_layers": [],
+        "skipped_reason": null,
+        "message": "STEP layer outcomes and solid count match the source."
+      }
+    },
+    "validation_profile": "deliverable",
+    "parts": [
+      {
+        "id": "part_0",
+        "id_source": "generated",
+        "part_of": null,
+        "metrics": {
+          "bounding_box": {
+            "x": [
+              0.001,
+              38.919
+            ],
+            "y": [
+              -0.0,
+              23.3167
+            ],
+            "z": [
+              -9.0,
+              9.7266
+            ]
+          },
+          "dimensions": {
+            "x": 38.918,
+            "y": 23.3167,
+            "z": 18.7266
+          },
+          "volume": 2606.5184,
+          "surface_area": 3528.1321,
+          "center_of_mass": {
+            "x": 18.1026,
+            "y": 10.5199,
+            "z": 3.9651
+          },
+          "face_count": 119,
+          "edge_count": 354,
+          "is_valid": true
+        },
+        "preview": "v38_testata_arco2/parts/part_0.png"
+      }
+    ],
+    "comparison_phases": {
+      "source_loading": {
+        "status": "success",
+        "duration_ms": 257
+      },
+      "comparison_rendering": {
+        "status": "success",
+        "duration_ms": 376
+      },
+      "projection_comparison": {
+        "status": "success",
+        "duration_ms": 295
+      },
+      "exact_3d_comparison": {
+        "status": "timeout",
+        "duration_ms": 30057,
+        "message": "Exact 3D comparison exceeded its 30s budget."
+      },
+      "approximate_3d_comparison": {
+        "status": "success",
+        "duration_ms": 5881
+      },
+      "difference_artifact_export": {
+        "status": "success",
+        "duration_ms": 2955
+      },
+      "viewer_generation": {
+        "status": "success",
+        "duration_ms": 15
+      }
+    },
+    "preview": "v38_testata_arco2/preview.png",
+    "diff": {
+      "against": "testata_arco",
+      "side_by_side": "v38_testata_arco2/diff_side.png",
+      "overlay": "v38_testata_arco2/diff_overlay.png",
+      "projection_comparison": {
+        "method": "four_view_image_mask",
+        "scope": "2d_projected_pixels",
+        "alignment": {
+          "mode": "bounding_box_center",
+          "rotation": "preserved",
+          "relative_scale": "preserved"
+        },
+        "score": {
+          "metric": "projection_intersection_over_union",
+          "value": 0.9971,
+          "classification": "high",
+          "aggregation": "foreground_union_pixel_weighted_across_views"
+        },
+        "meaning": "Visual silhouette overlap across four rendered viewpoints; not shared physical volume or model correctness.",
+        "limitations": [
+          "Does not establish shared 3D geometry.",
+          "Does not identify physical material additions or removals."
+        ],
+        "views": [
+          {
+            "view": "top",
+            "coincident_fraction_of_union": 1.0,
+            "reference_only_fraction_of_union": 0.0,
+            "candidate_only_fraction_of_union": 0.0
+          },
+          {
+            "view": "bottom",
+            "coincident_fraction_of_union": 1.0,
+            "reference_only_fraction_of_union": 0.0,
+            "candidate_only_fraction_of_union": 0.0
+          },
+          {
+            "view": "upper_iso",
+            "coincident_fraction_of_union": 0.9925,
+            "reference_only_fraction_of_union": 0.0054,
+            "candidate_only_fraction_of_union": 0.0022
+          },
+          {
+            "view": "lower_iso",
+            "coincident_fraction_of_union": 0.9924,
+            "reference_only_fraction_of_union": 0.005,
+            "candidate_only_fraction_of_union": 0.0026
+          }
+        ]
+      },
+      "comparison_3d": {
+        "method": "approximate_voxel_volume",
+        "accuracy": "approximate",
+        "status": "success",
+        "classification": "partial_shared_volume",
+        "alignment": {
+          "mode": "source_frame",
+          "transform_applied": false
+        },
+        "units": {
+          "length": "mm",
+          "volume": "mm^3"
+        },
+        "resolution_mm": 0.418119,
+        "grid": {
+          "dimensions": [
+            94,
+            57,
+            46
+          ],
+          "sampled_cells": 246468,
+          "max_sampled_cells": 250000,
+          "sampling": "voxel_center_occupancy",
+          "surface_tessellation_mm": 0.10453
+        },
+        "error_estimate": {
+          "method": "boundary_voxel_count",
+          "unit": "mm^3",
+          "absolute_volume": {
+            "reference_only": 41.6654,
+            "candidate_only": 31.4318,
+            "shared": 1305.9536,
+            "reference": 1308.4389,
+            "candidate": 1303.1759,
+            "union": 1305.6612
+          },
+          "is_strict_bound": false,
+          "interpretation": "These are heuristic absolute errors for the named volume measurements, not additional measured volumes. Zero for an empty sampled region is not proof that sub-resolution features are absent."
+        },
+        "volume_semantics": {
+          "measurement": "sampled_voxel_occupancy"
+        },
+        "volumes": {
+          "reference": 2679.0104,
+          "candidate": 2668.7768,
+          "shared": 2637.3451,
+          "reference_only": 41.6654,
+          "candidate_only": 31.4318,
+          "union": 2710.4422
+        },
+        "ratios": {
+          "volume_iou": 0.973,
+          "reference_coverage": 0.9844,
+          "candidate_coverage": 0.9882
+        },
+        "meaning": {
+          "shared": "Approximate volume occupied by both models.",
+          "reference_only": "Approximate volume occupied only by the reference.",
+          "candidate_only": "Approximate volume occupied only by the candidate."
+        },
+        "limitations": [
+          "Volumes come from voxel-center samples, not exact CAD Booleans.",
+          "Input surfaces are tessellated at the reported grid surface tolerance before occupancy classification.",
+          "The error estimate counts boundary voxels and is not a strict bound.",
+          "Features thinner than the reported resolution may be missed.",
+          "Requested resolution is coarsened when needed to keep the grid bounded.",
+          "Models were compared at the positions stored in their files; no alignment was applied."
+        ],
+        "exact_attempt": {
+          "method": "source_frame_boolean_volume",
+          "alignment": {
+            "mode": "source_frame",
+            "transform_applied": false
+          },
+          "units": {
+            "length": "mm",
+            "volume": "mm^3"
+          },
+          "tolerance": {
+            "linear": 1e-07,
+            "unit": "mm"
+          },
+          "status": "timeout",
+          "reason": {
+            "code": "exact_comparison_timeout",
+            "message": "Exact 3D comparison exceeded its 30s budget."
+          },
+          "suggestion": "Retry the same saved-model `agentcad diff` with a larger AGENTCAD_DIFF_TIMEOUT_S; do not rerun the CAD build or import.",
+          "timeout_s": 30.0
+        }
+      },
+      "volume_glb": "v38_testata_arco2/diff_volume.glb",
+      "volume_png": "v38_testata_arco2/diff_volume.png"
+    },
+    "viewer": "v38_testata_arco2/viewer.html",
+    "viewer_glb": "v38_testata_arco2/output.glb",
+    "viewer_opened": false,
+    "hint": "Review v38_testata_arco2/viewer.html in the browser \u2014 A is the previous run, B is this run, with side-by-side and overlay ready.",
+    "timings": {
+      "validation_ms": 38,
+      "script_exec_ms": 9204,
+      "metrics_ms": 797,
+      "source_validation_ms": 985,
+      "export_write_ms": 87,
+      "reload_ms": 780,
+      "delivered_validation_ms": 883,
+      "export_step_ms": 2968,
+      "geometry_manifest_ms": 1583,
+      "preview_ms": 250,
+      "parts_preview_ms": 88,
+      "export_viewer_glb_ms": 135,
+      "source_loading_ms": 257,
+      "comparison_rendering_ms": 376,
+      "projection_comparison_ms": 295,
+      "exact_3d_comparison_ms": 30057,
+      "approximate_3d_comparison_ms": 5881,
+      "difference_artifact_export_ms": 2955,
+      "viewer_generation_ms": 15,
+      "total_ms": 55068
+    },
+    "completed_phases": [
+      "validation",
+      "script_exec",
+      "metrics",
+      "export_step",
+      "geometry_manifest",
+      "preview",
+      "parts_preview",
+      "export_viewer_glb",
+      "source_loading",
+      "comparison_rendering",
+      "projection_comparison",
+      "exact_3d_comparison",
+      "approximate_3d_comparison",
+      "difference_artifact_export",
+      "viewer_generation"
+    ],
+    "phase_timings": {
+      "validation_ms": 38,
+      "script_exec_ms": 9204,
+      "metrics_ms": 797,
+      "source_validation_ms": 985,
+      "export_write_ms": 87,
+      "reload_ms": 780,
+      "delivered_validation_ms": 883,
+      "export_step_ms": 2968,
+      "geometry_manifest_ms": 1583,
+      "preview_ms": 250,
+      "parts_preview_ms": 88,
+      "export_viewer_glb_ms": 135,
+      "source_loading_ms": 257,
+      "comparison_rendering_ms": 376,
+      "projection_comparison_ms": 295,
+      "exact_3d_comparison_ms": 30057,
+      "approximate_3d_comparison_ms": 5881,
+      "difference_artifact_export_ms": 2955,
+      "viewer_generation_ms": 15,
+      "total_ms": 55068
+    },
+    "runtime_source": "project",
+    "artifact_created": true
+  },
+  "artifacts": [
+    {
+      "name": "outputs.geometry_manifest",
+      "role": "input",
+      "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/artifacts/bb399d79d498a4c65e7a.json",
+      "sha256": "1607916afac6195701ce251e89d847ca09ac9b42efa333fed95e8f52a5ba9bd7",
+      "size_bytes": 246867
+    },
+    {
+      "name": "preview",
+      "role": "input",
+      "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/artifacts/befe57b11d9b7b59b5a5.png",
+      "sha256": "587cf088019def863a0bc9bce59c71c6e93f99a0e1c86b653dbf46b99788b813",
+      "size_bytes": 113485
+    },
+    {
+      "name": "viewer",
+      "role": "input",
+      "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/artifacts/be28a16b2b629a719225.html",
+      "sha256": "4c823d4a35845c2912525512f8cf77452f75f646aee568f8af6c1b5eae6738c8",
+      "size_bytes": 1174529
+    },
+    {
+      "name": "viewer_glb",
+      "role": "input",
+      "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/artifacts/05a3256aab6762b1b451.glb",
+      "sha256": "dca835732c78654a9b5a7d1fa84dcb4e57e09dfcf7e418f4ced3f904e7859fa8",
+      "size_bytes": 164724
+    },
+    {
+      "name": "parts.0.preview",
+      "role": "input",
+      "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/artifacts/2b2ba2a0864be977372d.png",
+      "sha256": "9cce2959d31be0e4c084dd5cbb9e31d3ccb3f7dfdcfb5eaf88994a20c8783674",
+      "size_bytes": 68893
+    },
+    {
+      "name": "diff.side_by_side",
+      "role": "input",
+      "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/artifacts/120ef88d6633b227023d.png",
+      "sha256": "f0e23739d06065818b1da3f93c9494dbb7c916f7d08cbaa81c9721fbd47ea0dc",
+      "size_bytes": 219582
+    },
+    {
+      "name": "diff.overlay",
+      "role": "input",
+      "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/artifacts/af3b36b8e95605a1c50b.png",
+      "sha256": "0348f0536a9128e916e80d5f818712f76e9798ad3eaa7d9abf69659d2c503f2a",
+      "size_bytes": 68366
+    },
+    {
+      "name": "diff.volume_glb",
+      "role": "input",
+      "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/artifacts/479073ad1e48b7bafbad.glb",
+      "sha256": "9de58231ca83b348dbfbabf2df2f052ff982e2938f2b5b1ed82c4ae0877cede5",
+      "size_bytes": 3725852
+    },
+    {
+      "name": "diff.volume_png",
+      "role": "input",
+      "path": ".agentcad/changes/attempts/r_bc1c7011ca83424e9604f0fac0cb00e1/artifacts/478b6667e0c8fa07936b.png",
+      "sha256": "a61386f9f560e307904fe6883b2b429a4d1e02acdd44cbc55add01277dde1e85",
+      "size_bytes": 44178
+    }
+  ],
+  "unavailable_artifacts": [],
+  "content_sha256": "0d5fba44d11c39d3b1e07956a0483d7dfbffcf33a72b7653bf0f736b02b098b2"
+}
