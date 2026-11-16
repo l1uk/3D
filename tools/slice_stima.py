@@ -208,7 +208,14 @@ def affetta(stl, impost, gcode_out=None, densita=DENSITA_PLA):
         args = [str(ENGINE), "slice", "-j", str(DEF_DIR / "fdmprinter.def.json")]
         for k, v in impost.items():
             args += ["-s", f"{k}={formatta(v)}"]
-        args += ["-e0", "-l", str(stl), "-o", out]
+        # Le impostazioni dell'estrusore (es. material_diameter, 2.85 di default in fdmextruder)
+        # vanno ripetute dopo -e0: passate solo a livello globale il motore usa il default
+        # dell'estrusore e sotto-estrude di (1.75/2.85)^2.
+        args += ["-e0"]
+        for k in carica_catena(ESTRUSORE, [EXT_DIR, DEF_DIR])[0]:
+            if k in impost:
+                args += ["-s", f"{k}={formatta(impost[k])}"]
+        args += ["-l", str(stl), "-o", out]
         env = dict(os.environ, CURA_ENGINE_SEARCH_PATH=f"{DEF_DIR}:{EXT_DIR}")
         p = subprocess.run(args, capture_output=True, text=True, env=env)
         if p.returncode != 0 or not os.path.exists(out):
