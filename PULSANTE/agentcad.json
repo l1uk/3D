@@ -243,7 +243,49 @@
       "label": "linguette_49_orig",
       "status": "success",
       "path": "v40_linguette_49_orig/"
+    },
+    {
+      "version": 41,
+      "label": "pianta_parallelogramma",
+      "status": "success",
+      "path": "v41_pianta_parallelogramma/"
+    },
+    {
+      "version": 42,
+      "label": "pianta_parallelogramma2",
+      "status": "success",
+      "path": "v42_pianta_parallelogramma2/"
+    },
+    {
+      "version": 43,
+      "label": "fossette_foto",
+      "status": "success",
+      "path": "v43_fossette_foto/"
+    },
+    {
+      "version": 44,
+      "label": "fossette_foto_orig",
+      "status": "success",
+      "path": "v44_fossette_foto_orig/"
+    },
+    {
+      "version": 45,
+      "label": "parallelogramma",
+      "status": "success",
+      "path": "v45_parallelogramma/"
+    },
+    {
+      "version": 46,
+      "label": "parallelogramma2",
+      "status": "success",
+      "path": "v46_parallelogramma2/"
+    },
+    {
+      "version": 47,
+      "label": "parallelogramma2_orig",
+      "status": "success",
+      "path": "v47_parallelogramma2_orig/"
     }
   ],
-  "current": "linguette_49_orig"
+  "current": "parallelogramma2_orig"
 }

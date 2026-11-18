@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_request",
+  "revision_id": "r_cdefdadd1cf84cd6981bb203bdedaec1",
+  "parent_revision_id": "r_62be8a64e8a74243ae186099c7d89c70",
+  "selection_generation": 41,
+  "started_ns": 1795020950231425910,
+  "command": "run",
+  "label": "pianta_parallelogramma",
+  "model": {
+    "runtime": "build123d",
+    "params": null,
+    "validation_profile": "deliverable"
+  },
+  "legacy_baseline": "linguette_49_orig",
+  "promotion_mode": "automatic",
+  "source": {
+    "name": "tasto.py",
+    "role": "source",
+    "path": ".agentcad/changes/attempts/r_cdefdadd1cf84cd6981bb203bdedaec1/source.py",
+    "sha256": "c1bd0b1204c43a1553b5443594b1cebcbf9869ffcc5e294dc940bb3b8ee1dd14",
+    "size_bytes": 18883
+  },
+  "content_sha256": "8b1b80d4921a0f2379cd55960342031394ada7d2b31cc79a75762bf19c8e0208"
+}

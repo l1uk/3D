@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_core",
+  "candidate_sha256": "14f4b52e880d7b25d287600d044737bb500c02feca69a7933c56794faca9f5bf",
+  "receipt_sha256": "d883ac804b5337608e7b246f2f849bf5ab00d9f5126e25f73a08e918aadd8b1d",
+  "policy_sha256": "71d0ff21d72a98eb190cd86958dc183e1589ce5178b716c3720e126220d12965",
+  "response": {
+    "command": "run",
+    "status": "success",
+    "core": {
+      "status": "success",
+      "committed_at": "2026-11-18T16:58:08.056802+00:00"
+    },
+    "version": 42,
+    "label": "pianta_parallelogramma2",
+    "runtime": "build123d",
+    "runtime_source": "project",
+    "output_type": "single_part",
+    "created": "2026-11-18T16:58:08.056802+00:00",
+    "script": "v42_pianta_parallelogramma2/script.py",
+    "outputs": {
+      "step": "v42_pianta_parallelogramma2/output.step",
+      "script": "v42_pianta_parallelogramma2/script.py"
+    },
+    "metrics": {
+      "bounding_box": {
+        "x": [
+          -0.4333,
+          39.2208
+        ],
+        "y": [
+          -0.3008,
+          24.0938
+        ],
+        "z": [
+          -9.0,
+          9.7243
+        ]
+      },
+      "dimensions": {
+        "x": 39.6542,
+        "y": 24.3947,
+        "z": 18.7243
+      },
+      "volume": 2631.2614,
+      "surface_area": 3558.473,
+      "center_of_mass": {
+        "x": 18.0262,
+        "y": 10.5682,
+        "z": 3.8649
+      },
+      "face_count": 99,
+      "edge_count": 294,
+      "is_valid": true,
+      "reliable": true
+    },
+    "validation": {
+      "profile": "deliverable",
+      "is_valid": true,
+      "first_failure": null,
+      "undetermined_layer": null,
+      "layers": {
+        "file_parse": {
+          "status": "pass",
+          "duration_ms": 0
+        },
+        "kernel_load": {
+          "status": "pass",
+          "duration_ms": 0
+        },
+        "brep_check": {
+          "status": "pass",
+          "errors": [],
+          "entities": [],
+          "entity_count": 0,
+          "evidence_truncated": false,
+          "duration_ms": 142
+        },
+        "shell_closure": {
+          "status": "pass",
+          "closed_shell_count": 1,
+          "open_shell_count": 0,
+          "loose_face_count": 0,
+          "loose_face_ids": [],
+          "free_edge_count": 0,
+          "free_edge_ids": [],
+          "free_edges": [],
+          "evidence_truncated": false,
+          "duration_ms": 1
+        },
+        "mesh_manifold": {
+          "deflection_mm": 0.050301,
+          "triangle_count": 5360,
+          "vertex_count": 2682,
+          "status": "pass",
+          "ladder_divisor": 1,
+          "requested_deflection_mm": 0.050301,
+          "worker": "in_process",
+          "duration_ms": 359
+        },
+        "structure": {
+          "status": "pass",
+          "solid_count": 1,
+          "shell_count": 1,
+          "face_count": 99,
+          "edge_count": 294,
+          "faces_outside_solids": 0,
+          "solids": [
+            {
+              "id": 1,
+              "volume": 2631.2523,
+              "bbox": {
+                "x": [
+                  -0.4333,
+                  39.2208
+                ],
+                "y": [
+                  -0.3008,
+                  24.0938
+                ],
+                "z": [
+                  -9.0,
+                  9.7243
+                ]
+              }
+            }
+          ],
+          "evidence_truncated": false,
+          "duration_ms": 812
+        },
+        "advisory": {
+          "status": "pass",
+          "min_face_area_mm2": 0.0227,
+          "max_tolerance_mm": 2e-06,
+          "flags": [],
+          "duration_ms": 375
+        }
+      },
+      "message": "The shape passed every deliverable validation layer.",
+      "repairs": [],
+      "worker": "subprocess",
+      "budget_s": 120.0,
+      "step_round_trip": {
+        "status": "pass",
+        "matches": true,
+        "before": {
+          "is_valid": true,
+          "solid_count": 1,
+          "layers": {
+            "brep_check": "pass",
+            "shell_closure": "pass",
+            "mesh_manifold": "pass",
+            "structure": "pass",
+            "advisory": "pass"
+          }
+        },
+        "after": {
+          "is_valid": true,
+          "solid_count": 1,
+          "layers": {
+            "brep_check": "pass",
+            "shell_closure": "pass",
+            "mesh_manifold": "pass",
+            "structure": "pass",
+            "advisory": "pass"
+          }
+        },
+        "differences": [],
+        "skipped_layers": [],
+        "skipped_reason": null,
+        "message": "STEP layer outcomes and solid count match the source."
+      }
+    },
+    "validation_profile": "deliverable",
+    "artifacts": {
+      "geometry_manifest": {
+        "status": "pending"
+      },
+      "mesh_exports": {
+        "status": "skipped",
+        "message": "No optional mesh exports requested."
+      },
+      "renders": {
+        "status": "skipped",
+        "message": "No explicit renders requested."
+      },
+      "preview": {
+        "status": "pending"
+      },
+      "parts_preview": {
+        "status": "pending"
+      },
+      "viewer_glb": {
+        "status": "pending"
+      },
+      "diff": {
+        "status": "pending"
+      },
+      "viewer": {
+        "status": "pending"
+      },
+      "browser": {
+        "status": "skipped",
+        "message": "Browser launch disabled with --no-view."
+      }
+    },
+    "completed_phases": [
+      "validation",
+      "script_exec",
+      "metrics",
+      "export_step"
+    ],
+    "phase_timings": {
+      "validation_ms": 64,
+      "script_exec_ms": 12173,
+      "metrics_ms": 1225,
+      "source_validation_ms": 1739,
+      "export_write_ms": 131,
+      "reload_ms": 1329,
+      "delivered_validation_ms": 1690,
+      "export_step_ms": 5191
+    },
+    "parts": [
+      {
+        "id": "part_0",
+        "id_source": "generated",
+        "part_of": null,
+        "metrics": {
+          "bounding_box": {
+            "x": [
+              -0.4333,
+              39.2208
+            ],
+            "y": [
+              -0.3008,
+              24.0938
+            ],
+            "z": [
+              -9.0,
+              9.7243
+            ]
+          },
+          "dimensions": {
+            "x": 39.6542,
+            "y": 24.3947,
+            "z": 18.7243
+          },
+          "volume": 2631.2614,
+          "surface_area": 3558.473,
+          "center_of_mass": {
+            "x": 18.0262,
+            "y": 10.5682,
+            "z": 3.8649
+          },
+          "face_count": 99,
+          "edge_count": 294,
+          "is_valid": true
+        }
+      }
+    ],
+    "comparison_phases": {
+      "source_loading": {
+        "status": "pending"
+      },
+      "comparison_rendering": {
+        "status": "pending"
+      },
+      "projection_comparison": {
+        "status": "pending"
+      },
+      "exact_3d_comparison": {
+        "status": "pending"
+      },
+      "approximate_3d_comparison": {
+        "status": "pending"
+      },
+      "difference_artifact_export": {
+        "status": "pending"
+      },
+      "viewer_generation": {
+        "status": "pending"
+      }
+    }
+  },
+  "content_sha256": "6973c2ee54f7d5f6e6a900d30af90bfdb84021b59dde65026c765cb056956b16"
+}

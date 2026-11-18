@@ -1,0 +1,94 @@
+{
+  "artifacts": [
+    {
+      "name": "output.step",
+      "path": ".agentcad/changes/attempts/r_9b5d7023e5f94d6fa8afa9f7892a5cd2/geometry/output.step",
+      "role": "geometry",
+      "sha256": "9344a145b87dcd33f2265d9002b342e33b53ad6297bbe3e4c2c7149862a30b98",
+      "size_bytes": 1312882
+    }
+  ],
+  "blockers": [],
+  "candidate": {
+    "content_sha256": "12f7c429fe5dd2da004c2c80945762031eab121ee70d6a8858e2b725627b2e75",
+    "model_fingerprint": "c2e9637cb4639e4c5428e6b598110bffed25842ee25df02d0f679d7cddf91390",
+    "revision_id": "r_9b5d7023e5f94d6fa8afa9f7892a5cd2"
+  },
+  "candidate_retained": true,
+  "checks": [
+    {
+      "actions": [],
+      "candidate": {
+        "content_sha256": "12f7c429fe5dd2da004c2c80945762031eab121ee70d6a8858e2b725627b2e75",
+        "model_fingerprint": "c2e9637cb4639e4c5428e6b598110bffed25842ee25df02d0f679d7cddf91390",
+        "revision_id": "r_9b5d7023e5f94d6fa8afa9f7892a5cd2"
+      },
+      "check_id": "execution",
+      "content_sha256": "be60a7ff25303cba2ae5bede733e1bfc86fe6d9b1c5a6b3cfd2958b3bd8f8653",
+      "definition_sha256": "ff406cf73c3214a27d078c5662abd9c4e7cbebae01630a314e123078f43ae478",
+      "definition_version": 1,
+      "evidence": [
+        {
+          "artifact": ".agentcad/changes/attempts/r_9b5d7023e5f94d6fa8afa9f7892a5cd2/core.json"
+        }
+      ],
+      "kind": "check_result",
+      "observed": "success",
+      "policy": {
+        "policy_id": "legacy-core-retention-deliverable",
+        "sha256": "71d0ff21d72a98eb190cd86958dc183e1589ce5178b716c3720e126220d12965",
+        "version": 1
+      },
+      "schema_version": 1,
+      "settings": {
+        "validation_profile": "deliverable"
+      },
+      "state": "pass",
+      "target_id": "cad"
+    },
+    {
+      "actions": [],
+      "candidate": {
+        "content_sha256": "12f7c429fe5dd2da004c2c80945762031eab121ee70d6a8858e2b725627b2e75",
+        "model_fingerprint": "c2e9637cb4639e4c5428e6b598110bffed25842ee25df02d0f679d7cddf91390",
+        "revision_id": "r_9b5d7023e5f94d6fa8afa9f7892a5cd2"
+      },
+      "check_id": "written_geometry",
+      "content_sha256": "4edf34b8405523e1722a473e45606b777342987318a5de9071b926e6ea7b1b40",
+      "definition_sha256": "ac0e3e21c2a3fb095abdadd1412d3ef0e0a210a6707863197a70e0c51e3e123d",
+      "definition_version": 1,
+      "evidence": [
+        {
+          "artifact": ".agentcad/changes/attempts/r_9b5d7023e5f94d6fa8afa9f7892a5cd2/core.json"
+        }
+      ],
+      "kind": "check_result",
+      "observed": true,
+      "policy": {
+        "policy_id": "legacy-core-retention-deliverable",
+        "sha256": "71d0ff21d72a98eb190cd86958dc183e1589ce5178b716c3720e126220d12965",
+        "version": 1
+      },
+      "schema_version": 1,
+      "settings": {
+        "validation_profile": "deliverable"
+      },
+      "state": "pass",
+      "target_id": "cad"
+    }
+  ],
+  "content_sha256": "a3bf81bbcb74a3eb3d319c07bf7d751f3f2c91cc00d5b34c071e15ef56c6c4fd",
+  "kind": "change_receipt",
+  "policy": {
+    "policy_id": "legacy-core-retention-deliverable",
+    "sha256": "71d0ff21d72a98eb190cd86958dc183e1589ce5178b716c3720e126220d12965",
+    "version": 1
+  },
+  "promoted_revision_id": null,
+  "promotion_ready": true,
+  "review_states": {},
+  "schema_version": 1,
+  "target_id": "cad",
+  "validation_state": "valid",
+  "warnings": []
+}

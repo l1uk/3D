@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_request",
+  "revision_id": "r_d6530f183b84496095bad0bd191f0bfe",
+  "parent_revision_id": "r_f8d982e2991c4b1bb686e45f28856dd4",
+  "selection_generation": 44,
+  "started_ns": 1795021305519367919,
+  "command": "run",
+  "label": "fossette_foto_orig",
+  "model": {
+    "runtime": "build123d",
+    "params": "specchiato=False",
+    "validation_profile": "deliverable"
+  },
+  "legacy_baseline": "fossette_foto",
+  "promotion_mode": "automatic",
+  "source": {
+    "name": "tasto.py",
+    "role": "source",
+    "path": ".agentcad/changes/attempts/r_d6530f183b84496095bad0bd191f0bfe/source.py",
+    "sha256": "d4a02f7533ec9e45ed76d284f9e77c929a1a72f1a63f025007a8cd5203ba7ca5",
+    "size_bytes": 19287
+  },
+  "content_sha256": "75c72e670972bedc603f7c4e63bfe0e3fc863106353d7aa77397fb19d7dd45da"
+}

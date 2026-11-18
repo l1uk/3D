@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_request",
+  "revision_id": "r_481c85a68dbe48e7aee586a9be96afe0",
+  "parent_revision_id": "r_d6530f183b84496095bad0bd191f0bfe",
+  "selection_generation": 45,
+  "started_ns": 1795021866439976185,
+  "command": "run",
+  "label": "parallelogramma",
+  "model": {
+    "runtime": "build123d",
+    "params": null,
+    "validation_profile": "deliverable"
+  },
+  "legacy_baseline": "fossette_foto_orig",
+  "promotion_mode": "automatic",
+  "source": {
+    "name": "tasto.py",
+    "role": "source",
+    "path": ".agentcad/changes/attempts/r_481c85a68dbe48e7aee586a9be96afe0/source.py",
+    "sha256": "29ba87be1f6a56f8b1504ddfecf69dc80d2bde30734ad3d5c1d8dc5425ecc90d",
+    "size_bytes": 20429
+  },
+  "content_sha256": "b33fbfba94879a3648c325566b18e4bfab9ea7976a1396794d26f5a15498b9af"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_request",
+  "revision_id": "r_9b5d7023e5f94d6fa8afa9f7892a5cd2",
+  "parent_revision_id": "r_7e40678b2b2b48ce960120fcdce3e32e",
+  "selection_generation": 47,
+  "started_ns": 1795022147564130805,
+  "command": "run",
+  "label": "parallelogramma2_orig",
+  "model": {
+    "runtime": "build123d",
+    "params": "specchiato=False",
+    "validation_profile": "deliverable"
+  },
+  "legacy_baseline": "parallelogramma2",
+  "promotion_mode": "automatic",
+  "source": {
+    "name": "tasto.py",
+    "role": "source",
+    "path": ".agentcad/changes/attempts/r_9b5d7023e5f94d6fa8afa9f7892a5cd2/source.py",
+    "sha256": "8e5b59fd095d21ba3028b3b59db3b9b926a8b5ce0efc1646f1b910bfbf698fef",
+    "size_bytes": 20469
+  },
+  "content_sha256": "f3fed19e0890afe090af3be839fe66eea7dc332835bf9d12ad8abd5d5c86c567"
+}

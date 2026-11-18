@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "attempt_request",
+  "revision_id": "r_f8d982e2991c4b1bb686e45f28856dd4",
+  "parent_revision_id": "r_a30e8511ce6e4af8a657afb907546d61",
+  "selection_generation": 43,
+  "started_ns": 1795021213476230794,
+  "command": "run",
+  "label": "fossette_foto",
+  "model": {
+    "runtime": "build123d",
+    "params": null,
+    "validation_profile": "deliverable"
+  },
+  "legacy_baseline": "pianta_parallelogramma2",
+  "promotion_mode": "automatic",
+  "source": {
+    "name": "tasto.py",
+    "role": "source",
+    "path": ".agentcad/changes/attempts/r_f8d982e2991c4b1bb686e45f28856dd4/source.py",
+    "sha256": "d4a02f7533ec9e45ed76d284f9e77c929a1a72f1a63f025007a8cd5203ba7ca5",
+    "size_bytes": 19287
+  },
+  "content_sha256": "cd20568da215ea2aca2c521d879a4447c17687d90455a71d772c4b4fc5eea794"
+}
