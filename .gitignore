@@ -9,3 +9,8 @@ tools/portfolio/output/
 
 # STL generati del corpo revolver (artefatto di build)
 GUN/corpo/stl/
+# BOMBONIERA: stati di lavoro e versioni intermedie di agentcad (si rigenerano con agentcad run)
+BOMBONIERA/.agentcad/
+BOMBONIERA/v1_assemblato_telefono/
+BOMBONIERA/archivio/ferro_v8/.agentcad/
+BOMBONIERA/archivio/ferro_v8/v[0-9]*/

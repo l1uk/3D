@@ -1,0 +1,8 @@
+{
+ "profile": "../../tools/slicing/profili/pla.json",
+ "global": {},
+ "meshes": [
+  { "file": "../reference/v7_openscad/stl/test/test_giunti_ugello04.stl" }
+ ],
+ "output": "../gcode/test_giunti_pla.gcode"
+}

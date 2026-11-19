@@ -29,12 +29,12 @@ progetti:
     tag: [decorativo, art-nouveau, modulare, incastri]
     materiale: PLA
     ugello: "0.4 / 0.2 per i Manneken"
-    copertina: BOMBONIERA/render_v7/2_vuota.png
+    copertina: BOMBONIERA/reference/v7_openscad/render_v7/2_vuota.png
     immagini:
-      - { src: BOMBONIERA/render_v7/1_con_telefono.png, didascalia: "Con il telefono appoggiato" }
-      - { src: BOMBONIERA/render_v7/5_fermo.png, didascalia: "I Manneken Pis fanno da fermo" }
-      - { src: BOMBONIERA/render_v7/6_manneken_pezzo.png, didascalia: "Coppia di Manneken (ugello 0.2)" }
-      - { src: BOMBONIERA/render_v7/piatti/panchina_x1.png, didascalia: "Una panchina intera su un piatto" }
+      - { src: BOMBONIERA/reference/v7_openscad/render_v7/1_con_telefono.png, didascalia: "Con il telefono appoggiato" }
+      - { src: BOMBONIERA/reference/v7_openscad/render_v7/5_fermo.png, didascalia: "I Manneken Pis fanno da fermo" }
+      - { src: BOMBONIERA/reference/v7_openscad/render_v7/6_manneken_pezzo.png, didascalia: "Coppia di Manneken (ugello 0.2)" }
+      - { src: BOMBONIERA/reference/v7_openscad/render_v7/piatti/panchina_x1.png, didascalia: "Una panchina intera su un piatto" }
     metriche:
       ingombro_mm: "142 × 98 × 105"
       massa_g: "47"                 # 45.9 g panchina + 0.9 g Manneken
