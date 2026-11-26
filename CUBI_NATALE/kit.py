@@ -1,0 +1,345 @@
+# =====================================================================
+#  CUBI_NATALE  —  kit di costruzione a cubi "voxel" con meccanismi
+#  Regalo di Natale 2026 (cugino, 12 anni). Modello build123d parametrico.
+#
+#  SISTEMA (griglia P = 15 mm, spessore unico SPESS = 5 mm):
+#    - Tutti i pezzi strutturali hanno lo STESSO spessore SPESS dove passa
+#      un perno: parete dei cubi, listelli, piastre.
+#    - PERNI a scatto lunghi 2 × SPESS: uniscono sempre DUE pezzi, restano a
+#      filo e le creste scattano sulla faccia lontana di ciascuno (nella
+#      svasatura dei listelli o nella cavità dei cubi). Non c'è un lato giusto.
+#    - CUBI cavi (parete SPESS, foro su ogni faccia): i perni non sporgono
+#      nella cavità, quindi si usano tutte e 6 le facce insieme.
+#    - LISTELLI e PIASTRE pieni, spessi SPESS, svasati su entrambe le facce:
+#      reversibili. Listello = piastra di 1 × n celle.
+#    - ASSI a doppio piatto (D = 4,8, piatti a 3,8): girano liberi nei fori,
+#      bloccano in rotazione ingranaggi, manovella, rocchetto.
+#    - INGRANAGGI modulo 1,5: z1 + z2 = 20 * n  ->  interasse n * P.
+#      10+30 a 2 celle (rapporto 1:3), 20+20 a 2 celle (1:1).
+#      Correzione di dentatura +X_CORR sul 10 denti (evita il sottotaglio),
+#      -X_CORR sul 30: la somma è 0, quindi l'interasse resta 30 mm.
+#
+#  Riferimento: ogni pezzo è modellato già nell'orientamento di stampa,
+#    Z = 0 faccia sul piatto. X, Y nel piano del piatto.
+#
+#  parte = "piatto_test" | "cubo" | "trave3" | "perno" | "asse" |
+#          "ingr10" | "ingr30" | "manovella" | "rocchetto" |
+#          "listello" (N_FORI) | "piastra" (NX × NY) | "gancio" | "cucchiaio"
+# =====================================================================
+from math import pi, cos, sin, tan, acos, sqrt
+
+# ---- Parametri ----
+parte = "piatto_test"
+
+P = 15.0          # passo della griglia = lato del cubo (mm)
+SPESS = 5.0       # spessore unico: parete dei cubi, listelli, piastre (mm)
+PARETE = SPESS
+SVASO_D = 6.4     # svasatura dei fori su listelli e piastre (sede della cresta)
+SVASO_H = 0.8
+D_FORO = 5.2      # foro dei blocchi (mm) — da tarare col test
+SMUSSO = 0.5      # smusso degli spigoli esterni (anche anti "piede d'elefante")
+
+# Perno a scatto (stampato sdraiato su un piatto, i bracci flettono nel piano XY)
+D_PERNO = 4.9     # gambo nella parete: gioco 0,3 sul foro
+D_DENTE = 5.5     # cresta: interferenza (D_DENTE - D_FORO)/2 per braccio — VARIANTI nel test
+H_PIATTI = 3.8    # distanza tra i piatti del perno (appoggio sul piatto di stampa)
+FESSURA = 1.4     # larghezza della fessura che rende elastici i bracci
+PIENO = 1.6       # tratto pieno al centro del perno (dove lavora a taglio)
+LUNG_DENTE = 0.25 # tratto cilindrico della cresta
+INVITO = 0.35     # smusso d'imbocco in punta
+
+# Asse a doppio piatto
+D_ASSE = 4.8      # gira nel foro D_FORO (gioco 0,4 diametrale)
+PIATTI_ASSE = 3.8
+L_ASSE = 40.0
+GIOCO_DD = 0.2    # gioco del foro a doppio piatto nei mozzi (forzamento leggero)
+
+# Ingranaggi
+MODULO = 1.5
+ALFA = 20.0       # angolo di pressione (gradi)
+SPESS_INGR = 6.0
+X_CORR = 0.3      # correzione di dentatura sul pignone da 10
+GIOCO_DENTI = 0.15  # gioco tra i fianchi (riduce lo spessore del dente)
+TESTA_MIN = 0.6   # spessore minimo in testa al dente (mm): sotto, l'ugello da 0,4 non lo fa
+
+# Listelli e piastre
+N_FORI = 7        # listello di default
+NX, NY = 5, 5     # piastra di default
+
+VARIANTI_DENTE = [5.4, 5.5, 5.6]
+CAL_DD = [0.3, 0.4, 0.5, 0.6, 0.7]      # calibro: gioco dei fori a D (tacche 1..5 sul lato lungo)
+CAL_TONDI = [5.2, 5.4, 5.6]             # calibro: fori tondi (tacche 1..3 sull'altro lato)   # per il piatto di test: 1, 2, 3 puntini
+
+# =====================================================================
+# Blocco cavo nx × ny × nz celle
+# =====================================================================
+def blocco(nx=1, ny=1, nz=1):
+    Lx, Ly, Lz = nx * P, ny * P, nz * P
+    esterno = Box(Lx, Ly, Lz, align=(Align.MIN, Align.MIN, Align.MIN))
+    esterno = chamfer(esterno.edges(), SMUSSO)
+    interno = Box(Lx - 2 * PARETE, Ly - 2 * PARETE, Lz - 2 * PARETE,
+                  align=(Align.MIN, Align.MIN, Align.MIN)).translate(
+        (PARETE, PARETE, PARETE))
+    b = esterno - interno
+    r = D_FORO / 2
+    # svasature sulla faccia INTERNA delle pareti: lì scatta la cresta del perno
+    rs, hs = SVASO_D / 2, SVASO_H
+    for i in range(nx):
+        for j in range(ny):
+            b -= Cylinder(rs, Lz - 2 * PARETE + 2 * hs, align=(Align.CENTER, Align.CENTER, Align.MIN)
+                          ).translate(((i + .5) * P, (j + .5) * P, PARETE - hs))
+    for i in range(nx):
+        for k in range(nz):
+            b -= Cylinder(rs, Ly - 2 * PARETE + 2 * hs, align=(Align.CENTER, Align.CENTER, Align.MIN)
+                          ).rotate(Axis.X, -90).translate(((i + .5) * P, PARETE - hs, (k + .5) * P))
+    for j in range(ny):
+        for k in range(nz):
+            b -= Cylinder(rs, Lx - 2 * PARETE + 2 * hs, align=(Align.CENTER, Align.CENTER, Align.MIN)
+                          ).rotate(Axis.Y, 90).translate((PARETE - hs, (j + .5) * P, (k + .5) * P))
+    # fori passanti lungo i tre assi, uno per cella: tagliano solo le pareti
+    for i in range(nx):
+        for j in range(ny):
+            b -= Cylinder(r, Lz + 2, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate(
+                ((i + .5) * P, (j + .5) * P, -1))
+    for i in range(nx):
+        for k in range(nz):
+            b -= Cylinder(r, Ly + 2, align=(Align.CENTER, Align.CENTER, Align.MIN)).rotate(
+                Axis.X, -90).translate(((i + .5) * P, -1, (k + .5) * P))
+    for j in range(ny):
+        for k in range(nz):
+            b -= Cylinder(r, Lx + 2, align=(Align.CENTER, Align.CENTER, Align.MIN)).rotate(
+                Axis.Y, 90).translate((-1, (j + .5) * P, (k + .5) * P))
+    return b
+
+# =====================================================================
+# Piastra / listello nx × ny celle: piena, spessa SPESS, fori svasati sulle
+# due facce (reversibile). Si stampa piatta.
+# =====================================================================
+def piastra(nx=NX, ny=NY):
+    Lx, Ly = nx * P, ny * P
+    p = Box(Lx, Ly, SPESS, align=(Align.MIN, Align.MIN, Align.MIN))
+    p = chamfer(p.edges(), SMUSSO)
+    for i in range(nx):
+        for j in range(ny):
+            c = ((i + .5) * P, (j + .5) * P)
+            p -= Cylinder(D_FORO / 2, SPESS + 2, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate(
+                (*c, -1))
+            for z in (-1, SPESS - SVASO_H):                       # svasature sulle due facce
+                p -= Cylinder(SVASO_D / 2, SVASO_H + 1, align=(Align.CENTER, Align.CENTER, Align.MIN)
+                              ).translate((*c, z if z > 0 else -1 + 0))
+    return p
+
+def listello(n=N_FORI):
+    return piastra(n, 1)
+
+# =====================================================================
+# Perno a scatto: asse lungo X, centro in X = 0, sdraiato sul piatto
+# =====================================================================
+def perno(d_dente=D_DENTE, puntini=0):
+    """Lungo 2 × SPESS: le creste stanno alle due estremità e scattano sulla
+    faccia lontana dei due pezzi uniti. Asse lungo X, centro in X = 0."""
+    L2 = SPESS                            # metà lunghezza
+    rg, rd = D_PERNO / 2, d_dente / 2
+    # la cresta deve stare tutta nella svasatura (ultimi SVASO_H mm del pezzo)
+    x0 = SPESS - SVASO_H + 0.05           # inizio della rampa di ritenuta
+    x1 = x0 + 0.15                        # retro della cresta, ripido: tiene
+    x2 = x1 + LUNG_DENTE
+    rp = rd - INVITO                      # punta smussata (imbocco a 45°)
+    assert abs(x2 + INVITO - L2) < 0.05, "la cresta non finisce in punta"
+    prof = [(-L2, 0), (-L2, rp), (-x2, rd), (-x1, rd), (-x0, rg),
+            (x0, rg), (x1, rd), (x2, rd), (L2, rp), (L2, 0)]
+    sez = Face(Wire.make_polygon([Vector(x, y, 0) for x, y in prof], close=True))
+    p = revolve(sez, axis=Axis.X)
+    p = p & Box(2 * L2 + 2, 10, H_PIATTI)            # piatti sopra e sotto
+    for seg in (1, -1):                               # fessure dalle due punte
+        p -= Box(L2, FESSURA, 10, align=(Align.MIN if seg > 0 else Align.MAX,
+                                         Align.CENTER, Align.CENTER)).translate(
+            (seg * PIENO / 2, 0, 0))
+    for n in range(puntini):                          # segno della variante
+        y = (n - (puntini - 1) / 2) * 1.2
+        p -= Cylinder(0.35, 1, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate(
+            (0, y, H_PIATTI / 2 - 0.4))
+    assert x0 > PIENO / 2 + 1.5, "bracci troppo corti"
+    return p.translate((0, 0, H_PIATTI / 2))
+
+# =====================================================================
+# Sagoma a doppio piatto (asse e fori dei mozzi), lungo Z
+# =====================================================================
+def doppio_piatto(lung, gioco=0.0, z0=0.0):
+    c = Cylinder((D_ASSE + gioco) / 2, lung, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return (c & Box(10, PIATTI_ASSE + gioco, lung + 2,
+                    align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((0, 0, -1))
+            ).translate((0, 0, z0))
+
+def asse(lung=L_ASSE):
+    # sdraiato su un piatto: asse lungo X
+    a = Cylinder(D_ASSE / 2, lung).rotate(Axis.Y, 90) & Box(lung + 2, 10, PIATTI_ASSE)
+    a = chamfer(a.edges().filter_by(GeomType.CIRCLE), 0.4)   # imbocco nei mozzi
+    bb = a.bounding_box()
+    return a.translate((-bb.min.X, -bb.center().Y, -bb.min.Z))
+
+# =====================================================================
+# Ingranaggio a evolvente (con correzione di dentatura x)
+# =====================================================================
+def ingranaggio(z, x=0.0, spess=SPESS_INGR):
+    m, a = MODULO, ALFA * pi / 180
+    inv = lambda t: tan(t) - t
+    r = m * z / 2
+    rb = r * cos(a)
+    ra = r + m * (1 + x)
+    rf = r - m * (1.25 - x)
+    s = m * (pi / 2 + 2 * x * tan(a)) - GIOCO_DENTI   # spessore al primitivo
+    psi = s / (2 * r)
+    def theta(R):
+        R = max(R, rb)
+        return psi + inv(a) - inv(acos(rb / R))
+    # testa accorciata se il dente diventa a punta: spessore in testa >= TESTA_MIN
+    while 2 * ra * theta(ra) < TESTA_MIN:
+        ra -= 0.02
+    assert ra > r + 0.6 * m, f"addendum troppo corto (z={z}, x={x})"
+    n = 12
+    raggi = [max(rb, rf) + (ra - max(rb, rf)) * k / n for k in range(n + 1)]
+    pts = []
+    for i in range(z):
+        phi = 2 * pi * i / z
+        fianco = []
+        if rf < rb:
+            fianco.append((rf, theta(rb)))
+        fianco += [(R, theta(R)) for R in raggi]
+        dx = [(R, phi - t) for R, t in fianco]                 # dal fondo alla testa
+        sx = [(R, phi + t) for R, t in reversed(fianco)]       # dalla testa al fondo
+        pts += dx + sx
+        # fondo tra i denti: due punti sul cerchio di piede
+        a0 = phi + theta(rb if rf < rb else rf)
+        a1 = phi + 2 * pi / z - theta(rb if rf < rb else rf)
+        for k in (1, 2):
+            pts.append((rf, a0 + (a1 - a0) * k / 3))
+    vv = [Vector(R * cos(t), R * sin(t), 0) for R, t in pts]
+    sez = Face(Wire.make_polygon(vv, close=True))
+    g = extrude(sez, amount=spess)
+    g -= doppio_piatto(spess + 2, GIOCO_DD, -1)
+    return g, ra
+
+# =====================================================================
+# Manovella e rocchetto (argano)
+# =====================================================================
+def manovella():
+    braccio = 30.0
+    b = extrude(SlotCenterToCenter(braccio, 11), amount=5).translate((braccio / 2, 0, 0))
+    b += Cylinder(6, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))          # mozzo
+    b += Cylinder(3.2, 20, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((braccio, 0, 0))
+    b -= doppio_piatto(12, GIOCO_DD, -1)
+    return b
+
+def rocchetto():
+    prof = [(0, 0), (11, 0), (11, 2), (5, 2.5), (5, 12), (11, 18), (11, 19), (0, 19)]
+    sez = Face(Wire.make_polygon([Vector(x, 0, y) for x, y in prof], close=True))
+    r = revolve(sez, axis=Axis.Z)
+    r -= doppio_piatto(21, GIOCO_DD, -1)
+    # foro per legare lo spago
+    r -= Cylinder(1.0, 12, align=(Align.CENTER, Align.CENTER, Align.CENTER)).rotate(
+        Axis.X, 90).translate((0, 0, 7))
+    return r
+
+def gancio():
+    """Gancio della gru: occhiello per lo spago + uncino a J. Stampa piatto."""
+    sp = 5.0
+    cil = lambda r: Cylinder(r, sp, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    occhio = cil(5) - cil(2)
+    gambo = Box(4, 14, sp, align=(Align.CENTER, Align.MAX, Align.MIN)).translate((0, -3, 0))
+    uncino = (cil(9) - cil(5)).translate((0, -24, 0))
+    uncino -= Box(12, 12, sp, align=(Align.MAX, Align.MIN, Align.MIN)).translate((-2.5, -24, 0))
+    return occhio + gambo + uncino
+
+def cucchiaio():
+    """Cucchiaio della catapulta: linguetta con 2 fori (si fissa di fianco al
+    braccio con 2 perni) + coppa per una biglia da 16 mm in punta.
+    Stampa: linguetta IN PIEDI (X 0..2P, Y 0..SPESS, Z 0..P), fori lungo Y;
+    la coppa appoggia sul piatto con l'incavo verso l'alto: niente supporti."""
+    tab = Box(2 * P, SPESS, P, align=(Align.MIN, Align.MIN, Align.MIN))
+    for i in range(2):
+        tab -= Cylinder(D_FORO / 2, 20, align=(Align.CENTER, Align.CENTER, Align.CENTER)).rotate(
+            Axis.X, 90).translate(((i + .5) * P, SPESS / 2, P / 2))
+    r_est, h = 11.0, P
+    coppa = Cylinder(r_est, h, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    coppa -= Sphere(9.0).translate((0, 0, h + 2.5))       # incavo per la biglia
+    coppa = coppa.translate((2 * P + r_est, SPESS / 2, 0))
+    collo = Box(6, SPESS, P, align=(Align.MIN, Align.MIN, Align.MIN)).translate((2 * P - 2, 0, 0))
+    return tab + collo + coppa
+
+def calibro_fori():
+    """Stecca 5 mm (come un listello) con i fori a D per i mozzi (gioco CAL_DD)
+    e i fori tondi per la rotazione (CAL_TONDI). Fori verticali come negli
+    ingranaggi. Le tacche sul bordo dicono il numero del foro."""
+    passo, larg = 12.0, 16.0
+    n = len(CAL_DD) + len(CAL_TONDI)
+    L = passo * n + 4
+    s = Box(L, larg, SPESS, align=(Align.MIN, Align.MIN, Align.MIN))
+    s = chamfer(s.edges().filter_by(Axis.Z), SMUSSO)
+    for i, g in enumerate(CAL_DD + CAL_TONDI):
+        x = 2 + passo * (i + .5)
+        if i < len(CAL_DD):
+            s -= doppio_piatto(SPESS + 2, g, -1).translate((x, larg / 2, 0))
+            k, y0, ay = i + 1, 0, Align.MIN                       # tacche sul bordo davanti
+        else:
+            s -= Cylinder(g / 2, SPESS + 2, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate(
+                (x, larg / 2, -1))
+            k, y0, ay = i - len(CAL_DD) + 1, larg, Align.MAX       # tacche sul bordo dietro
+        for t in range(k):
+            s -= Box(0.8, 1.5, SPESS + 2, align=(Align.CENTER, ay, Align.MIN)).translate(
+                (x + (t - (k - 1) / 2) * 1.8, y0, -1))
+    return s
+
+# =====================================================================
+# Pezzo selezionato
+# =====================================================================
+def al_piatto(s, x, y):
+    bb = s.bounding_box()
+    return s.translate((x - bb.min.X, y - bb.min.Y, -bb.min.Z))
+
+if parte == "cubo":
+    risultato = blocco()
+elif parte == "trave3":
+    risultato = blocco(3)
+elif parte == "perno":
+    risultato = perno()
+elif parte == "asse":
+    risultato = asse()
+elif parte == "ingr10":
+    risultato = ingranaggio(10, X_CORR)[0]
+elif parte == "ingr30":
+    risultato = ingranaggio(30, -X_CORR)[0]
+elif parte == "manovella":
+    risultato = manovella()
+elif parte == "rocchetto":
+    risultato = rocchetto()
+elif parte == "listello":
+    risultato = listello()
+elif parte == "piastra":
+    risultato = piastra()
+elif parte == "calibro_fori":
+    risultato = calibro_fori()
+elif parte == "gancio":
+    risultato = gancio()
+elif parte == "cucchiaio":
+    risultato = cucchiaio()
+else:
+    # ---- piatto di test: tutto il necessario per provare scatto e argano 1:3 ----
+    pezzi = []
+    pezzi.append(al_piatto(blocco(), 0, 0))
+    pezzi.append(al_piatto(blocco(), 20, 0))
+    pezzi.append(al_piatto(blocco(3), 0, 20))
+    pezzi.append(al_piatto(ingranaggio(30, -X_CORR)[0], 52, 0))
+    pezzi.append(al_piatto(ingranaggio(10, X_CORR)[0], 0, 40))
+    pezzi.append(al_piatto(manovella(), 23, 41))
+    pezzi.append(al_piatto(rocchetto(), 105, 0))
+    pezzi.append(al_piatto(asse(), 105, 27))
+    pezzi.append(al_piatto(asse(), 105, 35))
+    pezzi.append(al_piatto(listello(5), 105, 45))
+    # 3 varianti di perno × 3 pezzi: riga per variante, puntini = n. variante
+    for v, d in enumerate(VARIANTI_DENTE):
+        for k in range(3):
+            pezzi.append(al_piatto(perno(d, v + 1), 60 + k * 14, 52 + v * 8))
+    risultato = Compound(children=pezzi)
+
+show_object(risultato)

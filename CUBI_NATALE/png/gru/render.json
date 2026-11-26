@@ -1,0 +1,114 @@
+{
+ "pezzi": [
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/piastra.stl",
+   "colore": "#eeeeea",
+   "ruvidita": 0.55
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/cubo_1.stl",
+   "colore": "#eeeeea",
+   "ruvidita": 0.55
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/trave_colonna.stl",
+   "colore": "#eeeeea",
+   "ruvidita": 0.55
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/cubo_2.stl",
+   "colore": "#eeeeea",
+   "ruvidita": 0.55
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/cubo_3.stl",
+   "colore": "#eeeeea",
+   "ruvidita": 0.55
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/asse_basso.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/asse_alto.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/ingr10.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/ingr30.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/manovella.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/rocchetto.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/braccio.stl",
+   "colore": "#eeeeea",
+   "ruvidita": 0.55
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/perno_braccio.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/contrappeso.stl",
+   "colore": "#eeeeea",
+   "ruvidita": 0.55
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/spago_1.stl",
+   "colore": "#b5651d",
+   "ruvidita": 0.9
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/spago_2.stl",
+   "colore": "#b5651d",
+   "ruvidita": 0.9
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/spago_3.stl",
+   "colore": "#b5651d",
+   "ruvidita": 0.9
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/gru/stl/gancio.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  }
+ ],
+ "viste": {
+  "3q": [
+   -40,
+   20
+  ],
+  "3q_retro": [
+   140,
+   22
+  ],
+  "lato": [
+   90,
+   5
+  ]
+ },
+ "risoluzione": [
+  1200,
+  900
+ ],
+ "campioni": 64,
+ "out": "/home/luc/Documents/3D/CUBI_NATALE/png/gru"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "kit",
+  "version": "0.7.1",
+  "created": "2026-11-25T17:52:23.986298+00:00",
+  "runtime": "build123d",
+  "versions": [
+    {
+      "version": 1,
+      "label": "piatto_test",
+      "status": "success",
+      "path": "v1_piatto_test/"
+    },
+    {
+      "version": 2,
+      "label": "piatto_test",
+      "status": "success",
+      "path": "v2_piatto_test/"
+    },
+    {
+      "version": 3,
+      "label": "piatto_test_v2",
+      "status": "success",
+      "path": "v3_piatto_test_v2/"
+    },
+    {
+      "version": 4,
+      "label": "calibro_fori",
+      "status": "success",
+      "path": "v4_calibro_fori/"
+    }
+  ],
+  "current": "calibro_fori"
+}

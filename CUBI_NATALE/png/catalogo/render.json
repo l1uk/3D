@@ -1,0 +1,66 @@
+{
+ "pezzi": [
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/cubo.stl",
+   "colore": "#eeeeea",
+   "ruvidita": 0.55
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/trave3.stl",
+   "colore": "#eeeeea",
+   "ruvidita": 0.55
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/ingr30.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/ingr10.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/manovella.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/rocchetto.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/asse.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/perno1.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/perno2.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  },
+  {
+   "stl": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo/stl/perno3.stl",
+   "colore": "#1c1c1e",
+   "ruvidita": 0.45
+  }
+ ],
+ "viste": {
+  "3q": [
+   -25,
+   40
+  ]
+ },
+ "risoluzione": [
+  1200,
+  900
+ ],
+ "campioni": 64,
+ "out": "/home/luc/Documents/3D/CUBI_NATALE/png/catalogo"
+}
