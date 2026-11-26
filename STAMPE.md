@@ -11,7 +11,6 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 | Fatto | Stampa | Tempo | PLA | Perché ora |
 |---|---|---|---|---|
 | [ ] | `CUBI_NATALE/gcode/calibro_fori_PLA.gcode` | 0 h 44 | 7 g | Senza il calibro non si stampano i pezzi del kit. **Scadenza Natale** |
-| [ ] | `CALIBRATION/gcode/A_primo_strato_e_temperature.gcode` | breve (scritto a mano) | 3 g | Bobina nuova: prima delle stampe lunghe, se non già fatto |
 | [ ] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` (ugello 0,4) | 4 h 37 | 45 g | Prova di incastri, cavo USB-C e stabilità **prima** della produzione. Se va bene è la panchina n. 1 |
 
 ## Ugello 0,2: un solo cambio per tutte queste
@@ -59,7 +58,7 @@ PULSANTE non va stampato qui (lo stampa qualcun altro). **Non mandare alla Ender
 `PULSANTE/gcode/*_P1S_ABS.gcode`: sono solo stime per una Bambu P1S.
 
 ## Conto delle ore fino a Natale (29 notti dal 26/11)
-- Prove (calibro, primo strato, panchina di prova): ~6 h.
+- Prove (calibro, panchina di prova): ~5 h 30.
 - Bomboniere: tappa A ~25 h 30, tappa B ~21 h, più i Manneken con l'ugello 0,2 (tempo da calcolare).
 - Kit: ~40 h.
 - Totale ~95 h più i Manneken: circa una stampa lunga a notte (bomboniere) e una o due corte di giorno (kit)
@@ -67,7 +66,7 @@ PULSANTE non va stampato qui (lo stampa qualcun altro). **Non mandare alla Ender
 
 ## Fatto
 - [x] Supporto ciotole v6 (piano e base).
+- [x] `CALIBRATION/gcode/A_primo_strato_e_temperature.gcode` (bobina PLA nuova).
 
 ## Da chiarire
-- `CALIBRATION/gcode/A_primo_strato_e_temperature.gcode` è già stato stampato?
 - Tempo del piatto dei Manneken a 0,2: si saprà col profilo per l'ugello 0,2.
