@@ -1,0 +1,2 @@
+# punta ugello (x y z) nelle coordinate dello STEP, mm
+13.7462 308.0299 183.3759
