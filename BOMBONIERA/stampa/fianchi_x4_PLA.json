@@ -1,0 +1,12 @@
+{
+ "profile": "../../tools/slicing/profili/pla.json",
+ "global": {
+  "brim_width": 1
+ },
+ "meshes": [
+  {
+   "file": "../stl/piatti/fianchi_x4_ugello04.stl"
+  }
+ ],
+ "output": "../gcode/fianchi_x4_PLA.gcode"
+}

@@ -15,7 +15,133 @@
       "label": "assemblato_telefono",
       "status": "success",
       "path": "v2_assemblato_telefono/"
+    },
+    {
+      "version": 3,
+      "label": "test_giunti",
+      "status": "success",
+      "path": "v3_test_giunti/"
+    },
+    {
+      "version": 4,
+      "label": "fianco",
+      "status": "success",
+      "path": "v4_fianco/"
+    },
+    {
+      "version": 5,
+      "label": "seduta",
+      "status": "success",
+      "path": "v5_seduta/"
+    },
+    {
+      "version": 6,
+      "label": "schienale",
+      "status": "success",
+      "path": "v6_schienale/"
+    },
+    {
+      "version": 7,
+      "label": "manneken",
+      "status": "success",
+      "path": "v7_manneken/"
+    },
+    {
+      "version": 8,
+      "label": "piatto_panchina_x1",
+      "status": "success",
+      "path": "v8_piatto_panchina_x1/"
+    },
+    {
+      "version": 9,
+      "label": "test_tenone",
+      "status": "success",
+      "path": "v9_test_tenone/"
+    },
+    {
+      "version": 10,
+      "label": "piatto_fianchi_x4",
+      "status": "success",
+      "path": "v10_piatto_fianchi_x4/"
+    },
+    {
+      "version": 11,
+      "label": "piatto_sedute_x8",
+      "status": "success",
+      "path": "v11_piatto_sedute_x8/"
+    },
+    {
+      "version": 12,
+      "label": "piatto_schienali_x6",
+      "status": "success",
+      "path": "v12_piatto_schienali_x6/"
+    },
+    {
+      "version": 13,
+      "label": "piatto_manneken",
+      "status": "success",
+      "path": "v13_piatto_manneken/"
+    },
+    {
+      "version": 14,
+      "label": "fianco",
+      "status": "success",
+      "path": "v14_fianco/"
+    },
+    {
+      "version": 15,
+      "label": "seduta",
+      "status": "success",
+      "path": "v15_seduta/"
+    },
+    {
+      "version": 16,
+      "label": "schienale",
+      "status": "success",
+      "path": "v16_schienale/"
+    },
+    {
+      "version": 17,
+      "label": "manneken",
+      "status": "success",
+      "path": "v17_manneken/"
+    },
+    {
+      "version": 18,
+      "label": "piatto_panchina_x1",
+      "status": "success",
+      "path": "v18_piatto_panchina_x1/"
+    },
+    {
+      "version": 19,
+      "label": "piatto_fianchi_x4",
+      "status": "success",
+      "path": "v19_piatto_fianchi_x4/"
+    },
+    {
+      "version": 20,
+      "label": "piatto_sedute_x8",
+      "status": "success",
+      "path": "v20_piatto_sedute_x8/"
+    },
+    {
+      "version": 21,
+      "label": "piatto_schienali_x6",
+      "status": "success",
+      "path": "v21_piatto_schienali_x6/"
+    },
+    {
+      "version": 22,
+      "label": "piatto_manneken",
+      "status": "success",
+      "path": "v22_piatto_manneken/"
+    },
+    {
+      "version": 23,
+      "label": "test_tenone",
+      "status": "success",
+      "path": "v23_test_tenone/"
     }
   ],
-  "current": "assemblato_telefono"
+  "current": "test_tenone"
 }

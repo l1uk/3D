@@ -64,8 +64,11 @@ u_coda = 90.0        # fin dove la gamba posteriore tocca il tavolo (stabilita')
 
 # Giochi degli incastri (gioco TOTALE, mm). Valori di partenza: da tarare col provino
 # test_giunti stampato in PLA con le impostazioni definitive.
-clearance = 0.15        # linguette di seduta e schienale nei fianchi
-gioco_manneken = 0.15   # tenone dei Manneken nella doga
+clearance = 0.55        # linguette di seduta e schienale nei fianchi. TARATO col provino
+                        # test_giunti_v2 in PLA, ugello 0.4: entra tra 0.50 e 0.60 (19/11/2026)
+gioco_manneken = 0.55   # tenone dei Manneken nella doga. PROVVISORIO: stesso valore di clearance
+                        # (anche la fessura e' stampata con l'ugello 0.4); da tarare con
+                        # test_tenone stampato con l'ugello 0.2
 
 # Fermo anti-scivolamento (Manneken Pis)
 spessore_max_tel = 14.5   # telefono + cover piu' spesso che deve entrare
@@ -101,8 +104,12 @@ u_cg_panca = 9.0     # baricentro della panchina (dall'STL)
 tol_contorni = 0.01
 
 # Provini dei giochi
-giochi_test = [0.00, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30]    # fori delle linguette
-giochi_tenone = [0.05, 0.10, 0.15, 0.20, 0.25]              # fessure del tenone
+# Il primo provino (0 ... 0.30 mm) era troppo stretto: nessuna linguetta e' entrata. Il G-code
+# prevedeva i fori esatti, ma la linguetta stampata e' spessa 3.28 mm (16 strati: 0.28 + 15 x 0.2)
+# invece di 3.2, e in FDM i fori vengono piu' piccoli del nominale. Il nuovo intervallo parte da
+# 0.20 e arriva a 0.80 (gioco TOTALE, cioe' 0.10 ... 0.40 per lato).
+giochi_test = [0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80]    # fori delle linguette
+giochi_tenone = [0.10, 0.20, 0.30, 0.40, 0.50]              # fessure del tenone
 
 # Piatti di stampa
 coppie_per_piatto = 10    # coppie di Manneken per piatto (ugello 0.2)

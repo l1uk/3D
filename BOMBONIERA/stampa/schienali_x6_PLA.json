@@ -1,0 +1,10 @@
+{
+ "profile": "../../tools/slicing/profili/pla.json",
+ "global": {},
+ "meshes": [
+  {
+   "file": "../stl/piatti/schienali_x6_ugello04.stl"
+  }
+ ],
+ "output": "../gcode/schienali_x6_PLA.gcode"
+}

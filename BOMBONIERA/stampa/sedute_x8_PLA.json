@@ -1,0 +1,10 @@
+{
+ "profile": "../../tools/slicing/profili/pla.json",
+ "global": {},
+ "meshes": [
+  {
+   "file": "../stl/piatti/sedute_x8_ugello04.stl"
+  }
+ ],
+ "output": "../gcode/sedute_x8_PLA.gcode"
+}

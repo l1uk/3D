@@ -1,0 +1,12 @@
+{
+ "profile": "../../tools/slicing/profili/pla.json",
+ "global": {
+  "brim_width": 3
+ },
+ "meshes": [
+  {
+   "file": "../stl/test/test_giunti_ugello04.stl"
+  }
+ ],
+ "output": "../gcode/test_giunti_pla_v2.gcode"
+}

@@ -1,8 +1,12 @@
 {
  "profile": "../../tools/slicing/profili/pla.json",
- "global": {},
+ "global": {
+  "brim_width": 3
+ },
  "meshes": [
-  { "file": "../reference/v7_openscad/stl/test/test_giunti_ugello04.stl" }
+  {
+   "file": "../reference/v7_openscad/stl/test/test_giunti_ugello04.stl"
+  }
  ],
  "output": "../gcode/test_giunti_pla.gcode"
 }
