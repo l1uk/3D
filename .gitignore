@@ -14,3 +14,24 @@ BOMBONIERA/.agentcad/
 BOMBONIERA/v1_assemblato_telefono/
 BOMBONIERA/archivio/ferro_v8/.agentcad/
 BOMBONIERA/archivio/ferro_v8/v[0-9]*/
+
+# PancakeSlicer: token locale del container
+tools/slicing/pancake/.env
+
+# OctoPrint: indirizzo e API key locali (tools/octoprint/carica.py)
+/.env
+
+# Stati interni di agentcad e versioni intermedie vN_* (si rigenerano con `agentcad run`;
+# i file da tenere sono in finale/, stl/, gcode/). PULSANTE ha versioni già tracciate: restano.
+/.agentcad/
+/*/.agentcad/
+/*/v[0-9]*_*/
+!/PULSANTE/v[0-9]*_*/
+PULSANTE/.agentcad/changes/attempts/
+# Backup automatici di Blender
+*.blend1
+# File oltre i 50 MB (GitHub avvisa a 50 e rifiuta a 100): restano solo su disco
+BOMBONIERA/finale/manneken_x10_coppie_ugello02.step
+ciotola supporto/v6/base_v6_PLA.gcode
+# CUBI_NATALE: STL degli assiemi per i render (li rigenera tools/assiemi.py)
+CUBI_NATALE/png/*/stl/
