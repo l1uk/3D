@@ -285,7 +285,19 @@
       "label": "parallelogramma2_orig",
       "status": "success",
       "path": "v47_parallelogramma2_orig/"
+    },
+    {
+      "version": 48,
+      "label": "finale",
+      "status": "success",
+      "path": "v48_finale/"
+    },
+    {
+      "version": 49,
+      "label": "finale_orig",
+      "status": "success",
+      "path": "v49_finale_orig/"
     }
   ],
-  "current": "parallelogramma2_orig"
+  "current": "finale_orig"
 }

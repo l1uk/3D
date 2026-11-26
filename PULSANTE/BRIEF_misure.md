@@ -53,9 +53,11 @@ fondo chiaro) e adattato a un quadrilatero con quattro raccordi, con un errore m
 ## File
 
 - `tasto_clacson_specchiato.stl`: la versione da stampare. `tasto_clacson.stl` è quella non
-  specchiata. Entrambi chiusi e senza buchi.
-- `finale_specchiato/`, `finale/` (nello zip): STEP, GLB e anteprima delle due versioni.
-- `gcode/*_P1S_ABS.gcode`: stima per Bambu P1S in ABS, 0h 21m e 4,5 g con supporti. **Non mandarli
-  alla stampante**: manca lo start G-code Bambu. Per stampare usare Bambu Studio o OrcaSlicer con
-  clip in giù, supporti ad albero, brim e profilo Generic ABS.
+  specchiata. Entrambi chiusi e senza buchi, generati con `tools/esporta_stl.sh`.
+- `finale/`: STEP, GLB e anteprima (`.png`) di ciascuna variante.
+- `stampa/tasto_clacson_specchiato_PLA.json` → `gcode/tasto_clacson_specchiato_PLA.gcode`: **G-code per
+  la Ender 3 V2 in PLA** (215/60, clip in giù, supporti dal piatto solo sotto le superfici quasi
+  orizzontali), 0h 48m. Anteprima degli strati in `gcode/tasto_clacson_specchiato_PLA.png`.
+- `gcode/*_P1S_ABS.gcode`: solo stima per Bambu P1S in ABS. **Non mandarli alla stampante**: manca lo
+  start G-code Bambu. Per la P1S usare Bambu Studio o OrcaSlicer.
 - `reference/`: foto e schizzi usati per il modello.

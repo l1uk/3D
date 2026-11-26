@@ -1,0 +1,12 @@
+{
+ "profile": "../../tools/slicing/profili/pla.json",
+ "global": {
+  "support_enable": true,
+  "support_type": "buildplate",
+  "support_angle": 80
+ },
+ "meshes": [
+  {"file": "../tasto_clacson_specchiato.stl"}
+ ],
+ "output": "../gcode/tasto_clacson_specchiato_PLA.gcode"
+}
