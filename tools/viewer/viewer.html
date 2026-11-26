@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Viewer 3D – STL / GLB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #1e1f22; color: #ddd; font: 13px system-ui, sans-serif; overflow: hidden; }
+  #ui { position: absolute; top: 10px; left: 10px; background: rgba(30,31,34,.88); padding: 10px 12px; border-radius: 8px; max-width: 320px; line-height: 1.5; }
+  #ui b { color: #fff; }
+  #ui label { display: block; cursor: pointer; }
+  #ui input[type=file] { margin: 6px 0; color: #bbb; }
+  #info { white-space: pre; font-family: ui-monospace, monospace; font-size: 12px; color: #9fd29f; }
+  #drop { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 22px; background: rgba(80,140,220,.25); border: 3px dashed #6aa0ff; pointer-events: none; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  button { background: #2f3136; color: #ddd; border: 1px solid #444; border-radius: 5px; padding: 3px 8px; cursor: pointer; }
+  button:hover { background: #3a3d42; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <b>Viewer 3D</b>: trascina qui uno o più file <b>.stl / .glb</b><br>
+  <input type="file" id="file" multiple accept=".stl,.glb,.gltf">
+  <div class="row">
+    <button data-v="iso">Iso</button><button data-v="top">Sopra</button><button data-v="front">Davanti</button>
+    <button data-v="right">Destra</button><button data-v="bottom">Sotto</button>
+  </div>
+  <label><input type="checkbox" id="wire"> wireframe</label>
+  <label><input type="checkbox" id="bed" checked> piatto 220×220</label>
+  <label><input type="checkbox" id="clip"> sezione (piano X)</label>
+  <input type="range" id="clipx" min="-1" max="1" step="0.001" value="0" style="width:100%;display:none">
+  <div id="info">nessun file caricato</div>
+  <div style="color:#888;margin-top:6px">Rotella = zoom · sinistro = ruota · destro = sposta<br>
+  Anche da URL: <code>viewer.html?f=../PROGETTO/pezzo.stl</code> (serve <code>python3 -m http.server</code>)</div>
+</div>
+<div id="drop">Rilascia per aprire</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+// Coordinate di stampa: Z in alto (come slicer e CAD)
+THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth, innerHeight);
+renderer.localClippingEnabled = true;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1e1f22);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 5000);
+camera.up.set(0, 0, 1);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444455, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(150, -200, 300); scene.add(sun);
+const sun2 = new THREE.DirectionalLight(0xffffff, 0.5); sun2.position.set(-200, 150, -100); scene.add(sun2);
+
+// piatto 220×220 con griglia da 10 mm
+const bed = new THREE.Group();
+const grid = new THREE.GridHelper(220, 22, 0x666666, 0x3a3a3a); grid.rotation.x = Math.PI / 2; bed.add(grid);
+const plate = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshBasicMaterial({ color: 0x2a2c30, side: THREE.DoubleSide }));
+plate.position.z = -0.05; bed.add(plate); bed.add(new THREE.AxesHelper(30)); scene.add(bed);
+
+const models = new THREE.Group(); scene.add(models);
+const palette = [0xd98a4e, 0xb9c4cf, 0x7fb069, 0xe0c35a, 0x9a7fd1, 0x5fb3c9];
+const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+let nLoaded = 0;
+
+function material(i) {
+  return new THREE.MeshStandardMaterial({ color: palette[i % palette.length], metalness: 0.05, roughness: 0.6,
+    side: THREE.DoubleSide, clippingPlanes: [], wireframe: document.getElementById('wire').checked });
+}
+function addObject(obj, name) {
+  const i = nLoaded++;
+  obj.traverse(o => { if (o.isMesh) { if (!o.material || o.geometry.attributes.color === undefined) o.material = material(i); o.userData.name = name; } });
+  models.add(obj); fit(); report();
+}
+function loadBuffer(buf, name) {
+  const ext = name.split('.').pop().toLowerCase();
+  if (ext === 'stl') {
+    const g = new STLLoader().parse(buf); g.computeVertexNormals();
+    addObject(new THREE.Mesh(g), name);
+  } else {
+    new GLTFLoader().parse(buf, '', gl => {
+      // i GLB di agentcad/trimesh sono Y-up: li riporto a Z-up
+      gl.scene.rotation.x = Math.PI / 2; addObject(gl.scene, name);
+    });
+  }
+}
+function report() {
+  const box = new THREE.Box3().setFromObject(models), s = box.getSize(new THREE.Vector3());
+  let tris = 0; models.traverse(o => { if (o.isMesh) tris += o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3; });
+  const names = []; models.children.forEach(c => { let n; c.traverse(o => { if (o.userData.name) n = o.userData.name; }); names.push(n); });
+  document.getElementById('info').textContent =
+    names.join('\n') + `\ningombro X ${s.x.toFixed(2)}  Y ${s.y.toFixed(2)}  Z ${s.z.toFixed(2)} mm\n` +
+    `min (${box.min.x.toFixed(1)}, ${box.min.y.toFixed(1)}, ${box.min.z.toFixed(1)})\ntriangoli ${Math.round(tris)}`;
+  const sl = document.getElementById('clipx'); sl.min = box.min.x; sl.max = box.max.x; sl.value = (box.min.x + box.max.x) / 2; clipPlane.constant = +sl.value;
+}
+function fit(view = 'iso') {
+  const box = new THREE.Box3().setFromObject(models.children.length ? models : bed);
+  const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() * 0.9 || 200;
+  const dir = { iso: [1, -1.2, 0.9], top: [0, -0.001, 1], front: [0, -1, 0.001], right: [1, 0, 0.001], bottom: [0, 0.001, -1] }[view];
+  camera.position.copy(c).add(new THREE.Vector3(...dir).normalize().multiplyScalar(r * 1.4));
+  controls.target.copy(c); controls.update();
+}
+document.querySelectorAll('button[data-v]').forEach(b => b.onclick = () => fit(b.dataset.v));
+document.getElementById('wire').onchange = e => models.traverse(o => { if (o.isMesh) o.material.wireframe = e.target.checked; });
+document.getElementById('bed').onchange = e => bed.visible = e.target.checked;
+document.getElementById('clip').onchange = e => {
+  document.getElementById('clipx').style.display = e.target.checked ? 'block' : 'none';
+  models.traverse(o => { if (o.isMesh) o.material.clippingPlanes = e.target.checked ? [clipPlane] : []; });
+};
+document.getElementById('clipx').oninput = e => clipPlane.constant = +e.target.value;
+async function openFiles(files) { for (const f of files) loadBuffer(await f.arrayBuffer(), f.name); }
+document.getElementById('file').onchange = e => openFiles(e.target.files);
+const drop = document.getElementById('drop');
+addEventListener('dragover', e => { e.preventDefault(); drop.style.display = 'flex'; });
+addEventListener('dragleave', e => { if (e.target === document.documentElement || e.clientX <= 0) drop.style.display = 'none'; });
+addEventListener('drop', e => { e.preventDefault(); drop.style.display = 'none'; openFiles(e.dataTransfer.files); });
+for (const f of new URLSearchParams(location.search).getAll('f'))
+  fetch(f).then(r => r.arrayBuffer()).then(b => loadBuffer(b, f.split('/').pop())).catch(err => document.getElementById('info').textContent = 'errore: ' + err);
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+fit();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+</script>
+</body>
+</html>

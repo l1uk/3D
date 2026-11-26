@@ -1,6 +1,9 @@
 # Progetti 3D
 
 Pezzi parametrici per stampa FDM su Ender 3 V2 (PLA, Cura 5.12). Una cartella per progetto.
+
+**Per agenti AI (e per chi replica lo stack):** come si organizza un progetto, come si modella con build123d + agentcad (con `viewer.html` per la revisione), come si installa tutto da zero e come si fa lo slicing senza Cura: [GUIDA_AI_3D.md](GUIDA_AI_3D.md). Progetto di riferimento: [`PULSANTE/`](PULSANTE/).
+Nuovo progetto: `bash tools/nuovo_progetto.sh NOME nome_script` · G-code: `tools/slicing/affetta.sh pla pezzo.stl` · Viewer per STL/GLB: `tools/viewer/viewer.html`.
 Convenzioni, setup completo e piano di migrazione sono in [`.kiro/steering/3d-printing.md`](.kiro/steering/3d-printing.md).
 Calibrazione della stampante: [`CALIBRATION/README.md`](CALIBRATION/README.md).
 
@@ -11,7 +14,8 @@ Calibrazione della stampante: [`CALIBRATION/README.md`](CALIBRATION/README.md).
 | Progetti nuovi | build123d + agentcad (Python, B-rep, export STEP/STL/3MF) |
 | Progetti esistenti `.scad` | OpenSCAD nightly (comando `openscad`, motore Manifold) |
 | Stampabilità e interferenze | `tools/check_stampa.py` |
-| Tempo di stampa, filamento, supporti | `tools/slice_stima.py` (CuraEngine 5.12) |
+| G-code da stampare (PLA/ABS) | `tools/slicing/affetta.sh` / `cura_slice.py` (CuraEngine 5.12), profili in `tools/slicing/profili/` |
+| Stime di tempo, filamento, supporti | `tools/slice_stima.py` (CuraEngine 5.12) |
 | Forme scultoree, render | Blender |
 | Raffinamento automatico con agenti | [`tools/harness/`](tools/harness/README.md) |
 

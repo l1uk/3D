@@ -8,7 +8,8 @@ Workspace di progetti 3D parametrici per stampa FDM. Una cartella per progetto (
 
 ## Stampante e slicer
 
-- Creality Ender 3 V2: piatto in vetro, estrusore Bowden, Professional Firmware (mriscoc), slicer Cura 5.12.
+- Creality Ender 3 V2: piatto con lamina in acciaio flessibile "A Plate" (liscia, colla stick), estrusore Bowden, Professional Firmware (mriscoc), slicer Cura 5.12.
+- Struttura dei progetti, slicing da riga di comando e controlli sul G-code: **`GUIDA_AI_3D.md`** nella radice (vale anche per i progetti di questo file). Profili di stampa: `tools/slicing/profili/` (PLA 215/60, ABS 240/100, PETG 230/70 in prova).
 - Filamento principale: PLA Bambu Lab. Ugello 0.4 di serie; ugello 0.2 per dettagli fini (es. Manneken della BOMBONIERA, layer 0.08–0.12).
 - Volume utile: considerare circa 220 × 220 × 250 mm. Pezzi più grandi vanno divisi con un incastro (es. leggio KORG in metà).
 - Calibrazione e profilo Cura: vedi `CALIBRATION/README.md` e `CALIBRATION/GUIDA_FILE.md`. Line width 0.42 mm, layer 0.2 mm.
@@ -21,7 +22,8 @@ Workspace di progetti 3D parametrici per stampa FDM. Una cartella per progetto (
 | Progetti nuovi (es. corpo revolver GUN/corpo) | build123d + agentcad (MCP o CLI) |
 | Manutenzione dei `.scad` esistenti (provino GUN, BOMBONIERA v7, ...) | OpenSCAD nightly |
 | Stampabilità e interferenze tra STL | `tools/check_stampa.py` (trimesh + manifold3d) |
-| Tempo di stampa, filamento, supporti | `tools/slice_stima.py` (CuraEngine 5.12 da CLI) |
+| G-code da stampare (Ender 3 V2, PLA/ABS) | `tools/slicing/affetta.sh pla\|abs pezzo.stl` o `tools/slicing/cura_slice.py` (vedi `GUIDA_AI_3D.md`) |
+| Solo stime di tempo e filamento | `tools/slice_stima.py` (CuraEngine 5.12 da CLI; `--profilo p1s_abs` per Bambu P1S) |
 | Parti scultoree, render fotografici | Blender 4.0.2 (`blender -b -P script.py`) |
 | Metriche STL rapide (ingombro, massa) | `GUN/tools/stl_info.py` |
 | Raffinamento automatico a giri (designer + critico) | `tools/harness/` (vedi il suo README) |
@@ -67,9 +69,9 @@ python3 GUN/tools/stl_info.py file.stl                     # ingombro (mm) e mas
 ```
 
 - `check_stampa.py`: Z del file = verso di stampa. Esce con 1 se non manifold, fuori piatto (220×220×250) o con interferenze; sbalzi, pareti sottili e corpi separati sono avvisi. Lo spessore pareti si misura con raggi tra facce quasi parallele, quindi ignora smussi e spigoli. Validato su casi noti e sugli STL del provino: ha trovato le pareti da 0.8 mm delle cartucce (`cart_parete = 0.8` < 0.84) e il `tappo` fatto di 2 corpi separati da 0.05 mm (flangia a `-L_tappo-1.55` con `h=1.5` in `provino_balistico.scad`).
-- `slice_stima.py`: usa il profilo PLA di `CALIBRATION/README.md` (dizionario `PROFILO_PLA` nello script, da aggiornare dopo la calibrazione) sulla definizione `creality_ender3` con piatto 220×220. Risolve le formule delle definizioni Cura perché CuraEngine da solo non le valuta. Tempo e grammi vengono dal log del motore (l'intestazione del G-code in CLI ha segnaposto). Indica se servono supporti. Le stime sono quelle di Cura, indicative.
-- CuraEngine 5.12: estratto da `~/.local/bin/cura.AppImage` in `~/.local/opt/curaengine/` (motore, librerie, definizioni, 31 MB), lanciato da `~/.local/bin/curaengine`, che usa il loader dell'AppImage con glibc/libstdc++ di sistema. Se si aggiorna Cura, rifare l'estrazione.
-- Il profilo attuale salvato in Cura (`~/.local/share/cura/5.12`) è ancora quello ABS (245 °C, piatto 100 °C, layer 0.28, ventola spenta, materiale ABS generico): non usarlo come riferimento per il PLA.
+- `slice_stima.py` (**solo stime**, non per G-code da stampare: per quelli `tools/slicing/`): usa il profilo PLA di `CALIBRATION/README.md` (dizionario `PROFILO_PLA` nello script, da aggiornare dopo la calibrazione) sulla definizione `creality_ender3` con piatto 220×220. Risolve le formule delle definizioni Cura perché CuraEngine da solo non le valuta. Tempo e grammi vengono dal log del motore (l'intestazione del G-code in CLI ha segnaposto). Indica se servono supporti. Le stime sono quelle di Cura, indicative.
+- CuraEngine 5.12: estratto da `~/.local/bin/cura.AppImage` in `~/.local/opt/curaengine/` (motore, librerie, definizioni, 31 MB), lanciato da `~/.local/bin/curaengine`, che usa il loader dell'AppImage con glibc/libstdc++ di sistema (il binario da solo non parte). Risorse in `~/.local/opt/curaengine/resources`. Se si aggiorna Cura, rifare l'estrazione: comandi in `GUIDA_AI_3D.md`, sezione 0.
+- Il profilo attuale salvato in Cura (`~/.local/share/cura/5.12`) è ancora quello ABS (245 °C, piatto 100 °C, layer 0.28, ventola spenta, materiale ABS generico): non usarlo come riferimento. I valori di riferimento sono in `tools/slicing/profili/` (PLA 215/60; ABS 240/100 con retrazione 4,5 mm a 40 mm/s in prova).
 - Blender 4.0.2 è installato di sistema: in background con `blender -b --factory-startup -P script.py`; import STL con `bpy.ops.wm.stl_import(filepath=...)` (verificato). Serve per forme scultoree (es. figure come i Manneken della BOMBONIERA, da importare poi come mesh) e render con materiali.
 - Visualizzazione dal vivo dei modelli build123d: estensione "OCP CAD Viewer" di Kiro (pacchetto `ocp-vscode` già nel venv); va installata dall'utente dal pannello Extensions. Senza, usare `preview.png` di agentcad o `agentcad view`.
 
@@ -87,7 +89,7 @@ python3 GUN/tools/stl_info.py file.stl                     # ingombro (mm) e mas
 
 1. Raccogliere i requisiti: misure reali (calibro o foto con righello), materiale, orientamento di stampa, dove agiscono le forze, priorità (estetica, robustezza, tempo di stampa). Chiedere le quote mancanti invece di inventarle; se si deve stimare, dichiararlo.
 2. Scrivere lo script parametrico: build123d per i pezzi nuovi, `.scad` solo se si modifica un progetto OpenSCAD esistente. Stesse convenzioni (intestazione, parametri in testa, tolleranze esplicite, selezione della parte).
-3. Verificare prima di consegnare: export STL senza errori, render PNG da più viste (3/4, lato, orientamento di stampa), poi `tools/check_stampa.py` (manifold, piatto, corpi separati, sbalzi > 55°, pareti < 0.84 mm; `--interf` per i pezzi che si accoppiano) e `tools/slice_stima.py` (tempo, grammi, supporti necessari). Ponti oltre ~35 mm vanno ancora controllati a vista.
+3. Verificare prima di consegnare: export STL senza errori, render PNG da più viste (3/4, lato, orientamento di stampa), poi `tools/check_stampa.py` (manifold, piatto, corpi separati, sbalzi > 55°, pareti < 0.84 mm; `--interf` per i pezzi che si accoppiano) e `tools/slice_stima.py` (tempo, grammi, supporti necessari); il G-code per la stampa con `tools/slicing/affetta.sh`. Ponti oltre ~35 mm vanno ancora controllati a vista.
 4. Mostrare render e metriche, poi iterare sulle richieste dell'utente.
 5. Dopo la stampa, se un accoppiamento non funziona, correggere il parametro di tolleranza (non la geometria a mano).
 

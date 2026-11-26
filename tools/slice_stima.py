@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Slicing da riga di comando con CuraEngine 5.12: tempo di stampa, filamento, layer.
 
+SOLO STIME. Per i G-code da stampare usare tools/slicing/affetta.sh o tools/slicing/cura_slice.py
+(profili unici in tools/slicing/profili/, vedi GUIDA_AI_3D.md).
+
 Uso (dalla root del workspace):
   .venv/bin/python tools/slice_stima.py pezzo.stl [altri.stl ...]
   .venv/bin/python tools/slice_stima.py pezzo.stl --supporti
