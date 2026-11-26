@@ -1,0 +1,13 @@
+{
+ "profile": "profili/pla.json",
+ "global": {
+  "wall_line_count": 5,
+  "infill_sparse_density": 25
+ },
+ "meshes": [
+  {
+   "file": "../../PROGETTO/stampa/pezzo_centrato.stl"
+  }
+ ],
+ "output": "../../PROGETTO/gcode/pezzo_PLA.gcode"
+}

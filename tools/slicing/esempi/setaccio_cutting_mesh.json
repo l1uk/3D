@@ -1,0 +1,30 @@
+{
+ "profile": "profili/pla.json",
+ "global": {
+  "support_enable": true,
+  "support_type": "buildplate",
+  "support_angle": 80
+ },
+ "meshes": [
+  {
+   "file": "../../PROGETTO/stampa/corpo_pieno_centrato.stl"
+  },
+  {
+   "file": "../../PROGETTO/stampa/zona_setaccio_centrato.stl",
+   "settings": {
+    "cutting_mesh": true,
+    "wall_line_count": 0,
+    "wall_thickness": 0,
+    "top_layers": 0,
+    "bottom_layers": 0,
+    "top_thickness": 0,
+    "bottom_thickness": 0,
+    "infill_pattern": "grid",
+    "infill_line_distance": 7.5,
+    "infill_multiplier": 3,
+    "infill_overlap": 30
+   }
+  }
+ ],
+ "output": "../../PROGETTO/gcode/corpo_PLA.gcode"
+}

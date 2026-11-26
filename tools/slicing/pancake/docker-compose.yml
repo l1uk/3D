@@ -1,0 +1,29 @@
+# PancakeSlicer in locale (solo uso personale). Copia adattata di deploy/docker-compose.yml del loro repo.
+#   docker compose -f tools/slicing/pancake/docker-compose.yml up -d     (avvio)
+#   docker compose -f tools/slicing/pancake/docker-compose.yml down      (arresto, i dati restano nel volume)
+# Il token sta in tools/slicing/pancake/.env (NON versionato): PANCAKE_TOKEN=...
+# Immagine fissata per digest: aggiornare e' una scelta esplicita (vedi README.md, "Aggiornare").
+name: pancakeslicer
+services:
+  pancakeslicer:
+    # v0.5.6, revisione 5b25f00a12e806c74212ef2ad079e9cb0c3136ea, scaricata il 2026-11-25
+    image: zimengxiong/pancakeslicer@sha256:8c0537c72e27590fa9148c331e5d9619111e189e0fa5436060fb9d3959052460
+    container_name: pancakeslicer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6868:6868"              # solo localhost: non raggiungibile dalla rete
+    environment:
+      ORCA_WEB_MAX_JOBS: "1"                 # un job alla volta (8 GB di limite, 15 GB sulla macchina)
+      ORCA_WEB_PRINTER_NETWORK: "off"        # niente scoperta ne' invio alle stampanti
+      ORCA_WEB_BEARER_TOKEN: ${PANCAKE_TOKEN:?manca PANCAKE_TOKEN in tools/slicing/pancake/.env}
+      PANCAKE_STAGE_CACHE_MAX_MB: "1024"
+    volumes:
+      - pancakeslicer-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 8g
+
+volumes:
+  pancakeslicer-data:
