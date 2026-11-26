@@ -1,0 +1,14 @@
+/* pensato prima di tutto per il telefono: schede una sotto l'altra, niente tabelle larghe */
+.coda-stampe .cs-riquadro { border: 1px solid #ddd; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; }
+.coda-stampe .cs-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 3px 0; }
+.coda-stampe .cs-riga input, .coda-stampe .cs-riga select { margin: 0; }
+.coda-stampe .cs-piccolo { font-size: 0.9em; color: #666; }
+.coda-stampe .cs-scheda { border-top: 1px solid #eee; padding: 6px 0; }
+.coda-stampe .cs-titolo { font-weight: bold; word-break: break-all; }
+.coda-stampe .cs-consigliata { border: 2px solid #5bb75b; border-radius: 6px; padding: 8px; margin-top: 6px; }
+.coda-stampe .cs-consigliata .btn { margin-top: 6px; }
+.coda-stampe .cs-esclusa .cs-titolo { color: #999; }
+.coda-stampe .cs-motivo { color: #b94a48; }
+.coda-stampe .cs-modulo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.coda-stampe .cs-modulo label { margin: 0; }
+.coda-stampe .cs-avviso { background: #dff0d8; color: #3c763d; border-radius: 4px; padding: 4px 8px; margin: 4px 0; }

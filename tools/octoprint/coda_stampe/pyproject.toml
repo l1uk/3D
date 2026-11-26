@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "OctoPrint-CodaStampe"
+version = "0.1.0"
+description = "Coda di stampa con priorità, contatore della bobina e pulizia dei G-code vecchi"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.entry-points."octoprint.plugin"]
+coda_stampe = "octoprint_coda_stampe"
+
+[tool.setuptools]
+packages = ["octoprint_coda_stampe"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+octoprint_coda_stampe = ["templates/*.jinja2", "static/js/*.js", "static/css/*.css"]

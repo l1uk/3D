@@ -1,0 +1,84 @@
+<div id="coda-stampe" class="coda-stampe">
+
+  <!-- ===== bobina e spazio ===== -->
+  <div class="cs-riquadro">
+    <div class="cs-riga">
+      <strong>Bobina</strong>
+      <span data-bind="text: bobinaTesto"></span>
+      <button class="btn btn-mini" data-bind="click: apriBobina">modifica</button>
+    </div>
+    <div class="cs-riga cs-piccolo" data-bind="visible: spazioTesto">
+      <strong>Spazio SD</strong> <span data-bind="text: spazioTesto"></span>
+    </div>
+    <div class="cs-modulo" data-bind="visible: bobinaAperta">
+      <label>Materiale <input type="text" class="input-small" data-bind="value: bMateriale"></label>
+      <label>Colore <input type="text" class="input-small" data-bind="value: bColore"></label>
+      <label>Grammi rimasti <input type="number" class="input-small" data-bind="value: bGrammi"></label>
+      <button class="btn btn-primary btn-small" data-bind="click: salvaBobina">salva</button>
+      <button class="btn btn-small" data-bind="click: function() { bobinaAperta(false) }">annulla</button>
+      <div class="cs-piccolo">Bobina nuova: metti il peso del filamento (es. 1000). I grammi poi scendono da soli a ogni stampa.</div>
+    </div>
+  </div>
+
+  <!-- ===== prossima stampa ===== -->
+  <div class="cs-riquadro cs-prossima">
+    <div class="cs-riga">
+      <strong>Ho a disposizione</strong>
+      <input type="number" step="0.5" min="0" class="input-mini" data-bind="value: ore, valueUpdate: 'input'"> ore
+      <span class="cs-piccolo">(vuoto = nessun limite)</span>
+    </div>
+    <!-- ko if: prossima -->
+    <div class="cs-scheda cs-consigliata">
+      <div class="cs-titolo">Prossima: <span data-bind="text: prossima().nomeBreve"></span></div>
+      <div class="cs-piccolo" data-bind="text: prossima().dettagli"></div>
+      <button class="btn btn-success" data-bind="click: function() { $root.avvia(prossima()) }, enable: $root.stampanteLibera">Piatto libero: avvia</button>
+      <span class="cs-piccolo" data-bind="visible: !stampanteLibera()">(stampante occupata o non connessa)</span>
+    </div>
+    <!-- /ko -->
+    <!-- ko ifnot: prossima -->
+    <div class="cs-piccolo">Niente in coda che ci stia (tempo, filamento o colore): guarda i motivi qui sotto.</div>
+    <!-- /ko -->
+  </div>
+
+  <!-- ===== coda ===== -->
+  <div class="cs-riquadro">
+    <div class="cs-riga"><strong>Coda</strong> <span class="cs-piccolo" data-bind="text: codaRiassunto"></span></div>
+    <div class="cs-avviso" data-bind="visible: avviso, text: avviso"></div>
+    <!-- ko foreach: codaOrdinata -->
+    <div class="cs-scheda" data-bind="css: { 'cs-esclusa': motivo }">
+      <div class="cs-titolo" data-bind="text: nomeBreve"></div>
+      <div class="cs-piccolo" data-bind="text: dettagli"></div>
+      <div class="cs-piccolo cs-motivo" data-bind="visible: motivo, text: motivo"></div>
+      <div class="cs-riga">
+        priorità
+        <select class="input-mini" data-bind="options: [5,4,3,2,1], value: prioritaScelta"></select>
+        <button class="btn btn-mini" data-bind="click: function() { $root.avvia($data) }, enable: $root.stampanteLibera">avvia</button>
+        <button class="btn btn-mini" data-bind="click: function() { $root.togli($data) }">togli</button>
+      </div>
+    </div>
+    <!-- /ko -->
+    <div class="cs-modulo">
+      <select data-bind="options: fileFuoriCoda, optionsText: 'nome', value: daAggiungere, optionsCaption: 'aggiungi un G-code caricato…'"></select>
+      <select class="input-mini" data-bind="options: [5,4,3,2,1], value: prioritaNuova"></select>
+      <input type="text" class="input-small" placeholder="colore" data-bind="value: coloreNuovo">
+      <button class="btn btn-small" data-bind="click: aggiungi, enable: daAggiungere">aggiungi</button>
+    </div>
+  </div>
+
+  <!-- ===== pulizia SD ===== -->
+  <div class="cs-riquadro">
+    <div class="cs-riga">
+      <strong>Pulizia</strong>
+      G-code già stampati da più di
+      <input type="number" min="0" class="input-mini" data-bind="value: giorni, valueUpdate: 'input'"> giorni, non in coda
+    </div>
+    <!-- ko foreach: candidatiPulizia -->
+    <label class="cs-riga cs-piccolo">
+      <input type="checkbox" data-bind="checked: scelto">
+      <span data-bind="text: testo"></span>
+    </label>
+    <!-- /ko -->
+    <div class="cs-piccolo" data-bind="visible: candidatiPulizia().length === 0">Niente da pulire.</div>
+    <button class="btn btn-danger btn-small" data-bind="click: elimina, visible: candidatiPulizia().length, text: eliminaTesto"></button>
+  </div>
+</div>
