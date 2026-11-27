@@ -13,7 +13,7 @@ Workspace di progetti 3D parametrici per stampa FDM. Una cartella per progetto (
 - Filamento principale: PLA Bambu Lab. Ugello 0.4 di serie; ugello 0.2 per dettagli fini (es. Manneken della BOMBONIERA, layer 0.08–0.12).
 - Volume utile: considerare circa 220 × 220 × 250 mm. Pezzi più grandi vanno divisi con un incastro (es. leggio KORG in metà).
 - Calibrazione e profilo Cura: vedi `CALIBRATION/README.md` e `CALIBRATION/GUIDA_FILE.md`. Line width 0.42 mm, layer 0.2 mm.
-- Tolleranze: convenzione `diametro_foro = diametro_perno + gioco` (gioco diametrale). Valori in uso: 0.25–0.30 mm per incastri a pressione o linguette, 0.5 mm per rotazione libera o sedi. Il valore misurato per questa macchina si ricava da `CALIBRATION/stl/02_tolleranze.stl`; se l'utente lo comunica, aggiornare questa sezione.
+- Tolleranze: convenzione `diametro_foro = diametro_perno + gioco` (gioco TOTALE, metà per lato). **Valori misurati su questa macchina** (PLA, ugello 0.4, fori verticali in pezzi stampati piatti): incastro a pressione **0,55–0,65** (linguetta BOMBONIERA 0,55 col provino del 19/11; asta a D nei mozzi CUBI_NATALE 0,65 col calibro del 27/11: le facce piatte dell'asta sdraiata vengono ~0,08 più spesse); rotazione libera **0,5** (foro 5,3 su asta 4,8). Per incastri nuovi partire da qui e fare comunque un provino a 3–5 valori.
 
 ## Setup in breve
 
