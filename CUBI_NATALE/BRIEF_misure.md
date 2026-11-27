@@ -35,6 +35,13 @@ Niente cambi filamento a metà stampa: un colore per pezzo.
 - Clip in PLA poco flessibili: vanno stampate in PETG.
 - La proprietaria preferisce stampare **senza brim**: affettare i pezzi del kit con `adhesion_type=skirt`.
 
+## Calibro fori (2026-11-27) → valori adottati
+- Fori tondi: 5,2 stretto, 5,4 un po' largo → **D_FORO 5,3**. Clip spostate di +0,1 (gambo 5,0, creste 5,5/5,6/5,7)
+  per mantenere lo stesso gioco e lo stesso scatto.
+- Fori a D: 0,6 non entra (da tutte e due le facce), 0,7 troppo largo → **GIOCO_DD 0,65** + smusso d'imbocco 0,5
+  a 45° su entrambe le facce dei mozzi (`foro_mozzo`).
+- Verifica: `gcode/piatto_argano_PLA.gcode` (ingranaggi 10/30, manovella, rocchetto, 2 aste; 1 h 38, 15 g, senza brim).
+
 ## Cosa manca
 1. Esito del piatto di test: quale variante di dente scatta bene (1, 2 o 3 puntini).
 2. Decidere il modello principale del manuale (ascensore della miniera o mulino) e i pezzi del catalogo.

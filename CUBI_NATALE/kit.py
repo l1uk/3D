@@ -36,12 +36,12 @@ SPESS = 5.0       # spessore unico: parete dei cubi, listelli, piastre (mm)
 PARETE = SPESS
 SVASO_D = 6.4     # svasatura dei fori su listelli e piastre (sede della cresta)
 SVASO_H = 0.8
-D_FORO = 5.2      # foro dei blocchi (mm) — da tarare col test
+D_FORO = 5.3      # foro dei blocchi (mm). Calibro 27/11: 5,2 stretto, 5,4 un po' largo
 SMUSSO = 0.5      # smusso degli spigoli esterni (anche anti "piede d'elefante")
 
 # Perno a scatto (stampato sdraiato su un piatto, i bracci flettono nel piano XY)
-D_PERNO = 4.9     # gambo nella parete: gioco 0,3 sul foro
-D_DENTE = 5.5     # cresta: interferenza (D_DENTE - D_FORO)/2 per braccio — VARIANTI nel test
+D_PERNO = 5.0     # gambo nella parete: gioco 0,3 sul foro
+D_DENTE = 5.6     # cresta (+0,1 col foro da 5,3): interferenza (D_DENTE - D_FORO)/2 per braccio — VARIANTI nel test
 H_PIATTI = 3.8    # distanza tra i piatti del perno (appoggio sul piatto di stampa)
 FESSURA = 1.4     # larghezza della fessura che rende elastici i bracci
 PIENO = 1.6       # tratto pieno al centro del perno (dove lavora a taglio)
@@ -52,7 +52,8 @@ INVITO = 0.35     # smusso d'imbocco in punta
 D_ASSE = 4.8      # gira nel foro D_FORO (gioco 0,4 diametrale)
 PIATTI_ASSE = 3.8
 L_ASSE = 40.0
-GIOCO_DD = 0.2    # gioco del foro a doppio piatto nei mozzi (forzamento leggero)
+GIOCO_DD = 0.65   # gioco del foro a D nei mozzi. Calibro 27/11: 0,6 non entra, 0,7 troppo largo
+SMUSSO_DD = 0.5   # smusso d'imbocco dei fori a D (il primo strato stampato restringe il foro)
 
 # Ingranaggi
 MODULO = 1.5
@@ -66,7 +67,7 @@ TESTA_MIN = 0.6   # spessore minimo in testa al dente (mm): sotto, l'ugello da 0
 N_FORI = 7        # listello di default
 NX, NY = 5, 5     # piastra di default
 
-VARIANTI_DENTE = [5.4, 5.5, 5.6]
+VARIANTI_DENTE = [5.5, 5.6, 5.7]
 CAL_DD = [0.3, 0.4, 0.5, 0.6, 0.7]      # calibro: gioco dei fori a D (tacche 1..5 sul lato lungo)
 CAL_TONDI = [5.2, 5.4, 5.6]             # calibro: fori tondi (tacche 1..3 sull'altro lato)   # per il piatto di test: 1, 2, 3 puntini
 
@@ -171,6 +172,20 @@ def doppio_piatto(lung, gioco=0.0, z0=0.0):
                     align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((0, 0, -1))
             ).translate((0, 0, z0))
 
+def foro_mozzo(h):
+    """Foro a D passante per un mozzo alto h (da z=0 a z=h), con smusso
+    d'imbocco SMUSSO_DD su tutte e due le facce."""
+    f = doppio_piatto(h + 2, GIOCO_DD, -1)
+    r = (D_ASSE + GIOCO_DD) / 2
+    for z, verso in ((0, 1), (h, -1)):
+        # cono a 45°: raggio r+SMUSSO_DD sulla faccia, r a profondità SMUSSO_DD
+        cono = Cone(r + SMUSSO_DD + 1, r - 1, SMUSSO_DD + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        if verso > 0:
+            f += cono.translate((0, 0, -1))
+        else:
+            f += cono.rotate(Axis.X, 180).translate((0, 0, h + 1))
+    return f
+
 def asse(lung=L_ASSE):
     # sdraiato su un piatto: asse lungo X
     a = Cylinder(D_ASSE / 2, lung).rotate(Axis.Y, 90) & Box(lung + 2, 10, PIATTI_ASSE)
@@ -217,7 +232,7 @@ def ingranaggio(z, x=0.0, spess=SPESS_INGR):
     vv = [Vector(R * cos(t), R * sin(t), 0) for R, t in pts]
     sez = Face(Wire.make_polygon(vv, close=True))
     g = extrude(sez, amount=spess)
-    g -= doppio_piatto(spess + 2, GIOCO_DD, -1)
+    g -= foro_mozzo(spess)
     return g, ra
 
 # =====================================================================
@@ -228,14 +243,14 @@ def manovella():
     b = extrude(SlotCenterToCenter(braccio, 11), amount=5).translate((braccio / 2, 0, 0))
     b += Cylinder(6, 8, align=(Align.CENTER, Align.CENTER, Align.MIN))          # mozzo
     b += Cylinder(3.2, 20, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((braccio, 0, 0))
-    b -= doppio_piatto(12, GIOCO_DD, -1)
+    b -= foro_mozzo(8)                                # mozzo alto 8
     return b
 
 def rocchetto():
     prof = [(0, 0), (11, 0), (11, 2), (5, 2.5), (5, 12), (11, 18), (11, 19), (0, 19)]
     sez = Face(Wire.make_polygon([Vector(x, 0, y) for x, y in prof], close=True))
     r = revolve(sez, axis=Axis.Z)
-    r -= doppio_piatto(21, GIOCO_DD, -1)
+    r -= foro_mozzo(19)
     # foro per legare lo spago
     r -= Cylinder(1.0, 12, align=(Align.CENTER, Align.CENTER, Align.CENTER)).rotate(
         Axis.X, 90).translate((0, 0, 7))
@@ -323,6 +338,16 @@ elif parte == "gancio":
     risultato = gancio()
 elif parte == "cucchiaio":
     risultato = cucchiaio()
+elif parte == "piatto_argano":
+    # ---- verifica dei mozzi col gioco nuovo (0,65 + smussi): i pezzi neri dell'argano
+    risultato = Compound(children=[
+        al_piatto(ingranaggio(30, -X_CORR)[0], 0, 0),
+        al_piatto(ingranaggio(10, X_CORR)[0], 52, 0),
+        al_piatto(manovella(), 52, 24),
+        al_piatto(rocchetto(), 75, 0),
+        al_piatto(asse(), 0, 52),
+        al_piatto(asse(), 0, 60),
+    ])
 else:
     # ---- piatto di test: tutto il necessario per provare scatto e argano 1:3 ----
     pezzi = []
