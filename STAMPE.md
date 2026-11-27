@@ -3,7 +3,7 @@
 Aggiornato al 2026-11-26 (supporto ciotole fatto, pulsante tolto, bomboniere: 5–10 prima di Natale). Stampante: Ender 3 V2, ugello **0,4** montato salvo dove indicato.
 Tempi e grammi ricalcolati dai G-code (l'intestazione `;TIME:` di CuraEngine da riga di comando è
 un segnaposto: per tutti dice 111 min). Il tempo reale dei pezzi grandi di solito è un po' più lungo.
-PLA alla bobina nuova: 205 °C (vedi `tools/slicing/` e la nota in `GUIDA_AI_3D.md`).
+PLA alla bobina nuova: 205 °C. Tutti i G-code della lista sono affettati a 205 (bomboniere riaffettate il 27/11).
 
 Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 

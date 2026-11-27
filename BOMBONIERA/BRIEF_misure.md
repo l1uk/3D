@@ -53,7 +53,7 @@ critico (175 mm, 170 g), da 0,99 a 1,01 N per gli altri; un tap normale è ~0,5 
   fianchi_x4, sedute_x8, schienali_x6, manneken_x10_coppie), `stl/test/` (test_giunti,
   test_tenone). Esportati con `clearance = gioco_manneken = 0,55`, tranne `test_giunti`, che è
   quello già stampato.
-- G-code PLA 0.4 (`gcode/`, profilo `pla.json`): `test_giunti_pla_v2` 1h09m 9,4 g;
+- G-code PLA 0.4 (`gcode/`, profilo `pla.json`, **205 °C** per la bobina nuova dal 27/11): `test_giunti_pla_v2` 1h09m 9,4 g;
   `panchina_x1_PLA` 4h37m 44,5 g; `fianchi_x4_PLA` 4h14m 37,6 g; `sedute_x8_PLA` 9h21m 84,2 g;
   `schienali_x6_PLA` 8h11m 94,8 g. Non esiste ancora il G-code dei Manneken (0.2).
 - `gcode/test_giunti_pla.gcode` e `stampa/test_giunti_pla.json` sono il provino v1, troppo

@@ -1,6 +1,11 @@
 {
  "profile": "../../tools/slicing/profili/pla.json",
- "global": {},
+ "global": {
+  "material_print_temperature": 205,
+  "material_print_temperature_layer_0": 205,
+  "material_initial_print_temperature": 205,
+  "material_final_print_temperature": 205
+ },
  "meshes": [
   {
    "file": "../stl/piatti/sedute_x8_ugello04.stl"
