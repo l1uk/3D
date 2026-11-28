@@ -318,6 +318,9 @@ def calibro_fori():
                 (x + (t - (k - 1) / 2) * 1.8, y0, -1))
     return s
 
+# piatto notturno della struttura (quantità)
+N_PIASTRE55, N_PIASTRE52, N_LIST7, N_LIST5, N_TRAVI, N_CUBI = 0, 2, 2, 2, 2, 8   # ~8 h
+LATO_PIATTO, SPAZIO = 180.0, 5.0     # 180: lascia posto al contorno di spurgo (X 3..217)
 CAL_NERV = [0.3, 0.4, 0.5]              # calibro costoline (tacche 1..3)
 
 def calibro_nervature():
@@ -364,6 +367,30 @@ elif parte == "listello":
     risultato = listello()
 elif parte == "piastra":
     risultato = piastra()
+elif parte == "piatto_struttura":
+    # ---- pezzi bianchi del kit (fori tondi tarati): impaccati a righe sul piatto
+    elenco = ([piastra(5, 5)] * N_PIASTRE55 + [piastra(5, 2)] * N_PIASTRE52 + [listello(7)] * N_LIST7
+              + [listello(5)] * N_LIST5 + [blocco(1, 1, 3).rotate(Axis.Y, 90)] * N_TRAVI
+              + [blocco()] * N_CUBI)
+    # righe "first fit": ogni pezzo va nella prima riga dove ci sta (larghezza libera e
+    # altezza della riga), così i cubi riempiono i buchi in fondo alle righe alte
+    pezzi, righe = [], []                            # riga = [y, altezza, x libera]
+    for s_ in elenco:
+        bb = s_.bounding_box()
+        w, h = bb.size.X, bb.size.Y
+        for r in righe:
+            if r[2] + w <= LATO_PIATTO and h <= r[1]:
+                break
+        else:
+            y0 = righe[-1][0] + righe[-1][1] + SPAZIO if righe else 0.0
+            r = [y0, h, 0.0]
+            righe.append(r)
+        # nelle righe alte i pezzi bassi si impilano in colonna
+        pezzi.append(al_piatto(s_, r[2], r[0]))
+        r[2] += w + SPAZIO
+    alto = righe[-1][0] + righe[-1][1]
+    assert alto <= LATO_PIATTO, f"non ci sta sul piatto ({alto:.0f} mm)"
+    risultato = Compound(children=pezzi)
 elif parte == "calibro_nervature":
     risultato = calibro_nervature()
 elif parte == "calibro_fori":
