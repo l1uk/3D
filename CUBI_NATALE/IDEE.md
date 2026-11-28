@@ -45,6 +45,22 @@ niente (tavolo compreso); i bracci mobili arrivano dove devono senza urtare.
 | **Blocco motore** | scatola per motoriduttore TT + portapile 2×AA | uscita con foro a D compatibile con l'asta | media (da comprare il motore) |
 | **Parete delle biglie** | canali, imbuto, scambio, ascensore a palette | il gran finale pensato all'inizio; tanti pezzi e tante ore: dopo Natale | alta |
 
+## Motori termici (idee del 28/11, tutte dopo Natale)
+Limiti: il PLA si ammorbidisce a ~55–60 °C, quindi niente fiamme o acqua bollente vicino ai pezzi in PLA. Un motore
+termico vero dà pochi milliwatt: muove il suo volano, non gli ingranaggi del kit. Per Natale al massimo una scheda
+"come funziona un motore" in "Inventa tu".
+
+| Idea | Termico? | Pezzi nuovi / da comprare | Note tecniche | Fatica |
+|---|---|---|---|---|
+| **Motore "a vista" (pistone, biella, manovella)** | modello del meccanismo, a manovella | cilindro (pezzo nuovo: la cavità del cubo è solo 5 mm), pistone, ingranaggi da **20 e 40 denti** per l'albero a camme, camme, valvole (listelli) | biella = listello; il 4 tempi vuole l'albero a camme a 1:2: 20+40 → interasse 45 mm, in griglia (z1+z2 = 60). Riusa la camma del "martello del fabbro". Si vedono i 4 tempi girando piano | media |
+| **Ruota a elastici scaldata** | sì (gli elastici scaldati si accorciano) | mozzo con ganci per i raggi di elastico, supporto della lampada | il mozzo è montato fuori centro: col calore da un lato gli elastici da quella parte si accorciano, il baricentro si sposta e la ruota gira da sola. Lampada a incandescenza o IR, il mozzo in PLA lontano dal calore. **Da provare prima** con elastici veri | media |
+| **Barchetta pop-pop (toc-toc)** | sì, vapore | scafo stampato; caldaia in lamierino o tubetto di rame (Ø 3–4); lumino | la caldaia e la fiamma stanno lontane dal PLA (o il supporto del lumino in metallo). Serve un adulto e una vasca d'acqua | media |
+| **Stirling a bassa ΔT (tazza d'acqua calda)** | sì | 2 dischi di alluminio, siringa di vetro o membrana di lattice per il pistone di potenza, cuscinetti piccoli | il corpo in ABS o PETG, non in PLA (acqua a 70–80 °C); il pistone stampato non tiene l'aria, da qui siringa o membrana. Il volano stampato va bene, uscita col foro a D solo da vedere | alta |
+| **Pistoni a siringhe** (non termico, alternativa facile) | no, idraulica | siringhe da 10–20 ml, tubetto, supporti a clip per le siringhe | bracci, pinze, ponte che si alza: "la forza che si sente in mano". Supporti con fori in griglia da 15 | bassa |
+
+Ordine consigliato: motore a vista (primo aggiornamento, nessun rischio, insegna davvero come funziona un motore)
+→ ruota a elastici (esperimento termico vero e semplice) → Stirling solo se si comprano i pezzi.
+
 ## Possibile calendario (proposta)
 - **Natale**: i 4 modelli del manuale + croce (già nel mulino). La vite solo se la prova va bene.
 - **Compleanno o "aggiornamenti"**: ogni nuovo meccanismo (ruote, camma, cremagliera, conici, motore) come
