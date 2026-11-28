@@ -269,6 +269,45 @@ def rocchetto():
         Axis.X, 90).translate((0, 0, 7))
     return r
 
+def croce():
+    """Croce: 5 quadretti (centro + 4 bracci), spessa SPESS. Al centro un foro a D
+    con costoline (si blocca sull'asta e gira con lei), sui bracci fori tondi svasati
+    a 15 mm dal centro: ci si fissano listelli, piastre, cubi con le clip.
+    Serve per far girare i pezzi bianchi: pale, eliche, bracci rotanti."""
+    c = Box(3 * P, P, SPESS, align=(Align.CENTER, Align.CENTER, Align.MIN)) + \
+        Box(P, 3 * P, SPESS, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    c = chamfer(c.edges().filter_by(Axis.Z), SMUSSO)
+    c -= foro_mozzo(SPESS)
+    for x, y in ((P, 0), (-P, 0), (0, P), (0, -P)):
+        c -= Cylinder(D_FORO / 2, SPESS + 2, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((x, y, -1))
+        for z in (-1, SPESS - SVASO_H):
+            c -= Cylinder(SVASO_D / 2, SVASO_H + 1, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((x, y, z))
+    return c
+
+def vite(lung=14.0, gioco=0.3):
+    """Vite senza fine: modulo MODULO, 1 principio, diametro primitivo 15 -> ingrana con
+    l'ingranaggio da 30 a 30 mm (due fori). Angolo d'elica 5,7°: non si lascia girare
+    all'indietro (autobloccante). Verificata al CAD: 0 interferenza col 30 denti su un
+    giro intero (gioco sul filetto 0,3). Foro a D con costoline: gira con l'asta.
+    Lunga 14 (3 passi): sta in una cella libera tra due supporti.
+    Stampa IN PIEDI (asse Z): i fianchi del filetto sono a ~20° dall'orizzontale,
+    sbalzo corto (3,4 mm) — DA PROVARE."""
+    m = MODULO
+    r1 = 7.5
+    passo = pi * m
+    rf, ra = r1 - 1.25 * m, r1 + m
+    mezzo = (passo / 2 - gioco) / 2
+    t20 = tan(ALFA * pi / 180)
+    prof = [(rf - 0.4, -(mezzo + (r1 - rf + 0.4) * t20)), (ra, -(mezzo - (ra - r1) * t20)),
+            (ra, (mezzo - (ra - r1) * t20)), (rf - 0.4, (mezzo + (r1 - rf + 0.4) * t20))]
+    eli = Helix(passo, lung + 2 * passo, r1, center=(0, 0, -passo))
+    sez = Face(Wire.make_polygon([Vector(r, 0, z - passo) for r, z in prof], close=True))
+    filetto = sweep(sez, path=eli, is_frenet=True)
+    corpo = Cylinder(rf, lung, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    v = corpo + (filetto & Cylinder(ra + 1, lung, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+    v -= foro_mozzo(lung)
+    return v
+
 def gancio():
     """Gancio della gru: occhiello per lo spago + uncino a J. Stampa piatto."""
     sp = 5.0
@@ -288,6 +327,10 @@ def cucchiaio():
     for i in range(2):
         tab -= Cylinder(D_FORO / 2, 20, align=(Align.CENTER, Align.CENTER, Align.CENTER)).rotate(
             Axis.X, 90).translate(((i + .5) * P, SPESS / 2, P / 2))
+        # svasature sulle due facce, come nei listelli: lì scatta la cresta della clip
+        for y0 in (-1, SPESS - SVASO_H):
+            tab -= Cylinder(SVASO_D / 2, SVASO_H + 1, align=(Align.CENTER, Align.CENTER, Align.MIN)).rotate(
+                Axis.X, -90).translate(((i + .5) * P, y0, P / 2))
     r_est, h = 11.0, P
     coppa = Cylinder(r_est, h, align=(Align.CENTER, Align.CENTER, Align.MIN))
     coppa -= Sphere(9.0).translate((0, 0, h + 2.5))       # incavo per la biglia
@@ -396,6 +439,19 @@ elif parte == "calibro_nervature":
     risultato = calibro_nervature()
 elif parte == "calibro_fori":
     risultato = calibro_fori()
+elif parte == "vite":
+    risultato = vite()
+elif parte == "piatto_novita":
+    # pezzi nuovi da provare: croce, vite senza fine (in piedi), 2 listelli da 5 per la girandola
+    risultato = Compound(children=[
+        al_piatto(croce(), 0, 0),
+        al_piatto(vite(), 52, 0),
+        al_piatto(vite(), 52, 22),
+        al_piatto(listello(5), 0, 52),
+        al_piatto(listello(5), 0, 72),
+    ])
+elif parte == "croce":
+    risultato = croce()
 elif parte == "gancio":
     risultato = gancio()
 elif parte == "cucchiaio":

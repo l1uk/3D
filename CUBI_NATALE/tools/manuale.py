@@ -117,7 +117,226 @@ def argano():
     return pezzi, icone, viste
 
 
-MODELLI = {"argano": argano}
+# =====================================================================
+# CATAPULTA con fermo regolabile: piastra 5x5, 2 piastre 5x2 in piedi (spalle),
+# 4 cubi (squadrette), listello da 7 (braccio), cucchiaio, 3 aste, 10 clip, elastico.
+# Fulcro nel foro (y 37,5; z 42,5) delle spalle e nel foro 1 del braccio.
+# =====================================================================
+def catapulta():
+    from math import radians, sin as s_, cos as c_
+    S = K["SPESS"]
+    B, N = A.BIANCO, A.NERO
+    X, Y, Z = Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1)
+    # tutto in griglia: cubi nelle colonne 0 e 3 (x 0..15, 45..60), spalle sulle loro facce
+    # interne (x 15..20 e 40..45); tra le spalle 20 mm per braccio (5) + cucchiaio (5) + aria
+    xa, xb = P, 3 * P - S                       # spalle: x 15..20 e 40..45
+    spalla = K["piastra"](5, 2).rotate(Axis.Y, -90)
+    bb = spalla.bounding_box()
+    sp_sx = spalla.translate((xa - bb.min.X, P - bb.min.Y, S - bb.min.Z))
+    sp_dx = spalla.translate((xb - bb.min.X, P - bb.min.Y, S - bb.min.Z))
+    piv = Vector(2 * P, 2.5 * P, S + 2.5 * P)    # fulcro: x 30 (centro tra le spalle), y 37,5, z 42,5
+    (dy, dz), phi_f = A.FERMI["gittata"]
+    t = radians(-15)                            # braccio carico
+    u = Vector(0, -c_(t), s_(t)); w = Vector(0, s_(t), c_(t))
+    braccio = A.metti(K["listello"](7), (1.5 * P, P / 2, S / 2), piv, u, X)
+    foro5 = piv + u * (4 * P)
+    cucch = A.metti(K["cucchiaio"](), (P / 2, S / 2, P / 2), (piv.X - S, foro5.Y, foro5.Z), u, w)
+    centro = foro5 + u * (2 * P + 11 - P / 2) + w * (17.3 - P / 2)
+    asta_x = lambda y, z: K["doppio_piatto"](40).rotate(Axis.Y, 90).translate((piv.X - 20, y, z))
+    clip_z = perno_x().rotate(Axis.Y, 90)
+    pezzi = [("piastra", K["piastra"](5, 5), B, 1, None, 0)]
+    for nome, x in (("sx", 0), ("dx", 3 * P)):
+        for j in (1, 2):
+            c = (x + P / 2, j * P + P / 2)
+            pezzi.append((f"clip_base_{nome}{j}", clip_z.translate((*c, S)), N, 1, Z, 14))
+            pezzi.append((f"cubo_{nome}{j}", K["blocco"]().translate((x, j * P, S)), B, 1, Z, 34))
+    for nome, xs, sp, d in (("sx", xa, sp_sx, X), ("dx", xb, sp_dx, -X)):
+        for j in (1, 2):
+            pezzi.append((f"clip_spalla_{nome}{j}", perno_x().translate((xs, j * P + P / 2, S + P / 2)),
+                          N, 2, d, 12))
+        pezzi.append((f"spalla_{nome}", sp, B, 2, Z, 40))     # dall'alto: in orizzontale si incrocerebbero
+    pezzi += [
+        ("braccio", braccio, B, 3, Z, 30),
+        ("cucchiaio", cucch, N, 3, -X, 22),
+    ]
+    for k in (4, 5):                            # clip tra cucchiaio e braccio (fori 5 e 6)
+        f = piv + u * ((k) * P)
+        pezzi.append((f"clip_cucch{k}", perno_x().translate((piv.X - S / 2, f.Y, f.Z)), N, 3, -X, 12))
+    pezzi += [
+        ("fulcro", asta_x(piv.Y, piv.Z), N, 4, -X, 45),
+        ("fermo", asta_x(piv.Y + dy, piv.Z + dz), N, 5, -X, 45),
+        ("paletto", K["doppio_piatto"](40).translate((2.5 * P, 4.5 * P, 0)), N, 6, Z, 30),   # foro (2,4)
+    ]
+    foro0 = piv - u * P
+    for dx in (-1.2, 1.2):
+        pezzi.append((f"elastico{dx}", A.filo((piv.X + dx, foro0.Y, foro0.Z), (2.5 * P + dx, 4.5 * P, S + 6), 0.8),
+                      A.ELASTICO, 6, None, 0))
+    pezzi.append(("pallina", Sphere(8).translate((piv.X - S, centro.Y, centro.Z)), A.VETRO, 7, None, 0))
+    # il braccio col cucchiaio deve girare dalla carica (-15°) a ogni fermo senza urtare
+    asse_f = Axis(tuple(piv), (1, 0, 0))
+    fissi = [(n, f) for n, f, *_ in pezzi if n.startswith(("piastra", "cubo", "spalla", "paletto", "clip_base", "clip_spalla"))]
+    mob = braccio + cucch
+    for nome, ((fy, fz), phi) in A.FERMI.items():
+        fermo = asta_x(piv.Y + fy, piv.Z + fz)
+        urti = []
+        for ang in [k for k in range(0, int(phi + 15) + 1, 5)]:
+            m = mob.rotate(asse_f, -ang)           # -ang attorno a +X: la punta (verso -Y) sale
+            for n, f in fissi + [("fermo", fermo)]:
+                r = m & f
+                if r is not None and r.volume > 1e-3 and not (n == "fermo" and ang >= phi + 15 - 1):
+                    urti.append(f"{ang - 15}°:{n}")
+        print(f"fermo {nome}: corsa", "libera" if not urti else "URTA " + ", ".join(urti[:6]))
+    viste = {1: [-40, 30], 2: [-40, 25], 3: [-60, 25], 4: [-60, 20], 5: [-60, 20], 6: [130, 25],
+             7: [-50, 20], "finito": [-50, 20], "finito_retro": [130, 25]}
+    # immagini per l'esperimento degli angoli: braccio contro ciascun fermo, visto di lato
+    extra = {}
+    base = [(n, f, st) for n, f, st, *_ in pezzi
+            if not n.startswith(("braccio", "cucchiaio", "clip_cucch", "fermo", "elastico", "pallina"))]
+    for nome, ((fy, fz), phi) in A.FERMI.items():
+        rot = lambda f: f.rotate(asse_f, -(phi + 15))
+        mobili = [("braccio", rot(braccio), B), ("cucchiaio", rot(cucch), N),
+                  ("fermo", asta_x(piv.Y + fy, piv.Z + fz), N)]
+        extra[f"fermo_{nome}"] = (base + mobili, [90, 2])
+    return pezzi, {}, viste, extra
+
+
+# =====================================================================
+# GRU: piastra 5x5, colonna (cubo, cubo, trave da 3, cubo, cubo), argano 1:3 sulla trave
+# (manovella e ingranaggi DAVANTI, puleggia DIETRO), braccio = listello da 7 tenuto in
+# cima da UNA clip (si gira a mano, con attrito), cubo contrappeso, spago fino al gancio.
+# Asta della manovella a 42,5 mm: il manico (raggio ~33) passa sopra la piastra.
+# =====================================================================
+def gru():
+    S = K["SPESS"]
+    B, N = A.BIANCO, A.NERO
+    X, Y, Z = Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1)
+    x0, y0 = 2 * P, 2 * P                       # colonna nella cella (2,2)
+    xc, yc = x0 + P / 2, y0 + P / 2
+    z1, z2 = S + 2 * P + P / 2, S + 2 * P + 2.5 * P     # fori 1 e 3 della trave: 42,5 e 72,5
+    ztop = S + 7 * P                            # cima della colonna: 110
+    g10 = K["ingranaggio"](10, K["X_CORR"])[0]
+    g30 = K["ingranaggio"](30, -K["X_CORR"])[0].rotate(Axis.Z, 6)
+    clip_z = perno_x().rotate(Axis.Y, 90)
+    cubo = lambda k: K["blocco"]().translate((x0, y0, S + k * P))
+    pezzi = [("piastra", K["piastra"](5, 5), B, 1, None, 0),
+             ("clip_1", clip_z.translate((xc, yc, S)), N, 1, Z, 14),
+             ("cubo_1", cubo(0), B, 1, Z, 34),
+             ("clip_2", clip_z.translate((xc, yc, S + P)), N, 2, Z, 14),
+             ("cubo_2", cubo(1), B, 2, Z, 34),
+             ("clip_3", clip_z.translate((xc, yc, S + 2 * P)), N, 2, Z, 50),
+             ("trave", K["blocco"](1, 1, 3).translate((x0, y0, S + 2 * P)), B, 2, Z, 70),
+             ("asta_bassa", A.asse_y(40, y0 - 15.5, xc, z1), N, 3, -Y, 50),
+             ("ingr_piccolo", g10.rotate(Axis.X, 90).translate((xc, y0 - 0.5, z1)), N, 3, -Y, 26),
+             ("manovella", K["manovella"]().rotate(Axis.Z, 180).rotate(Axis.X, 90)
+              .translate((xc, y0 - 7, z1)), N, 3, -Y, 40),
+             ("asta_alta", A.asse_y(40, y0 - 7, xc, z2, giro=-6), N, 4, -Y, 52),
+             ("ingr_grande", g30.rotate(Axis.X, 90).translate((xc, y0 - 0.5, z2)), N, 4, -Y, 26),
+             ("puleggia", K["rocchetto"]().rotate(Axis.Z, -6).rotate(Axis.X, -90)
+              .translate((xc, y0 + P + 0.5, z2)), N, 4, Y, 28),
+             ("clip_4", clip_z.translate((xc, yc, S + 5 * P)), N, 5, Z, 14),
+             ("cubo_3", cubo(5), B, 5, Z, 34),
+             ("clip_5", clip_z.translate((xc, yc, S + 6 * P)), N, 5, Z, 50),
+             ("cubo_4", cubo(6), B, 5, Z, 70)]
+    # braccio: listello 7 lungo +Y sopra la colonna, foro 1 sulla colonna (y 37,5)
+    braccio = K["listello"](7).rotate(Axis.Z, 90)
+    bb = braccio.bounding_box()
+    braccio = braccio.translate((x0 - bb.min.X, yc - 1.5 * P - bb.min.Y, ztop - bb.min.Z))
+    pezzi += [("clip_braccio", clip_z.translate((xc, yc, ztop)), N, 6, Z, 14),
+              ("braccio", braccio, B, 6, Z, 30),
+              ("clip_contrappeso", clip_z.translate((xc, yc - P, ztop + S)), N, 6, Z, 40),
+              ("contrappeso", K["blocco"]().translate((x0, yc - 1.5 * P, ztop + S)), B, 6, Z, 60)]
+    # spago: su dalla puleggia (nocciolo r 5), sotto il braccio fino al foro di punta, giù al gancio
+    xs, ys, yp, zg = xc + 5.5, y0 + P + 0.5 + 9.5, yc + 5 * P, 60
+    zs = ztop - 0.6
+    pezzi += [("spago_1", A.filo((xs, ys, z2), (xs, ys, zs)), A.SPAGO, 7, None, 0),
+              ("spago_2", A.filo((xs, ys, zs), (xs, yp, zs)), A.SPAGO, 7, None, 0),
+              ("spago_3", A.filo((xs, yp, zs), (xs, yp, zg + 3.5)), A.SPAGO, 7, None, 0),
+              ("gancio", K["gancio"]().rotate(Axis.X, 90).translate((xs, yp + 2.5, zg)), N, 7, -Z, 18)]
+    # giro completo della manovella
+    asse_man = Axis((xc, 0, z1), (0, 1, 0))
+    man = next(f for n, f, *_ in pezzi if n == "manovella")
+    altri = [(n, f) for n, f, *_ in pezzi if n not in ("manovella", "asta_bassa", "ingr_piccolo")]
+    ko = []
+    for ang in range(0, 360, 30):
+        m = man.rotate(asse_man, ang)
+        if m.bounding_box().min.Z < 0.5:
+            ko.append(f"{ang}°: tavolo")
+        for n, f in altri:
+            r = m & f
+            if r is not None and r.volume > 1e-3:
+                ko.append(f"{ang}°: {n}")
+    print("giro della manovella:", "libero" if not ko else "URTA " + ", ".join(ko))
+    viste = {1: [-40, 30], 2: [-40, 25], 3: [-35, 18], 4: [-35, 18], 5: [-40, 20], 6: [-40, 22],
+             7: [140, 18], "finito": [-40, 18], "finito_retro": [140, 20]}
+    return pezzi, {}, viste
+
+
+# =====================================================================
+# MULINO a manovella: è l'argano al contrario. Manovella sull'ingranaggio GRANDE (asta
+# bassa), ingranaggio piccolo sull'asta alta, che porta dietro una girandola: croce + 2
+# listelli da 5 (uno per faccia) = 4 pale. Un giro di manovella = 3 giri di pale.
+# =====================================================================
+def mulino():
+    B, N = A.BIANCO, A.NERO
+    X, Y, Z = Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1)
+    xc = P / 2
+    z1, z2 = 2 * P + P / 2, 2 * P + 2.5 * P            # 37,5 e 67,5
+    clip_y = perno_x().rotate(Axis.Z, 90)
+    clip_z = perno_x().rotate(Axis.Y, 90)
+    # fase: grande (in basso) con un VANO in alto (90°), piccolo (in alto) girato di
+    # mezzo passo (18°) con un DENTE in basso (270°)
+    g30 = K["ingranaggio"](30, -K["X_CORR"])[0]
+    g10 = K["ingranaggio"](10, K["X_CORR"])[0].rotate(Axis.Z, 18)
+    # girandola in coordinate locali (asse = Z): croce z 0..5, listello A sotto lungo X,
+    # listello B sopra lungo Y, 4 clip
+    L5 = K["listello"](5)
+    lA = L5.translate((-2.5 * P, -P / 2, -K["SPESS"]))
+    lB = L5.rotate(Axis.Z, 90).translate((P / 2, -2.5 * P, K["SPESS"]))
+    rotore = {"croce": (K["croce"](), N), "pala_A": (lA, B), "pala_B": (lB, B)}
+    for i, (x, y, z) in enumerate(((P, 0, 0), (-P, 0, 0), (0, P, 5), (0, -P, 5))):
+        rotore[f"clip_pala{i}"] = (clip_z.translate((x, y, z)), N)
+    posa = lambda f: f.rotate(Axis.Z, -18).rotate(Axis.X, -90).translate((xc, P + 5.5, z2))
+    pezzi = [
+        ("cubo_base", K["blocco"](), B, 1, None, 0),
+        ("clip_1", clip_y.translate((xc, P, xc)), N, 1, Y, 14),
+        ("cubo_piede", K["blocco"]().translate((0, P, 0)), B, 1, Y, 34),
+        ("clip_2", clip_z.translate((xc, xc, P)), N, 2, Z, 14),
+        ("cubo_alto", K["blocco"]().translate((0, 0, P)), B, 2, Z, 34),
+        ("clip_3", clip_z.translate((xc, xc, 2 * P)), N, 2, Z, 50),
+        ("trave", K["blocco"](1, 1, 3).translate((0, 0, 2 * P)), B, 2, Z, 70),
+        ("asta_bassa", A.asse_y(40, -25, xc, z1), N, 3, -Y, 50),     # dietro a filo della trave
+        ("ingr_grande", g30.rotate(Axis.X, 90).translate((xc, -0.5, z1)), N, 3, -Y, 26),
+        ("manovella", K["manovella"]().rotate(Axis.Z, 180).rotate(Axis.X, 90)
+         .translate((xc, -7, z1)), N, 3, -Y, 40),
+        ("asta_alta", A.asse_y(40, -7, xc, z2, giro=-18), N, 4, -Y, 52),
+        ("ingr_piccolo", g10.rotate(Axis.X, 90).translate((xc, -0.5, z2)), N, 4, -Y, 26),
+    ]
+    for n, (f, st) in rotore.items():
+        dist = {"croce": 30, "pala_A": 20, "pala_B": 50}.get(n, 40)
+        pezzi.append((n, posa(f), st, 5, Y, dist))
+    # giri completi: manovella e girandola
+    def giro(nome_mob, asse, esclusi):
+        mob = [f for n, f, *_ in pezzi if n in nome_mob]
+        m0 = Compound(children=mob) if len(mob) > 1 else mob[0]
+        altri = [(n, f) for n, f, *_ in pezzi if n not in nome_mob and n not in esclusi]
+        ko = []
+        for ang in range(0, 360, 20):
+            m = m0.rotate(asse, ang)
+            if m.bounding_box().min.Z < 0.5:
+                ko.append(f"{ang}°:tavolo")
+            for n, f in altri:
+                r = m & f
+                if r is not None and r.volume > 1e-3:
+                    ko.append(f"{ang}°:{n}")
+        return "libero" if not ko else "URTA " + ", ".join(ko[:6])
+    print("giro della manovella:", giro({"manovella"}, Axis((xc, 0, z1), (0, 1, 0)), {"asta_bassa", "ingr_grande"}))
+    print("giro della girandola:", giro(set(rotore), Axis((xc, 0, z2), (0, 1, 0)), {"asta_alta"}))
+    viste = {1: [-55, 28], 2: [-55, 22], 3: [-35, 15], 4: [-35, 12], 5: [145, 15],
+             "finito": [-35, 12], "finito_retro": [145, 15]}
+    return pezzi, {}, viste
+
+
+MODELLI = {"argano": argano, "catapulta": catapulta, "gru": gru, "mulino": mulino}
 
 # Tutti i pezzi del kit (catalogo "I pezzi" del manuale): nome file icona -> funzione
 ICONE_KIT = {
@@ -126,6 +345,7 @@ ICONE_KIT = {
     "listello5": lambda: K["listello"](5),
     "listello7": lambda: K["listello"](7),
     "piastra": lambda: K["piastra"](5, 5),
+    "piastra52": lambda: K["piastra"](5, 2),
     "clip": lambda: K["perno"](),
     "asta": lambda: K["asse"](),
     "ingr10": lambda: K["ingranaggio"](10, K["X_CORR"])[0],
@@ -133,9 +353,10 @@ ICONE_KIT = {
     "manovella": lambda: K["manovella"](),
     "puleggia": lambda: K["rocchetto"](),
     "gancio": lambda: K["gancio"](),
+    "croce": lambda: K["croce"](),
     "cucchiaio": lambda: K["cucchiaio"](),
 }
-BIANCHI = ("cubo", "trave3", "listello5", "listello7", "piastra")
+BIANCHI = ("cubo", "trave3", "listello5", "listello7", "piastra", "piastra52")
 
 
 def icone_kit(render):
@@ -151,7 +372,7 @@ def icone_kit(render):
 # Costruzione dei passi e render
 # =====================================================================
 def controlla_finito(pezzi):
-    solidi = [(n, f) for n, f, *_ in pezzi if not n.startswith("spago")]
+    solidi = [(n, f) for n, f, *_ in pezzi if not n.startswith(("spago", "elastico", "pallina"))]
     ko = 0
     for i, (a, fa) in enumerate(solidi):
         for b, fb in solidi[i + 1:]:
@@ -159,6 +380,9 @@ def controlla_finito(pezzi):
             v = r.volume if r is not None else 0
             # le aste attraversano i mozzi: lì il contatto è voluto solo se il volume è ~0
             if v > 1e-3:
+                # asta in un mozzo a D: le costoline stringono l'asta apposta (pochi centesimi di mm3)
+                if (a.startswith(("asta", "fulcro", "fermo", "paletto")) or b.startswith(("asta", "fulcro", "fermo", "paletto"))) and v < 0.3:
+                    continue
                 print(f"[ATTENZIONE] interferenza {a} / {b}: {v:.3f} mm3"); ko += 1
     print("interferenze del modello finito:", "nessuna" if not ko else ko)
 
@@ -207,7 +431,9 @@ def main():
     if modello == "pezzi":                      # solo le icone di tutto il kit
         esegui(icone_kit(render), render)
         return
-    pezzi, icone, viste = MODELLI[modello]()
+    r = MODELLI[modello]()
+    pezzi, icone, viste = r[:3]
+    extra = r[3] if len(r) > 3 else {}
     controlla_finito(pezzi)
     cartella = QUI / "manuale" / "img" / modello
     cartella.mkdir(parents=True, exist_ok=True)
@@ -218,6 +444,8 @@ def main():
     finito = [(n, f, s) for n, f, s, *_ in pezzi]
     jobs.append(scrivi_render("finito", cartella, finito, viste["finito"], ris=(1400, 1100), campioni=64))
     jobs.append(scrivi_render("finito_retro", cartella, finito, viste["finito_retro"], ris=(1400, 1100), campioni=64))
+    for nome, (oggetti, vista) in extra.items():
+        jobs.append(scrivi_render(nome, cartella, oggetti, vista, ris=(900, 700), campioni=40))
     print(f"{n_passi} passi; config in {cartella}/stl/*/render.json (icone: manuale.py pezzi --render)")
     esegui(jobs, render)
 

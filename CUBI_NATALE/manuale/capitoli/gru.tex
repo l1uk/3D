@@ -1,0 +1,126 @@
+% ======================================================================
+% Modello 3: la gru (argano 1:3 + braccio girevole + contrappeso)
+% Immagini: img/gru/passo_N, finito, finito_retro (tools/manuale.py gru)
+% Geometria: colonna su piastra (cubo, cubo, trave, cubo, cubo), asta della manovella a
+% 42,5 mm; braccio = listello 7 tenuto da UNA clip nel suo foro 2 (si gira a mano);
+% contrappeso sul foro 1; gancio dall'ultimo foro (a 75 mm dalla colonna).
+% ======================================================================
+\chapter{La gru}
+
+\begin{minipage}[c]{0.52\linewidth}
+  La \textbf{gru} è un argano messo in alto, con un braccio lungo che porta il carico
+  lontano dalla torre. Il tuo braccio \textbf{gira}: puoi prendere un oggetto da una parte
+  del tavolo e posarlo dall'altra.
+
+  \textbf{Cosa scoprirai:} perché le gru vere hanno un blocco pesante dalla parte
+  opposta al gancio, il \textbf{contrappeso}.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}
+  \includegraphics[width=\linewidth]{img/gru/finito}
+\end{minipage}
+
+\begin{consiglio}
+  La parte bassa della gru è uguale all'argano del Modello 1, solo più in alto e sopra
+  una piastra. Se hai già costruito l'argano, i passi 3 e 4 ti saranno familiari.
+\end{consiglio}
+
+\section{I pezzi che ti servono}
+\begin{center}
+\pezzo{piastra}{1}{piastra 5$\times$5}\hfill
+\pezzo{cubo}{5}{cubo}\hfill
+\pezzo{trave3}{1}{trave da 3}\hfill
+\pezzo{listello7}{1}{listello da 7}\\[4mm]
+\pezzo{clip}{7}{clip}\hfill
+\pezzo{asta}{2}{asta}\hfill
+\pezzo{ingr10}{1}{ingranaggio piccolo}\hfill
+\pezzo{ingr30}{1}{ingranaggio grande}\\[4mm]
+\pezzo{manovella}{1}{manovella}\hfill
+\pezzo{puleggia}{1}{puleggia}\hfill
+\pezzo{gancio}{1}{gancio}\hfill
+\begin{minipage}[t]{0.23\linewidth}\centering\vspace{8mm}
+  {\bfseries\Large 60\,cm}\\ {\small di spago}
+\end{minipage}
+\end{center}
+
+
+
+\clearpage
+\section{Montaggio}
+
+\passo{1}{La base}{img/gru/passo_1}
+  {\pezzino{piastra}{1} \pezzino{cubo}{1} \pezzino{clip}{1}}
+  {Fissa un cubo con una clip nel \textbf{foro centrale} della piastra.}
+
+\passo{2}{La torre}{img/gru/passo_2}
+  {\pezzino{cubo}{1} \pezzino{trave3}{1} \pezzino{clip}{2}}
+  {Sopra il cubo, con una clip, un altro cubo; sopra ancora, con un'altra clip, la trave da 3
+   in piedi.}
+
+\passo{3}{Manovella e ingranaggio piccolo}{img/gru/passo_3}
+  {\pezzino{asta}{1} \pezzino{ingr10}{1} \pezzino{manovella}{1}}
+  {Scegli il \textbf{davanti} della gru. Infila un'asta nel \textbf{foro più basso} della trave,
+   da davanti, lasciandone fuori un dito. Spingi l'ingranaggio piccolo vicino alla trave
+   e davanti a lui la manovella. Fai un giro di manovella: non deve toccare niente.}
+
+\passo{4}{Ingranaggio grande e puleggia}{img/gru/passo_4}
+  {\pezzino{asta}{1} \pezzino{ingr30}{1} \pezzino{puleggia}{1}}
+  {Seconda asta nel \textbf{foro più alto} della trave. Davanti l'ingranaggio grande, che
+   deve ingranare col piccolo; \textbf{dietro} la puleggia.}
+
+\passo{5}{In cima}{img/gru/passo_5}
+  {\pezzino{cubo}{2} \pezzino{clip}{2}}
+  {Altri due cubi sopra la trave, ognuno con la sua clip. Ora la torre è più alta
+   dell'ingranaggio grande.}
+
+\passo{6}{Il braccio e il contrappeso}{img/gru/passo_6}
+  {\pezzino{listello7}{1} \pezzino{cubo}{1} \pezzino{clip}{2}}
+  {Appoggia il listello da 7 in cima alla torre, rivolto verso il \textbf{dietro}, e fissalo
+   con \textbf{una sola} clip nel suo \textbf{secondo foro}: con una clip sola il braccio
+   può girare. Sul primo foro, quello che sporge davanti, fissa un cubo: è il
+   \textbf{contrappeso}.}
+
+\passo{7}{Spago e gancio}{img/gru/passo_7}
+  {\pezzino{gancio}{1}}
+  {Lega lo spago alla puleggia. Portalo su fino al braccio, fallo correre \textbf{sotto} il
+   braccio e infilalo nell'\textbf{ultimo foro}, poi legalo al gancio. Gira la manovella:
+   il gancio sale!}
+
+\clearpage
+\section{Fatto!}
+\begin{center}
+  \includegraphics[width=0.48\linewidth]{img/gru/finito}\hfill
+  \includegraphics[width=0.48\linewidth]{img/gru/finito_retro}
+\end{center}
+
+\section{Come funziona}
+Il gancio pende lontano dalla torre: un peso appeso lì \textbf{fa leva} e tende a far
+piegare la gru in avanti. Più il peso è lontano, più la leva è forte: conta
+\emph{peso $\times$ distanza}.
+
+Il contrappeso sta dall'altra parte e fa leva al contrario. Quando
+\textbf{peso $\times$ distanza} è uguale dalle due parti, la gru è in \textbf{equilibrio},
+come un'altalena con due bambini dello stesso peso alla stessa distanza.
+
+\begin{losapevi}
+  Le gru a torre dei cantieri hanno blocchi di cemento come contrappeso, dietro la cabina.
+  E il gruista non può alzare qualsiasi peso ovunque: più il carico è lontano dalla torre,
+  meno ne può sollevare. Sul braccio c'è una tabella proprio per questo!
+\end{losapevi}
+
+\section{Esperimenti}
+\begin{esperimento}{senza contrappeso}
+  Togli il cubo contrappeso e appendi al gancio qualcosa di leggero (un mazzo di chiavi,
+  un astuccio). Cosa fa la gru? Rimetti il contrappeso: cambia qualcosa?
+\end{esperimento}
+
+\begin{esperimento}{la tabella del gruista}
+  Fai uscire lo spago da fori del braccio sempre più \textbf{vicini} alla torre e prova a
+  sollevare lo stesso oggetto. Da quale foro la gru lo regge meglio? Prova anche a mettere
+  il contrappeso più lontano (spostando il braccio) o a usare due cubi.
+\end{esperimento}
+
+\begin{esperimento}{il trasloco}
+  Metti tre oggetti leggeri da una parte del tavolo. Usando solo la manovella e girando il
+  braccio, spostali tutti dall'altra parte senza toccarli con le mani. Quanto tempo ci
+  metti? Sfida qualcuno!
+\end{esperimento}

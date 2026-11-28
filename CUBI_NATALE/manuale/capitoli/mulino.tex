@@ -1,0 +1,111 @@
+% ======================================================================
+% Modello: il mulino a manovella (moltiplica 1:3)
+% Immagini: img/mulino/passo_N, finito, finito_retro (tools/manuale.py mulino)
+% Geometria: come l'argano (cubo, cubo, trave + piede dietro), ma la manovella è
+% sull'ingranaggio GRANDE (asta bassa, 37,5 mm) e la girandola (croce + 2 listelli da 5)
+% sull'asta alta dietro, col piccolo davanti. Pale di raggio ~38 mm.
+% ======================================================================
+\chapter{Il mulino a manovella}
+
+\begin{minipage}[c]{0.52\linewidth}
+  Nell'argano l'ingranaggio piccolo faceva girare il grande: \textbf{piano ma forte}.
+  Qui è il contrario: giri l'ingranaggio \textbf{grande} e lui fa girare il piccolo,
+  che porta quattro pale. Le pale girano \textbf{veloci}.
+
+  \textbf{Cosa scoprirai:} che gli ingranaggi possono anche \emph{moltiplicare la velocità},
+  e perché le pale di un ventilatore sono storte.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}
+  \includegraphics[width=\linewidth]{img/mulino/finito}
+\end{minipage}
+
+\section{I pezzi che ti servono}
+\begin{center}
+\pezzo{cubo}{3}{cubo}\hfill
+\pezzo{trave3}{1}{trave da 3}\hfill
+\pezzo{clip}{7}{clip}\hfill
+\pezzo{asta}{2}{asta}\\[4mm]
+\pezzo{ingr30}{1}{ingranaggio grande}\hfill
+\pezzo{ingr10}{1}{ingranaggio piccolo}\hfill
+\pezzo{manovella}{1}{manovella}\hfill
+\pezzo{croce}{1}{croce}\\[4mm]
+\pezzo{listello5}{2}{listello da 5}
+\end{center}
+
+\clearpage
+\section{Montaggio}
+
+\passo{1}{La base}{img/mulino/passo_1}
+  {\pezzino{cubo}{2} \pezzino{clip}{1}}
+  {Come per l'argano: due cubi uniti da una clip. Il secondo è il \textbf{piede} e sta
+   \textbf{dietro}.}
+
+\passo{2}{La colonna}{img/mulino/passo_2}
+  {\pezzino{cubo}{1} \pezzino{trave3}{1} \pezzino{clip}{2}}
+  {Sul primo cubo (non sul piede): una clip, un cubo, un'altra clip e la trave da 3 in piedi.}
+
+\passo{3}{Manovella e ingranaggio grande}{img/mulino/passo_3}
+  {\pezzino{asta}{1} \pezzino{ingr30}{1} \pezzino{manovella}{1}}
+  {Infila un'asta nel \textbf{foro più basso} della trave, da davanti, finché dietro arriva
+   \textbf{a filo} della trave: deve sporgere tutta davanti. Spingi l'\textbf{ingranaggio grande}
+   vicino alla trave e davanti a lui la manovella.}
+
+\passo{4}{L'ingranaggio piccolo}{img/mulino/passo_4}
+  {\pezzino{asta}{1} \pezzino{ingr10}{1}}
+  {Seconda asta nel \textbf{foro più alto}, da davanti, lasciandola sporgere dietro.
+   Spingi l'\textbf{ingranaggio piccolo} davanti: se non entra, giralo un pochino finché
+   i denti si incastrano in quelli del grande.}
+
+\passo{5}{La girandola}{img/mulino/passo_5}
+  {\pezzino{croce}{1} \pezzino{listello5}{2} \pezzino{clip}{4}}
+  {Prima prepara la girandola: fissa un listello da 5 su una faccia della croce, con due clip
+   sui bracci, e l'altro listello sull'altra faccia, \emph{di traverso}, con le altre due clip.
+   I fori centrali dei listelli devono stare sopra il foro a D della croce.
+   Poi spingi la girandola sulla punta dell'asta alta, \textbf{dietro}.}
+
+\clearpage
+\section{Fatto!}
+\begin{center}
+  \includegraphics[width=0.48\linewidth]{img/mulino/finito}\hfill
+  \includegraphics[width=0.48\linewidth]{img/mulino/finito_retro}
+\end{center}
+
+\section{Come funziona}
+L'ingranaggio grande ha 30 denti, il piccolo 10. A ogni giro della manovella il grande fa
+avanzare 30 denti, cioè \textbf{tre giri interi} del piccolo. Le pale girano
+\textbf{3 volte più veloci} della tua mano.
+
+Ma la regola d'oro vale anche al contrario: quello che guadagni in velocità lo paghi in
+\textbf{forza}. Per tenere ferme le pale basta poco, mentre per girare la manovella ci vuole
+un po' più di fatica che nell'argano.
+
+\begin{losapevi}
+  I mulini a vento veri fanno il contrario del tuo: il vento fa girare piano le pale
+  grandi, e gli ingranaggi dentro il mulino fanno girare la macina. Nelle biciclette invece
+  si fa come qui: la corona dei pedali è grande, il pignone della ruota è piccolo, e la
+  ruota gira più veloce delle gambe.
+\end{losapevi}
+
+\section{Esperimenti}
+\begin{esperimento}{conta i giri}
+  Segna una pala con la matita. Fai \textbf{un solo giro} di manovella, piano, e conta
+  quante volte passa la pala segnata. Poi prova con 5 giri di manovella.
+\end{esperimento}
+
+\begin{esperimento}{perché non fa vento?}
+  Gira veloce la manovella e metti la mano dietro le pale: senti aria? Pochissima! Le pale
+  sono \emph{piatte} e scivolano nell'aria senza spingerla. Ora attacca con un pezzetto di
+  nastro adesivo un rettangolo di cartoncino su ogni pala, \textbf{piegato storto}
+  (circa \ang{45}), tutti nello stesso verso. Riprova: adesso è un ventilatore!
+\end{esperimento}
+
+\begin{esperimento}{soffia}
+  Con i cartoncini storti montati, togli la mano dalla manovella e \textbf{soffia} forte sulle
+  pale, oppure mettile davanti a un phon (aria fredda!). La manovella gira? Più veloce o più
+  piano delle pale? Ora è un vero mulino a vento.
+\end{esperimento}
+
+\begin{esperimento}{frena col dito}
+  Gira la manovella mentre un amico frena una pala con un dito. È facile o difficile? Ora
+  costruisci di nuovo l'argano e fate la stessa prova con l'ingranaggio grande: chi vince?
+\end{esperimento}
