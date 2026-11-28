@@ -27,6 +27,7 @@ corto, 2–3 m con corsa lunga e 2 elastici (da provare). Proiettili leggeri, no
 ## Materiali e colori
 PLA bianco = struttura (cubi, travi); nero = meccanica (perni, assi, ingranaggi, manovella), in ABS nero se il PLA non regge.
 Niente cambi filamento a metà stampa: un colore per pezzo.
+Dal 28/11 **tutti i prototipi in PLA bianco**; PETG solo se serve davvero o alla fine per i colori.
 
 ## Esito del primo piatto di test (2026-11-26)
 - Le aste NON entrano nei fori a D di ingranaggi, rocchetto e manovella: gioco 0,2 troppo stretto (fori verticali

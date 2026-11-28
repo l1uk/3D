@@ -54,7 +54,7 @@ Totale 10 panchine: 20 fianchi, 10 sedute, 14 schienali (4 di scorta), ~52 h e ~
 ## Kit di Natale (CUBI_NATALE)
 | Fatto | Stampa | Tempo | Condizione |
 |---|---|---|---|
-| [ ] | Perni in **PETG** | da preparare | Quando arriva la bobina PETG nera; prima una torre di retrazione |
+| [ ] | Clip (perni) | da preparare | Per ora in PLA (prototipi); PETG solo se serve o alla fine, per i colori |
 | [ ] | Produzione dei pezzi del kit | ~35–40 h in tutto, ~400 g (stima) | Dopo calibro e perni; piatti corti da fare **di giorno** |
 
 ## Bassa priorità: riempitivi
