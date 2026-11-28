@@ -42,6 +42,14 @@ Niente cambi filamento a metà stampa: un colore per pezzo.
   a 45° su entrambe le facce dei mozzi (`foro_mozzo`).
 - Verifica: `gcode/piatto_argano_PLA.gcode` (ingranaggi 10/30, manovella, rocchetto, 2 aste; 1 h 38, 15 g, senza brim).
 
+## Manuale (LaTeX, `manuale/`)
+- `latexmk -lualatex manuale.tex` in `manuale/`; immagini da `tools/manuale.py <modello> --render`
+  (pezzi veri, passi "esplosi" con frecce, sfondo trasparente, icone dei pezzi).
+- **Regola di progetto trovata col manuale (28/11):** la manovella ha il manico a ~33 mm dall'asta: l'asta della
+  manovella deve stare ad almeno ~37 mm da terra e lontano da spago/gancio. `manuale.py` controlla il giro completo
+  (ogni 30°). Argano rifatto così (3 cubi: colonna cubo+cubo+trave, manovella davanti, puleggia dietro sopra il piede).
+  **La gru dei render (`assiemi.py gru`) ha ancora il difetto** (asta a 27,5 mm sulla piastra): da rifare prima del suo capitolo.
+
 ## Cosa manca
 1. Esito del piatto di test: quale variante di dente scatta bene (1, 2 o 3 puntini).
 2. Decidere il modello principale del manuale (ascensore della miniera o mulino) e i pezzi del catalogo.

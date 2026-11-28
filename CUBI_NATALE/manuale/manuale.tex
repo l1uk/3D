@@ -1,0 +1,36 @@
+% Manuale del kit di costruzione (CUBI_NATALE). Compilare con:
+%   cd CUBI_NATALE/manuale && latexmk -lualatex manuale.tex
+% Le immagini si rigenerano con:
+%   .venv/bin/python CUBI_NATALE/tools/manuale.py argano --render
+\documentclass[11pt,oneside]{report}
+\usepackage{stile}
+
+\newcommand{\nomekit}{Il kit dei meccanismi}   % DA DECIDERE: nome del kit
+
+\begin{document}
+
+% ======================================================================
+% Copertina
+% ======================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{12mm}
+  {\color{arancio}\bfseries\Large Natale 2026}\par\vspace{4mm}
+  {\color{grafite}\bfseries\fontsize{40}{46}\selectfont \nomekit\par}
+  \vspace{4mm}
+  {\Large Costruisci macchine vere: argani, gru, catapulte\dots\par}
+  \vspace{10mm}
+  \includegraphics[width=0.85\linewidth]{img/argano/finito}\par
+  \vfill
+  {\large Manuale di montaggio\par}
+  \vspace{2mm}
+  {\color{gray}Tutti i pezzi sono stampati in 3D.\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\input{capitoli/introduzione}
+\input{capitoli/argano}
+
+\end{document}

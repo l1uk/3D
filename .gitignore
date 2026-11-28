@@ -35,3 +35,11 @@ BOMBONIERA/finale/manneken_x10_coppie_ugello02.step
 ciotola supporto/v6/base_v6_PLA.gcode
 # CUBI_NATALE: STL degli assiemi per i render (li rigenera tools/assiemi.py)
 CUBI_NATALE/png/*/stl/
+# Manuale LaTeX: file di compilazione e STL dei render (li rigenera tools/manuale.py)
+CUBI_NATALE/manuale/*.aux
+CUBI_NATALE/manuale/*.log
+CUBI_NATALE/manuale/*.fls
+CUBI_NATALE/manuale/*.fdb_latexmk
+CUBI_NATALE/manuale/*.toc
+CUBI_NATALE/manuale/*.out
+CUBI_NATALE/manuale/img/*/stl/

@@ -9,7 +9,8 @@ config.json:
   "dettagli": [{"nome": "voluta", "centro": [x, y, z], "dimensione": 30, "vista": [35, 20]}],
   "inquadratura": {"centro": [x, y, z], "raggio": r},   # opzionale: se manca la calcola
   "inquadratura_out": "/abs/inquadratura.json",          # dove salvare quella calcolata
-  "risoluzione": [900, 700], "campioni": 32, "out": "/abs/cartella"
+  "risoluzione": [900, 700], "campioni": 32, "out": "/abs/cartella",
+  "trasparente": false                                  # opzionale: PNG con sfondo trasparente
 }
 Le camere dipendono solo dall'inquadratura: fissandola al primo giro, tutte le
 versioni sono fotografate allo stesso modo e il confronto A/B e' equo.
@@ -32,6 +33,9 @@ scena.cycles.samples = cfg.get("campioni", 48)
 scena.cycles.use_denoising = False
 scena.render.resolution_x, scena.render.resolution_y = cfg.get("risoluzione", [900, 700])
 scena.render.image_settings.file_format = "PNG"
+if cfg.get("trasparente"):            # opzionale: sfondo trasparente (immagini per il manuale)
+    scena.render.film_transparent = True
+    scena.render.image_settings.color_mode = "RGBA"
 scena.view_settings.view_transform = "Standard"
 
 mondo = bpy.data.worlds.new("mondo")
