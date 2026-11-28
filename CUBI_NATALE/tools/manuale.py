@@ -119,6 +119,33 @@ def argano():
 
 MODELLI = {"argano": argano}
 
+# Tutti i pezzi del kit (catalogo "I pezzi" del manuale): nome file icona -> funzione
+ICONE_KIT = {
+    "cubo": lambda: K["blocco"](),
+    "trave3": lambda: K["blocco"](1, 1, 3),
+    "listello5": lambda: K["listello"](5),
+    "listello7": lambda: K["listello"](7),
+    "piastra": lambda: K["piastra"](5, 5),
+    "clip": lambda: K["perno"](),
+    "asta": lambda: K["asse"](),
+    "ingr10": lambda: K["ingranaggio"](10, K["X_CORR"])[0],
+    "ingr30": lambda: K["ingranaggio"](30, -K["X_CORR"])[0],
+    "manovella": lambda: K["manovella"](),
+    "puleggia": lambda: K["rocchetto"](),
+    "gancio": lambda: K["gancio"](),
+    "cucchiaio": lambda: K["cucchiaio"](),
+}
+BIANCHI = ("cubo", "trave3", "listello5", "listello7", "piastra")
+
+
+def icone_kit(render):
+    ic = QUI / "manuale" / "img" / "pezzi"
+    jobs = []
+    for k, fn in ICONE_KIT.items():
+        stile = A.BIANCO if k in BIANCHI else A.NERO
+        jobs.append(scrivi_render(k, ic, [(k, fn(), stile)], [-30, 30], ris=(700, 520), campioni=40))
+    return jobs
+
 
 # =====================================================================
 # Costruzione dei passi e render
@@ -177,6 +204,9 @@ def scrivi_render(nome_img, cartella, oggetti, vista, ris=(1100, 850), campioni=
 def main():
     modello = sys.argv[1] if len(sys.argv) > 1 else "argano"
     render = "--render" in sys.argv
+    if modello == "pezzi":                      # solo le icone di tutto il kit
+        esegui(icone_kit(render), render)
+        return
     pezzi, icone, viste = MODELLI[modello]()
     controlla_finito(pezzi)
     cartella = QUI / "manuale" / "img" / modello
@@ -188,12 +218,11 @@ def main():
     finito = [(n, f, s) for n, f, s, *_ in pezzi]
     jobs.append(scrivi_render("finito", cartella, finito, viste["finito"], ris=(1400, 1100), campioni=64))
     jobs.append(scrivi_render("finito_retro", cartella, finito, viste["finito_retro"], ris=(1400, 1100), campioni=64))
-    ic = QUI / "manuale" / "img" / "pezzi"
-    for k, (fn, _) in icone.items():
-        stile = A.BIANCO if k in ("cubo", "trave3") else A.NERO
-        jobs.append(scrivi_render(k, ic, [(k, fn(), stile)], [-30, 30], ris=(500, 400), campioni=32))
-    # elenco dei pezzi per passo, letto dal LaTeX? No: il testo lo scriviamo a mano, qui solo il riepilogo
-    print(f"{n_passi} passi, {len(icone)} icone; config in {cartella}/stl/*/render.json")
+    print(f"{n_passi} passi; config in {cartella}/stl/*/render.json (icone: manuale.py pezzi --render)")
+    esegui(jobs, render)
+
+
+def esegui(jobs, render):
     if render:
         for j in jobs:
             r = subprocess.run(["blender", "-b", "--factory-startup", "-P", str(BLENDER_SCRIPT), "--", str(j)],

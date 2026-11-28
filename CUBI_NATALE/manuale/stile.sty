@@ -83,6 +83,26 @@
     \end{minipage}
   \end{tcolorbox}\vspace{2mm}}
 
+% ---- scheda di un pezzo (parte "I pezzi") ------------------------------
+% \scheda{icona}{nome}{colore: bianco|nero}{a cosa serve / come si usa}{trucco}
+\newcommand{\scheda}[5]{%
+  \begin{tcolorbox}[enhanced, breakable=false, colback=white, colframe=gray!25,
+      boxrule=0.6pt, arc=3mm, left=3mm, right=3mm, top=2mm, bottom=2mm]
+    \begin{minipage}[c]{0.30\linewidth}\centering
+      \includegraphics[width=\linewidth,height=34mm,keepaspectratio]{img/pezzi/#1}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.66\linewidth}
+      {\Large\bfseries\color{grafite}#2}\hspace{2mm}%
+      {\small\color{gray}pezzo #3}\par\vspace{1mm}
+      \small #4
+      \if\relax\detokenize{#5}\relax\else\par\vspace{1mm}{\color{arancio}\bfseries Trucco:} #5\fi
+    \end{minipage}
+  \end{tcolorbox}\vspace{1mm}}
+
+% ---- parti del manuale -----------------------------------------------------
+\titleformat{\part}[display]{\normalfont\bfseries\color{grafite}\centering}
+  {\color{arancio}\Large Parte \thepart}{0.5em}{\fontsize{40}{46}\selectfont}
+
 % ---- riquadri -----------------------------------------------------------
 \newtcolorbox{consiglio}{colback=arancio!8, colframe=arancio, boxrule=0.8pt, arc=2mm,
   left=2mm, right=2mm, fonttitle=\bfseries, title={Consiglio}}

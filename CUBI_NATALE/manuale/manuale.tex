@@ -1,11 +1,14 @@
-% Manuale del kit di costruzione (CUBI_NATALE). Compilare con:
+% Manuale di OFFICINA MORGAN (kit CUBI_NATALE). Compilare con:
 %   cd CUBI_NATALE/manuale && latexmk -lualatex manuale.tex
-% Le immagini si rigenerano con:
-%   .venv/bin/python CUBI_NATALE/tools/manuale.py argano --render
+% Immagini:
+%   .venv/bin/python CUBI_NATALE/tools/manuale.py pezzi --render     (icone di tutti i pezzi)
+%   .venv/bin/python CUBI_NATALE/tools/manuale.py argano --render    (passi di un modello)
 \documentclass[11pt,oneside]{report}
 \usepackage{stile}
 
-\newcommand{\nomekit}{Il kit dei meccanismi}   % DA DECIDERE: nome del kit
+\newcommand{\nomekit}{Officina Morgan}   % nome del kit: si cambia qui
+\newcommand{\chiriceve}{Morgan}
+\newcommand{\chiregala}{Luca}
 
 \begin{document}
 
@@ -14,23 +17,54 @@
 % ======================================================================
 \begin{titlepage}
   \centering
-  \vspace*{12mm}
-  {\color{arancio}\bfseries\Large Natale 2026}\par\vspace{4mm}
-  {\color{grafite}\bfseries\fontsize{40}{46}\selectfont \nomekit\par}
+  \vspace*{10mm}
+  {\color{arancio}\bfseries\Large Natale 2026\par}\vspace{3mm}
+  {\color{grafite}\bfseries\fontsize{46}{52}\selectfont \nomekit\par}
   \vspace{4mm}
-  {\Large Costruisci macchine vere: argani, gru, catapulte\dots\par}
+  {\Large Il kit per costruire macchine che funzionano davvero\par}
   \vspace{10mm}
-  \includegraphics[width=0.85\linewidth]{img/argano/finito}\par
+  \includegraphics[width=0.8\linewidth]{img/argano/finito}\par
   \vfill
-  {\large Manuale di montaggio\par}
+  {\large Manuale del costruttore\par}
   \vspace{2mm}
-  {\color{gray}Tutti i pezzi sono stampati in 3D.\par}
+  {\color{gray}Progettato e stampato in 3D da \chiregala, pezzo per pezzo.\par}
 \end{titlepage}
+
+% ======================================================================
+% Dedica (testo da personalizzare)
+% ======================================================================
+\thispagestyle{empty}
+\vspace*{50mm}
+\begin{center}
+  \begin{minipage}{0.75\linewidth}
+    {\color{arancio}\bfseries\fontsize{28}{34}\selectfont Per \chiriceve\par}
+    \vspace{8mm}
+    \large\setlength{\parskip}{0.9em}
+    Questo kit non si compra in negozio: ogni pezzo l'ho disegnato al computer e
+    stampato io, strato dopo strato.
+
+    Dentro ci sono le stesse idee che fanno funzionare gru, pozzi, biciclette e
+    catapulte. Costruisci i modelli del manuale, fai gli esperimenti, e poi smonta
+    tutto e inventa le tue macchine.
+
+    Se ti viene un'idea e manca un pezzo, dimmelo: lo progettiamo insieme.
+
+    \vspace{8mm}
+    Buon Natale!\\[2mm]
+    {\bfseries \chiregala}
+  \end{minipage}
+\end{center}
+\clearpage
 
 \tableofcontents
 \clearpage
 
 \input{capitoli/introduzione}
+
+\part{I pezzi}
+\input{capitoli/pezzi}
+
+\part{Costruisci}
 \input{capitoli/argano}
 
 \end{document}
