@@ -53,7 +53,7 @@ D_ASSE = 4.8      # gira nel foro D_FORO (gioco 0,4 diametrale)
 PIATTI_ASSE = 3.8
 L_ASSE = 40.0
 GIOCO_DD = 0.65   # gioco del foro a D nei mozzi. Calibro 27/11: 0,6 non entra, 0,7 troppo largo
-NERV_DD = 0.4     # costoline nei fori a D: sporgenza (mm) — da tarare col calibro_nervature
+NERV_DD = 0.5     # costoline nei fori a D: sporgenza (mm). Calibro 29/11: 0,5 tiene l'asta nuova, la vecchia entra a mano
 LARG_NERV_DD = 1.2  # larghezza alla base delle costoline (triangolari)
 SMUSSO_DD = 0.5   # smusso d'imbocco dei fori a D (il primo strato stampato restringe il foro)
 
@@ -407,6 +407,27 @@ def al_piatto(s, x, y):
     bb = s.bounding_box()
     return s.translate((x - bb.min.X, y - bb.min.Y, -bb.min.Z))
 
+def impacca(elenco, lato=None):
+    """Dispone i pezzi sul piatto a righe "first fit": ogni pezzo va nella prima riga dove
+    ci sta (larghezza libera e altezza della riga), così i pezzi piccoli riempiono i buchi."""
+    lato = LATO_PIATTO if lato is None else lato
+    pezzi, righe = [], []                            # riga = [y, altezza, x libera]
+    for s_ in elenco:
+        bb = s_.bounding_box()
+        w, h = bb.size.X, bb.size.Y
+        for r in righe:
+            if r[2] + w <= lato and h <= r[1]:
+                break
+        else:
+            y0 = righe[-1][0] + righe[-1][1] + SPAZIO if righe else 0.0
+            r = [y0, h, 0.0]
+            righe.append(r)
+        pezzi.append(al_piatto(s_, r[2], r[0]))
+        r[2] += w + SPAZIO
+    alto = righe[-1][0] + righe[-1][1]
+    assert alto <= lato, f"non ci sta sul piatto ({alto:.0f} mm)"
+    return Compound(children=pezzi)
+
 if parte == "cubo":
     risultato = blocco()
 elif parte == "trave3":
@@ -451,6 +472,14 @@ elif parte == "piatto_struttura":
     alto = righe[-1][0] + righe[-1][1]
     assert alto <= LATO_PIATTO, f"non ci sta sul piatto ({alto:.0f} mm)"
     risultato = Compound(children=pezzi)
+elif parte == "piatto_meccanismi":
+    # ---- pezzi neri per costruire tutti i modelli (uno alla volta), costoline 0,5 + clip da provare
+    elenco = ([ingranaggio(30, -X_CORR)[0], croce(), cucchiaio(), manovella(), gancio()]
+              + [ruota()] * 4 + [ingranaggio(10, X_CORR)[0], rocchetto()] + [vite()] * 2
+              + [perno(d, v + 1) for v, d in enumerate(VARIANTI_DENTE) for _ in range(4)])
+    risultato = impacca(elenco)
+elif parte == "piatto_piastra":
+    risultato = piastra(5, 5)
 elif parte == "calibro_nervature":
     risultato = calibro_nervature()
 elif parte == "calibro_fori":

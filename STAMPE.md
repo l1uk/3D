@@ -10,23 +10,24 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 ## Priorità alta: sbloccano altro o hanno una scadenza
 | Fatto | Stampa | Tempo | PLA | Perché ora |
 |---|---|---|---|---|
-| [ ] | `CUBI_NATALE/gcode/calibro_nervature_PLA.gcode` (incluso nel piatto della notte del 28/11) | 0 h 23 | 3 g | Fori a D con costoline 0,3/0,4/0,5 (tacche 1–3): scegliere quella che tiene sia l'asta nuova sia la vecchia. Poi si ristampano ingranaggi, manovella e puleggia |
 | [x] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` prova 1 (ugello 0,4) | 4 h 37 | 45 g | 28/11: schienale toccava la seduta (accorciato a mano), brim difficile da togliere, fermo dei Manneken troppo avanti, scritte troppo piccole. Tutto corretto nel modello |
-| [ ] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` **prova 2** (ugello 0,4, notte) | 4 h 30 | 42 g | Senza brim; schienale 2 mm sopra la seduta, fianchi dx/sx con rilievo, waffle, "BRUXELLES · 2026". Guardare: volute, incastri, foro del cavo col telefono, scritta. Se va bene è la panchina n. 1 |
+| [ ] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` **prova 2** (ugello 0,4, notte) | 4 h 38 | 42 g | Senza brim; schienale 2 mm sopra la seduta, fianchi dx/sx con rilievo, waffle e 12 stelle UE sullo schienale, "BRUXELLES · 2026". Guardare: volute, incastri, foro del cavo col telefono, scritta e stelle. Se va bene è la panchina n. 1 |
 
 ## Notte del 28/11
 | Fatto | Stampa | Tempo | PLA | Note |
 |---|---|---|---|---|
-| [ ] | `CUBI_NATALE/gcode/piatto_struttura_PLA.gcode` (PLA bianco) | 8 h 16 | 69 g | Kit, pezzi bianchi definitivi (fori 5,3): 8 cubi, 2 travi da 3, 2 listelli da 7, 2 da 5, 2 piastre 5×2, **più il calibro delle costoline**. Senza brim |
+| [x] | `CUBI_NATALE/gcode/piatto_struttura_PLA.gcode` (PLA bianco) | 8 h 16 | 69 g | Kit, pezzi bianchi definitivi (fori 5,3): 8 cubi, 2 travi da 3, 2 listelli da 7, 2 da 5, 2 piastre 5×2, **più il calibro delle costoline**. Senza brim |
 
 **Bomboniere ferme:** gli STL sono stati cambiati il 28/11 (dopo la panchina di prova) e i G-code in `BOMBONIERA/gcode/`
 sono ancora del 27/11: non stamparli finché non vengono riaffettati.
 
-## Kit: prossime stampe (preparate la notte del 28/11)
+## Kit: in coda su OctoPrint (29/11)
 | Fatto | Stampa | Tempo | PLA | Note |
 |---|---|---|---|---|
-| [ ] | `CUBI_NATALE/gcode/piatto_novita_PLA.gcode` | 3 h 26 | 28 g | Pezzi nuovi: **croce** (mulino), 2 **viti senza fine** (prova di stampa: il filetto viene pulito?), 2 listelli da 5, 4 **ruote** (macchinina) |
-| [ ] | Pezzi neri definitivi (ingranaggi, manovella, puleggia) | ~1 h 40 | 15 g | Da preparare **dopo** l'esito del calibro delle costoline |
+| [ ] | `CUBI_NATALE/gcode/piatto_meccanismi_PLA.gcode` (coda, priorità 4) | 4 h 59 | 41 g | Pezzi neri con **costoline 0,5**: ingranaggi 10 e 30, manovella, puleggia, gancio, cucchiaio, **croce**, 4 **ruote**, 2 **viti senza fine** (prova di stampa del filetto) + **12 clip** (4 per variante, puntini 1–3) da provare nei cubi nuovi |
+| [ ] | `CUBI_NATALE/gcode/piatto_piastra_PLA.gcode` (coda, priorità 3) | 1 h 53 | 19 g | Piastra 5×5 per gru e catapulta |
+
+`piatto_novita_PLA.gcode` e `piatto_argano_PLA.gcode` sono superati (costoline 0,4 o nessuna): non stamparli.
 
 ## Ugello 0,2: un solo cambio per tutte queste
 Prima serve il profilo di slicing per lo 0,2 (non esiste ancora in `tools/slicing/profili/`).
@@ -80,6 +81,7 @@ PULSANTE non va stampato qui (lo stampa qualcun altro). **Non mandare alla Ender
   per 3 settimane. Fattibile, con poco margine per gli errori: per questo la tappa B viene dopo il kit.
 
 ## Fatto
+- [x] Calibro delle costoline (29/11): **0,5** (tiene l'asta nuova, la vecchia entra a mano) → applicato a tutti i fori a D.
 - [x] `CUBI_NATALE/gcode/piatto_argano_PLA.gcode` (28/11): aste nuove scorrono libere nei fori a D (0,65), le vecchie meno → costoline da schiacciare.
 - [x] `CUBI_NATALE/gcode/calibro_fori_PLA.gcode`: tondi → Ø 5,3; fori a D → gioco 0,65 (27/11).
 - [x] Supporto ciotole v6 (piano e base).

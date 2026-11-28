@@ -48,6 +48,10 @@ Dal 28/11 **tutti i prototipi in PLA bianco**; PETG solo se serve davvero o alla
   di ~0,1 tra una stampa e l'altra. Soluzione: foro largo + 2 costoline triangolari da schiacciare (NERV_DD) sulle facce
   piatte. Calibro `gcode/calibro_nervature_PLA.gcode` (0,3/0,4/0,5).
 
+## Costoline tarate (29/11)
+- Calibro: 0,5 → `NERV_DD = 0,5` in tutti i fori a D (ingranaggi, manovella, puleggia, croce, ruote, vite).
+- In coda: `gcode/piatto_meccanismi_PLA.gcode` (tutti i pezzi neri + 12 clip di prova) e `gcode/piatto_piastra_PLA.gcode`.
+
 ## Manuale (LaTeX, `manuale/`)
 - `latexmk -lualatex manuale.tex` in `manuale/`; immagini da `tools/manuale.py <modello> --render`
   (pezzi veri, passi "esplosi" con frecce, sfondo trasparente, icone dei pezzi).
