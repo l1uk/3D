@@ -22,6 +22,12 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 **Bomboniere ferme:** gli STL sono stati cambiati il 28/11 (dopo la panchina di prova) e i G-code in `BOMBONIERA/gcode/`
 sono ancora del 27/11: non stamparli finché non vengono riaffettati.
 
+## Kit: prossime stampe (preparate la notte del 28/11)
+| Fatto | Stampa | Tempo | PLA | Note |
+|---|---|---|---|---|
+| [ ] | `CUBI_NATALE/gcode/piatto_novita_PLA.gcode` | 2 h 04 | 17 g | Pezzi nuovi: **croce** (mulino), 2 **viti senza fine** (prova di stampa: il filetto viene pulito?), 2 listelli da 5 |
+| [ ] | Pezzi neri definitivi (ingranaggi, manovella, puleggia) | ~1 h 40 | 15 g | Da preparare **dopo** l'esito del calibro delle costoline |
+
 ## Ugello 0,2: un solo cambio per tutte queste
 Prima serve il profilo di slicing per lo 0,2 (non esiste ancora in `tools/slicing/profili/`).
 | Fatto | Stampa | Tempo | PLA | Note |

@@ -1,0 +1,82 @@
+% ======================================================================
+% Inventa tu: schede-idea senza istruzioni + pagina a quadretti
+% Solo idee realizzabili coi pezzi del kit (vedi IDEE.md per quelle con pezzi nuovi).
+% ======================================================================
+\chapter*{Inventa tu}
+\addcontentsline{toc}{chapter}{Inventa tu}
+\markboth{Inventa tu}{}
+
+Hai costruito argano, gru, mulino e catapulta: ora conosci tutti i trucchi. Qui ci sono
+delle \textbf{idee senza istruzioni}: c'è solo uno spunto e un indizio. Come costruirle lo
+decidi tu. Non esiste un modo giusto: se funziona, è giusto!
+
+\newcommand{\idea}[4]{%
+  \begin{tcolorbox}[enhanced, breakable=false, colback=white, colframe=arancio!60,
+      boxrule=0.8pt, arc=3mm, left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+      title={\bfseries #1}, coltitle=white, colbacktitle=arancio!85]
+    \small #2\par\vspace{1mm}
+    {\color{grafite}\bfseries Pezzi chiave:} #3\par\vspace{1mm}
+    {\color{azzurro}\bfseries Indizio:} #4
+  \end{tcolorbox}}
+
+\begin{multicols}{2}
+\idea{La bilancia}
+  {Due piatti appesi alle punte di un braccio che dondola. Metti qualcosa da una parte e
+   cerca cosa lo pareggia dall'altra.}
+  {listello da 7, asta come fulcro, 2 ganci, spago.}
+  {Il fulcro deve stare esattamente al centro del listello: nel foro numero 4.}
+
+\idea{Il passaggio a livello}
+  {Una sbarra che si alza girando una manovella.}
+  {croce, listello da 7, ingranaggi, manovella.}
+  {Fissa il listello alla croce e la croce sull'asta dell'ingranaggio grande: un giro
+   di manovella è un terzo di giro di sbarra. Quanti giri servono per alzarla di
+   \ang{90}? E se lasci la manovella, la sbarra resta su?}
+
+\idea{La ruota panoramica}
+  {Una grande ruota che gira lentamente, con le cabine che restano dritte.}
+  {croce, 2 listelli, cubi, ingranaggi, manovella.}
+  {Appendi ogni cabina con una sola clip: può girare sul suo perno e restare dritta, come
+   le cabine vere. Se fa troppo attrito, prova con uno spago.}
+
+\idea{La carrucola}
+  {Lo spago passa sopra una ruota che gira libera, e cambia direzione: tiri giù e il peso
+   va su.}
+  {puleggia, asta, 2 cubi, spago.}
+  {L'asta deve girare libera nei fori tondi dei cubi, con la puleggia sopra.
+   E se usi due carrucole?}
+
+\idea{Il contagiri}
+  {Una macchina che conta: una lancetta fa un giro ogni 9 giri di manovella.}
+  {2 ingranaggi piccoli, 2 grandi, 3 aste, travi e cubi.}
+  {Su un'asta metti insieme un ingranaggio grande e uno piccolo: il grande riceve, il
+   piccolo passa avanti. $3 \times 3 = 9$.}
+
+\idea{Il dondolo}
+  {Un'altalena per due cubi. Chi pesa di più?}
+  {listello da 7, asta, cubi come passeggeri.}
+  {Due cubi vicino al centro pareggiano un cubo solo lontano?}
+
+\idea{Il cancello girevole}
+  {Una porta che si apre ruotando su un perno verticale.}
+  {piastra, cubi, listelli, clip.}
+  {Una clip sola fa da cerniera, due clip bloccano.}
+
+\idea{La tua macchina}
+  {Combina due modelli: una gru che carica la catapulta? Un mulino che alza un argano?}
+  {tutti!}
+  {Prima disegnala nella pagina a quadretti qui dopo.}
+\end{multicols}
+
+\clearpage
+\section*{Il mio progetto}
+Ogni quadretto è un \textbf{foro} (\SI{15}{mm}, la misura vera). Disegna la tua macchina vista
+di fronte o di lato: così sai quanti pezzi ti servono e dove vanno.
+\par\vspace{4mm}
+\begin{center}
+\begin{tikzpicture}
+  \draw[step=15mm, gray!40, line width=0.4pt] (0,0) grid (165mm,195mm);
+  \foreach \x in {0,15,...,165} \foreach \y in {0,15,...,195}
+    \fill[gray!35] (\x mm+7.5mm,\y mm+7.5mm) circle (0.6mm);
+\end{tikzpicture}
+\end{center}

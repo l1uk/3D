@@ -56,6 +56,10 @@ Dal 28/11 **tutti i prototipi in PLA bianco**; PETG solo se serve davvero o alla
   (ogni 30°). Argano rifatto così (3 cubi: colonna cubo+cubo+trave, manovella davanti, puleggia dietro sopra il piede).
   **La gru dei render (`assiemi.py gru`) ha ancora il difetto** (asta a 27,5 mm sulla piastra): da rifare prima del suo capitolo.
 
+## Notte 28–29/11: idee e capitoli
+Vedi `IDEE.md`: manuale con argano, gru (rifatta), mulino (croce, pezzo nuovo), catapulta (in griglia), "Inventa tu".
+Vite senza fine disegnata e verificata al CAD, da provare in stampa (`gcode/piatto_novita_PLA.gcode`).
+
 ## Cosa manca
 1. Esito del piatto di test: quale variante di dente scatta bene (1, 2 o 3 puntini).
 2. Decidere il modello principale del manuale (ascensore della miniera o mulino) e i pezzi del catalogo.
