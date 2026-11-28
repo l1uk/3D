@@ -141,7 +141,127 @@
       "label": "test_tenone",
       "status": "success",
       "path": "v23_test_tenone/"
+    },
+    {
+      "version": 24,
+      "label": "seduta",
+      "status": "success",
+      "path": "v24_seduta/"
+    },
+    {
+      "version": 25,
+      "label": "schienale",
+      "status": "success",
+      "path": "v25_schienale/"
+    },
+    {
+      "version": 26,
+      "label": "piatto_panchina_x1",
+      "status": "success",
+      "path": "v26_piatto_panchina_x1/"
+    },
+    {
+      "version": 27,
+      "label": "piatto_sedute_x8",
+      "status": "success",
+      "path": "v27_piatto_sedute_x8/"
+    },
+    {
+      "version": 28,
+      "label": "piatto_schienali_x6",
+      "status": "success",
+      "path": "v28_piatto_schienali_x6/"
+    },
+    {
+      "version": 29,
+      "label": "rilievo_fianco",
+      "status": "success",
+      "path": "v29_rilievo_fianco/"
+    },
+    {
+      "version": 30,
+      "label": "piatto_panchina_x1",
+      "status": "success",
+      "path": "v30_piatto_panchina_x1/"
+    },
+    {
+      "version": 31,
+      "label": "fianco",
+      "status": "success",
+      "path": "v31_fianco/"
+    },
+    {
+      "version": 32,
+      "label": "fianco_sx",
+      "status": "success",
+      "path": "v32_fianco_sx/"
+    },
+    {
+      "version": 33,
+      "label": "seduta",
+      "status": "success",
+      "path": "v33_seduta/"
+    },
+    {
+      "version": 34,
+      "label": "schienale",
+      "status": "success",
+      "path": "v34_schienale/"
+    },
+    {
+      "version": 35,
+      "label": "manneken",
+      "status": "success",
+      "path": "v35_manneken/"
+    },
+    {
+      "version": 36,
+      "label": "piatto_fianchi_x4",
+      "status": "success",
+      "path": "v36_piatto_fianchi_x4/"
+    },
+    {
+      "version": 37,
+      "label": "piatto_fianchi_sx_x4",
+      "status": "success",
+      "path": "v37_piatto_fianchi_sx_x4/"
+    },
+    {
+      "version": 38,
+      "label": "piatto_sedute_x8",
+      "status": "success",
+      "path": "v38_piatto_sedute_x8/"
+    },
+    {
+      "version": 39,
+      "label": "piatto_schienali_x6",
+      "status": "success",
+      "path": "v39_piatto_schienali_x6/"
+    },
+    {
+      "version": 40,
+      "label": "piatto_manneken",
+      "status": "success",
+      "path": "v40_piatto_manneken/"
+    },
+    {
+      "version": 41,
+      "label": "schienale",
+      "status": "success",
+      "path": "v41_schienale/"
+    },
+    {
+      "version": 42,
+      "label": "piatto_panchina_x1",
+      "status": "success",
+      "path": "v42_piatto_panchina_x1/"
+    },
+    {
+      "version": 43,
+      "label": "fianco",
+      "status": "success",
+      "path": "v43_fianco/"
     }
   ],
-  "current": "test_tenone"
+  "current": "fianco"
 }

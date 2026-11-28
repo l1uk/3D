@@ -7,7 +7,7 @@
 #    - il telefono sta a 65 gradi, la seduta e' alta quanto serve al cavo USB-C dritto
 #    - la gamba posteriore lunga (u_coda) evita il ribaltamento al tocco dello schermo
 #    - due Manneken Pis fanno da fermo anti-scivolamento
-#    - 4 pezzi piatti a incastro (2 fianchi uguali, seduta, schienale) + 2 Manneken,
+#    - 4 pezzi piatti a incastro (fianco destro e sinistro speculari, seduta, schienale) + 2 Manneken,
 #      linguette e tenoni a pressione, senza colla
 #
 #  Sistema di riferimento (ASSIEME, parte = "assemblato"):
@@ -20,8 +20,8 @@
 #    Seduta / schienale: X = larghezza, Y = verso il retro lungo il pezzo, Z = spessore.
 #
 #  Selezione con --params parte=...:
-#    assemblato | fianco | seduta | schienale | manneken        (pezzi singoli)
-#    piatto_panchina_x1 | piatto_fianchi_x4 | piatto_sedute_x8 |
+#    assemblato | fianco | fianco_sx | seduta | schienale | manneken   (pezzi singoli)
+#    piatto_panchina_x1 | piatto_fianchi_x4 (destri) | piatto_fianchi_sx_x4 | piatto_sedute_x8 |
 #    piatto_schienali_x6 | piatto_manneken                      (piatti di stampa)
 #    test_giunti | test_tenone                                  (provini dei giochi)
 #
@@ -45,11 +45,24 @@ parte = "assemblato"      # vedi sopra
 mostra_telefono = False   # solo "assemblato": ingombro del telefono e del cavo, come fantasmi
 
 # Testi
-targa_riga1 = "DOTT. LUCA"
-targa_riga2 = "BRUXELLES · MMXXVI"
-frase = "Grazie di esserci stati."
-mostra_targa = True
+# (28/11) le scritte piccole venivano impastate: al posto della targa c'e' un waffle, sulla doga
+# davanti una sola riga in maiuscolo bastoni, alta quanto la doga permette
+frase = "BRUXELLES · 2026"
+h_frase = 4.2             # altezza delle maiuscole (mm): minimo ~4 per l'ugello 0.4
+prof_frase = 0.6          # profondita' dell'incisione (3 strati)
 mostra_frase = True
+mostra_waffle = True      # waffle di Bruxelles inciso nella doga alta dello schienale
+waffle_righe, waffle_colonne = 4, 4   # quadrato, 20.4 x 20.4 mm
+waffle_cella = 3.4        # lato delle celle
+waffle_costola = 1.2      # costole tra le celle
+waffle_bordo = 1.6        # bordo pieno attorno alle celle
+waffle_prof = 0.8         # profondita' delle celle (4 strati)
+mostra_bandiera = True    # 12 stelle europee incise sulla stessa doga, a destra del waffle
+bandiera_anello = 18.0    # diametro del cerchio dei centri delle stelle
+bandiera_stella = 3.6     # stella da punta a punta (ufficiale 3.0 su Ø18: ingrandita per l'ugello 0.4)
+bandiera_prof = 0.8       # profondita' delle stelle (4 strati)
+x_simboli = 23.0          # waffle a -x_simboli, bandiera a +x_simboli (solo waffle: al centro)
+tocco = "uno"             # tocco di laurea sui Manneken: "uno" (il sinistro), "due", "nessuno"
 
 # Panchina (mm)
 alpha = 65.0         # inclinazione schienale = telefono (gradi dall'orizzontale)
@@ -66,12 +79,18 @@ u_coda = 90.0        # fin dove la gamba posteriore tocca il tavolo (stabilita')
 # test_giunti stampato in PLA con le impostazioni definitive.
 clearance = 0.55        # linguette di seduta e schienale nei fianchi. TARATO col provino
                         # test_giunti_v2 in PLA, ugello 0.4: entra tra 0.50 e 0.60 (19/11/2026)
+gioco_schienale = 2.0   # aria tra il fondo dello schienale e la seduta (si vede, va bene). Prima era 0:
+                        # con i pezzi gia' tenuti dalle linguette nei fianchi, ogni errore di stampa
+                        # diventava interferenza (provino panchina_x1 del 28/11: schienale da accorciare)
 gioco_manneken = 0.55   # tenone dei Manneken nella doga. PROVVISORIO: stesso valore di clearance
                         # (anche la fessura e' stampata con l'ugello 0.4); da tarare con
                         # test_tenone stampato con l'ugello 0.2
 
 # Fermo anti-scivolamento (Manneken Pis)
-spessore_max_tel = 14.5   # telefono + cover piu' spesso che deve entrare
+spessore_max_tel = 12.0   # telefono + cover piu' spesso che deve entrare. Era 14.5: con i telefoni
+                          # normali (9-11 mm con cover) restavano 4-6 mm davanti, il telefono si
+                          # staccava dallo schienale e la presa finiva davanti al foro del cavo
+costola_tenone = 1.2      # materiale minimo tra la fessura del tenone e la fessura delle doghe dietro
 x_manneken = 30.0         # posizione dei piedi dal centro
 t_manneken = 2.4          # spessore della sagoma
 t_tenone = 1.6            # spessore del tenone (lato telefono)
@@ -83,6 +102,20 @@ mp_sep = 0.04             # le tasche di incisione si restringono di tanto: due 
 mp_soglia = 5.0           # le zone di luce piu' piccole di cosi' (unita' svg^2) non si incidono
 mp_chiusura = 3.5         # unita' svg (~0.75 mm reali): riempie le tacche del contorno
 mp_base = 1.2             # altezza del piedistallo
+
+# Rilievo (dal 28/11): i fianchi come ferri tondi, le volute che salgono verso l'occhio,
+# i bordi di seduta e schienale smussati come legno. Tutto sulla faccia di sopra (stampa piatta,
+# senza supporti): i fianchi diventano destro e sinistro speculari, con il rilievo verso l'esterno.
+rilievo = True
+z_tondo = 1.6        # i ferri del fianco sono dritti fino a qui, poi a mezzo tondo (ellisse) fino a sp
+r_fasce = 1.0        # le fasce con i fori delle linguette: solo lo spigolo arrotondato
+h_voluta = 2.0       # quanto l'occhio della voluta del bracciolo sale sopra sp
+h_riccioli = 1.4     # idem per gli altri riccioli (piedini, gamba posteriore, frusta)
+r_legno = 0.6        # raggio dello smusso dei bordi di sopra di seduta e schienale
+dz_rilievo = 0.12    # passo degli strati del rilievo = strato di stampa dei fianchi (dal 29/11)
+strato_0 = 0.2       # primo strato dei fianchi: con 0.2 + 25 x 0.12 la griglia cade su sp = 3.2
+cima_piatta = 0.3    # le barre finiscono con un piano largo il 30% (niente ultimo gradino enorme)
+larg_min_rilievo = 0.8   # ogni strato del rilievo: via le parti piu' strette di 2 linee (grumi)
 
 # Cavo USB-C
 spazio_cavo = 55.0   # tratto dritto: dalla punta del plug a dove si piega
@@ -146,6 +179,11 @@ r_band = sp / 2 + 3.6    # fasce che portano i fori delle linguette
 a_arm = (z_arm - z_E + (sp / 2) * n[1]) / d[1]
 doga_s = (w_back - w_front - (n_s - 1) * gap_s) / n_s
 w_fermo_in = -(spessore_max_tel / math.sin(rad(180 - alpha - beta)) + 0.4)
+# inizio delle fessure tra le doghe: passo uniforme, ma quella tra 3a e 4a doga sta subito dietro
+# la fessura del tenone (costola_tenone di materiale in mezzo)
+w_fessure_s = [w_front + i * doga_s + (i - 1) * gap_s for i in range(1, n_s)]
+w_fessure_s[2] = w_fermo_in + gioco_manneken / 2 + costola_tenone
+w_foro_davanti = w_fessure_s[2] + gap_s / 2
 
 
 def Pb(a, b):
@@ -282,28 +320,92 @@ def testo(txt, size, stile, spacing=1.0, h=1.0):
 # =====================================================================
 #  FIANCO (due pezzi uguali). Piano del pezzo: X = u, Y = altezza dal tavolo.
 # =====================================================================
-def profilo_fianco():
-    barre = [
-        # fasce di seduta e schienale (portano i fori delle linguette)
-        tratto([S(w_front + 2, -sp / 2), S(w_back + 1, -sp / 2)], r_band),
-        tratto([Pb(-1, -sp / 2), Pb(h_back - 2, -sp / 2)], r_band),
-        # gamba posteriore: "coup de fouet" fino al tavolo, poi pattino e ricciolo
-        tratto(bez3(S(w_back, -sp / 2), (20, 38), (36, rs), (u_attacco, rs)), 3.4, rs),
-        tratto([(u_attacco, rs), (u_coda, rs)], rs),
-        tratto(spirale((u_coda, rs + 5.5), 5.5, 1.8, -90, 215), rs, 1.2),
-        # controvento a frusta dietro lo schienale
-        tratto(bez3(Pb(40, -sp - 3), (46, 74), (36, 26), (56, rs)), 2.0, 1.4),
-        # gamba anteriore leggermente sinuosa + piedino a ricciolo
-        tratto(bez3((-33, rs), (-29, 22), (-38, 40), (-35.5, z_arm)), rs),
-        tratto([(-40, rs), (-28, rs)], rs),
-        tratto(spirale((-40, rs + 4), 4, 1.4, -90, -330), rs, 1.1),
-        # bracciolo con voluta
-        tratto([(-40, z_arm), (Pb(a_arm, -sp / 2)[0], z_arm)], rs),
-        tratto(spirale((-40, z_arm - 4.4), 4.4, 1.5, 90, 400), rs, 1.2),
-        # ornamenti: frusta sotto la seduta e tralcio sotto il bracciolo
-        tratto(bez3((-32.5, 13), (-10, 0), (-22, 34), (-4, 31)) + spirale((-4, 26), 5, 1.8, 90, -200), 1.7, 1.1),
-        tratto(bez3((-15, z_arm), (-21, z_arm - 4), (-11, z_E + 6), (-24, z_E + 5)) + [S(-26, 3)], 1.4, 1.1),
-    ]
+def tratto_elementi(pts, r0, r1=None, h0=None, h1=None, z0=None):
+    """Come tratto(), ma restituisce i pezzi (poligono, semilarghezza, altezza, z0) per il
+    rilievo: l'altezza va da h0 a h1 lungo il tratto (default sp, cioe' piatto)."""
+    r1 = r0 if r1 is None else r1
+    h0 = sp if h0 is None else h0
+    h1 = h0 if h1 is None else h1
+    z0 = z_tondo if z0 is None else z0
+    cappello = h0 - z0          # la parte arrotondata ha sempre la stessa altezza: sale tutta
+    k = len(pts) - 1
+    lung = [0.0]
+    for i in range(k):
+        lung.append(lung[-1] + math.dist(pts[i], pts[i + 1]))
+    out = []
+    for i in range(k):
+        ra = r0 + (r1 - r0) * i / k
+        rb = r0 + (r1 - r0) * (i + 1) / k
+        poly = unary_union([cerchio(pts[i], ra), cerchio(pts[i + 1], rb)]).convex_hull
+        # salita uniforme lungo la spirale, a gradini interi di strato (tutti uguali)
+        h = h0 + (h1 - h0) * (lung[i] + lung[i + 1]) / 2 / lung[-1]
+        h = h0 + dz_rilievo * round((h - h0) / dz_rilievo)
+        out.append((poly, max(ra, rb), h, h - cappello))
+    return out
+
+
+def elementi_fianco():
+    """Barre del fianco come (poligono, semilarghezza, altezza, z0). Fasce: spigolo r_fasce;
+    ferri: mezzo tondo da z_tondo; riccioli e volute: salgono fino all'occhio."""
+    hv = sp + (h_voluta if rilievo else 0)
+    hr = sp + (h_riccioli if rilievo else 0)
+    E = []
+    E += tratto_elementi([S(w_front + 2, -sp / 2), S(w_back + 1, -sp / 2)], r_band, z0=sp - r_fasce)
+    E += tratto_elementi([Pb(-1, -sp / 2), Pb(h_back - 2, -sp / 2)], r_band, z0=sp - r_fasce)
+    E += tratto_elementi(bez3(S(w_back, -sp / 2), (20, 38), (36, rs), (u_attacco, rs)), 3.4, rs)
+    E += tratto_elementi([(u_attacco, rs), (u_coda, rs)], rs)
+    E += tratto_elementi(spirale((u_coda, rs + 5.5), 5.5, 1.8, -90, 215), rs, 1.2, sp, hr)
+    E += tratto_elementi(bez3(Pb(40, -sp - 3), (46, 74), (36, 26), (56, rs)), 2.0, 1.4)
+    E += tratto_elementi(bez3((-33, rs), (-29, 22), (-38, 40), (-35.5, z_arm)), rs)
+    E += tratto_elementi([(-40, rs), (-28, rs)], rs)
+    E += tratto_elementi(spirale((-40, rs + 4), 4, 1.4, -90, -330), rs, 1.1, sp, hr)
+    E += tratto_elementi([(-40, z_arm), (Pb(a_arm, -sp / 2)[0], z_arm)], rs)
+    E += tratto_elementi(spirale((-40, z_arm - 4.4), 4.4, 1.5, 90, 400), rs, 1.2, sp, hv)
+    E += tratto_elementi(bez3((-32.5, 13), (-10, 0), (-22, 34), (-4, 31)), 1.7, 1.4)
+    E += tratto_elementi(spirale((-4, 26), 5, 1.8, 90, -200), 1.4, 1.1, sp, hr)
+    E += tratto_elementi(bez3((-15, z_arm), (-21, z_arm - 4), (-11, z_E + 6), (-24, z_E + 5)) + [S(-26, 3)], 1.4, 1.1)
+    return E
+
+
+def rientro(w, z, h, z0, piatta=0.0):
+    """Di quanto si restringe un elemento alla quota z: profilo a quarto di ellisse
+    (semiasse orizzontale w, verticale h - z0); None se z e' sopra l'elemento.
+    piatta: frazione di w che resta piana in cima (l'ellisse si ferma prima)."""
+    if z > h + 1e-9:
+        return None
+    if z <= z0:
+        return 0.0
+    t = min(1.0, (z - z0) / (h - z0))
+    return w * (1 - piatta) * (1 - math.sqrt(max(0.0, 1 - t * t)))
+
+
+def a_strati(regione, z_pieno, z_max, dz=None, z_griglia=None, larg_min=0.0):
+    """Solido stampabile a strati: regione(z) e' la sezione 2D alla quota z (shapely).
+    Pieno fino a z_pieno, poi strati da dz fino a z_max, ognuno contenuto in quello sotto.
+    z_griglia: quota di uno strato di stampa (gli strati del modello cadono su quelli della
+    stampante); larg_min: in ogni strato si tolgono le parti piu' strette (non stampabili)."""
+    dz = dz or dz_rilievo
+    if z_griglia is not None:
+        z_pieno = z_griglia + dz * math.floor((z_pieno - z_griglia) / dz + 1e-6)
+    parti = [estrudi(regione(z_pieno), z_pieno)]
+    z, sotto = z_pieno, regione(z_pieno)
+    while z < z_max - 1e-6:
+        z1 = min(z + dz, z_max)
+        sez = regione((z + z1) / 2).intersection(sotto)
+        if larg_min:
+            sez = sez.buffer(-larg_min / 2, quad_segs=QS).buffer(larg_min / 2, quad_segs=QS).intersection(sotto)
+        sez = sez.simplify(tol_contorni)
+        if sez.is_empty or sez.area < 0.05:
+            break
+        parti.append(estrudi(sez, z1 - z, z))
+        sotto, z = sez, z1
+    solidi = []
+    for p in parti:
+        solidi += p.solids() if isinstance(p, Compound) else [p]
+    return Part() + solidi if len(solidi) > 1 else solidi[0]
+
+
+def fori_fianco():
     fori = []
     for w in ling_seduta:
         fori.append(SPoly([S(w - lt / 2 - c2, -sp - c2), S(w + lt / 2 + c2, -sp - c2),
@@ -311,12 +413,37 @@ def profilo_fianco():
     for a in ling_schienale:
         fori.append(SPoly([Pb(a - lt / 2 - c2, -sp - c2), Pb(a + lt / 2 + c2, -sp - c2),
                            Pb(a + lt / 2 + c2, c2), Pb(a - lt / 2 - c2, c2)]))
-    prof = unary_union(barre).difference(unary_union(fori)).difference(sbox(-200, -50, 200, 0))
-    return prof.simplify(tol_contorni)
+    return unary_union(fori).union(sbox(-200, -50, 200, 0))     # e il piano del tavolo
+
+
+def sezione_fianco(z, E=None, fori=None):
+    E = E or elementi_fianco()
+    fori = fori if fori is not None else fori_fianco()
+    pezzi = []
+    for poly, w, h, z0 in E:
+        r = rientro(w, z, h, z0, cima_piatta)
+        if r is not None and r < w - 0.05:
+            pezzi.append(poly.buffer(-r, quad_segs=QS) if r > 0 else poly)
+    return unary_union(pezzi).difference(fori)
+
+
+def profilo_fianco():
+    return sezione_fianco(0.0).simplify(tol_contorni)
 
 
 def fianco():
-    return estrudi(profilo_fianco(), sp)
+    """Fianco DESTRO (rilievo verso l'esterno = in alto sul piatto)."""
+    if not rilievo:
+        return estrudi(profilo_fianco(), sp)
+    E, fori = elementi_fianco(), fori_fianco()
+    h_max = max(e[2] for e in E)
+    return a_strati(lambda z: sezione_fianco(z, E, fori), min(e[3] for e in E), h_max,
+                    z_griglia=strato_0, larg_min=larg_min_rilievo)
+
+
+def fianco_sx():
+    """Fianco SINISTRO: speculare del destro, per avere il rilievo verso l'esterno."""
+    return mirror(fianco(), Plane.YZ)
 
 
 # =====================================================================
@@ -329,23 +456,47 @@ def profilo_seduta():
            for xs0 in [xi - 0.5 if sgn > 0 else -x_out]]
     forma = unary_union([base] + ali)
     # fessure tra le doghe (stadi)
-    fessure = [stadio(-xi + 4, w_front + i * doga_s + (i - 1) * gap_s, 2 * xi - 8, gap_s, gap_s / 2 - 0.01)
-               for i in range(1, n_s)]
-    # foro per plug e cavo: hull di due rettangoli arrotondati
+    fessure = [stadio(-xi + 4, w0, 2 * xi - 8, gap_s, gap_s / 2 - 0.01) for w0 in w_fessure_s]
+    # foro per plug e cavo: hull di due rettangoli arrotondati. Davanti arriva a meta' della
+    # fessura tra 3a e 4a doga (niente costola sottile): la spina ci sta anche con il
+    # telefono appoggiato al fermo
     foro = unary_union([sbox(-4.5, w - 0.005, 4.5, w + 0.005).buffer(3, quad_segs=QS)
-                        for w in (-10.5 + 3, -0.3 - 3)]).convex_hull
+                        for w in (w_foro_davanti + 3, -0.3 - 3)]).convex_hull
     return forma.difference(unary_union(fessure + [foro])).simplify(tol_contorni)
 
 
+def parti_seduta():
+    base = arrotonda(sbox(-xi, w_front, xi, w_back), 1.2)
+    ali = unary_union([sbox(xs0, w - lt / 2, xs0 + sp + 0.65, w + lt / 2)
+                       for sgn in (-1, 1) for w in ling_seduta
+                       for xs0 in [xi - 0.5 if sgn > 0 else -x_out]])
+    vuoti = profilo_seduta().symmetric_difference(unary_union([base, ali])).intersection(base)
+    return base, ali, vuoti
+
+
+def legno_a_strati(base, ali, vuoti):
+    """Pannello con i bordi di sopra smussati (raggio r_legno), fessure comprese; le ali
+    (linguette) restano a spigolo vivo per l'incastro."""
+    if not rilievo or r_legno <= 0:
+        return estrudi(unary_union([base, ali]).difference(vuoti).simplify(tol_contorni), sp)
+    z0 = sp - r_legno
+
+    def regione(z):
+        r = rientro(r_legno, z, sp, z0)
+        b = base.buffer(-r, quad_segs=QS) if r else base
+        v = vuoti.buffer(r, quad_segs=QS) if r else vuoti
+        return unary_union([b, ali]).difference(v)
+    return a_strati(regione, z0, sp, dz=0.2)
+
+
 def seduta():
-    s = estrudi(profilo_seduta(), sp)
+    s = legno_a_strati(*parti_seduta())
     # fessure del tenone dei Manneken (passanti)
     for sgn in (-1, 1):
         s = s - Pos(sgn * x_manneken - 3 - mp_c, w_fermo_in - t_tenone - mp_c, -1) * \
             Box(6 + 2 * mp_c, t_tenone + 2 * mp_c, sp + 2, align=Align.MIN)
     if mostra_frase:
-        s = s - Pos(0, w_front + doga_s / 2, sp - 0.8) * \
-            testo(frase, 3.4, FontStyle.BOLDITALIC, h=1.0)
+        s = s - Pos(0, w_front + doga_s / 2, sp - prof_frase) * testo(frase, h_frase, FontStyle.BOLD, h=1.0)
     return s
 
 
@@ -363,22 +514,52 @@ def profilo_schienale():
     return unary_union([base, fondo] + ali).difference(unary_union(fessure)).simplify(tol_contorni)
 
 
-def targa_2d():
-    return arrotonda(sbox(-28.5, -6.7, 28.5, 6.7), 1.5)       # 57 x 13.4
+def parti_schienale():
+    base = unary_union([arrotonda(sbox(-xi, -3, xi, h_back), 3), sbox(-xi, -3, xi, 3)])
+    ali = unary_union([sbox(xs0, a - lt / 2, xs0 + sp + 0.65, a + lt / 2)
+                       for sgn in (-1, 1) for a in ling_schienale
+                       for xs0 in [xi - 0.5 if sgn > 0 else -x_out]])
+    vuoti = unary_union([stadio(-xi + 4, doghe_b[i][1], 2 * xi - 8, gap_b, gap_b / 2 - 0.01)
+                         for i in range(len(doghe_b) - 1)])
+    return base, ali, vuoti
+
+
+def waffle_2d():
+    """Celle del waffle (da incidere) e solco attorno, centrati in (0, 0)."""
+    p = waffle_cella + waffle_costola
+    W = waffle_colonne * waffle_cella + (waffle_colonne - 1) * waffle_costola + 2 * waffle_bordo
+    H = waffle_righe * waffle_cella + (waffle_righe - 1) * waffle_costola + 2 * waffle_bordo
+    celle = [arrotonda(sbox(-W / 2 + waffle_bordo + c * p, -H / 2 + waffle_bordo + r * p,
+                            -W / 2 + waffle_bordo + c * p + waffle_cella,
+                            -H / 2 + waffle_bordo + r * p + waffle_cella), 0.4)
+             for r in range(waffle_righe) for c in range(waffle_colonne)]
+    sagoma = arrotonda(sbox(-W / 2, -H / 2, W / 2, H / 2), 2.0)
+    solco = sagoma.buffer(0.8, quad_segs=QS).difference(sagoma)     # stacca il waffle dal legno
+    return unary_union(celle + [solco])
+
+
+def bandiera_2d():
+    """12 stelle a cinque punte in cerchio, centrate in (0, 0), una in alto come nella bandiera."""
+    R, r, Rc = bandiera_stella / 2, bandiera_stella / 2 * 0.382, bandiera_anello / 2
+    stelle = []
+    for k in range(12):
+        cx, cy = Rc * math.sin(math.pi * k / 6), Rc * math.cos(math.pi * k / 6)
+        stelle.append(SPoly([(cx + (R if i % 2 == 0 else r) * math.sin(math.pi * i / 5),
+                                cy + (R if i % 2 == 0 else r) * math.cos(math.pi * i / 5))
+                               for i in range(10)]))
+    return unary_union(stelle)
 
 
 def schienale():
-    s = estrudi(profilo_schienale(), sp)
-    if mostra_targa:
-        t2d = targa_2d()
-        anello = t2d.buffer(-1.0, join_style=2).difference(t2d.buffer(-1.8, join_style=2))
-        incavo = estrudi(t2d.difference(anello), 1.0)
-        incavo = incavo - Pos(0, 2.0, 0) * testo(targa_riga1, 4.0, FontStyle.BOLD, h=1.0)
-        incavo = incavo - Pos(0, -3.0, 0) * testo(targa_riga2, 2.9, FontStyle.BOLD, spacing=1.08, h=1.0)
-        # incavo di 0.6 mm: lo schienale e' fatto cosi' per il testo in rilievo
-        s = s - Pos(0, (doghe_b[2][0] + h_back) / 2, sp - 0.6) * incavo
-    # lo schienale si ferma sul piano della seduta: si rifila il pezzo con quel piano
-    semispazio = seduta_loc * (Pos(-100, -100, 0) * Box(200, 300, 200, align=Align.MIN))
+    s = legno_a_strati(*parti_schienale())
+    y_doga = (doghe_b[2][0] + h_back) / 2
+    x_w = -x_simboli if mostra_bandiera else 0.0
+    if mostra_waffle:
+        s = s - estrudi(waffle_2d(), 1.0, sp - waffle_prof).moved(Location((x_w, y_doga, 0)))
+    if mostra_bandiera:
+        s = s - estrudi(bandiera_2d(), 1.0, sp - bandiera_prof).moved(Location((x_simboli, y_doga, 0)))
+    # lo schienale si ferma gioco_schienale sopra il piano della seduta: si rifila con quel piano
+    semispazio = seduta_loc * (Pos(-100, -100, gioco_schienale) * Box(200, 300, 200, align=Align.MIN))
     semispazio_locale = (schienale_loc * Location((0, 0, -sp))).inverse() * semispazio
     return s & semispazio_locale
 
@@ -421,10 +602,25 @@ def manneken_2d():
     return unary_union([corpo, piedistallo, zampillo, schizzo]).simplify(tol_contorni)
 
 
-def manneken():
-    corpo = estrudi(manneken_2d(), t_manneken)
+def tocco_2d():
+    """Tocco di laurea visto di lato, sulla testa (che sta tra x -2.5 e 3, cima a 22.2):
+    calotta, tavoletta inclinata e nappina che pende dietro. Larghezze >= 0.6 (ugello 0.2)."""
+    calotta = SPoly([(-2.4, 20.2), (2.9, 20.2), (2.7, 22.9), (-2.2, 22.9)])
+    tavola = affinity.rotate(sbox(-4.2, 22.7, 4.6, 23.6), -7, origin=(0.2, 23.1))
+    nappina = tratto([(-3.9, 23.2), (-4.4, 21.6), (-4.4, 19.6)], 0.35)
+    fiocco = affinity.scale(cerchio((-4.4, 19.3), 0.6), 1.0, 1.4)
+    return unary_union([calotta, tavola, nappina, fiocco])
+
+
+def manneken(con_tocco=False):
+    sagoma = manneken_2d()
+    if con_tocco:
+        sagoma = unary_union([sagoma, tocco_2d()]).simplify(tol_contorni)
+    corpo = estrudi(sagoma, t_manneken)
     incisioni = mp_dettagli_2d().buffer(-mp_sep, join_style=2).intersection(
         mp_corpo_2d().buffer(-0.35, quad_segs=QS))
+    if con_tocco:
+        incisioni = incisioni.difference(tocco_2d().buffer(0.4))
     incisioni = incisioni.simplify(tol_contorni)
     if not incisioni.is_empty:
         corpo = corpo - estrudi(incisioni, 1.0, t_manneken - prof_dettagli)
@@ -434,8 +630,8 @@ def manneken():
 
 def coppia_manneken():
     """Destro e sinistro sono speculari: il tenone sta sempre sul lato del telefono."""
-    return Compound([Pos(0, 4, 0) * manneken(),
-                     Pos(16, 30, 0) * mirror(manneken(), Plane.YZ)])
+    return Compound([Pos(0, 4, 0) * manneken(tocco in ("uno", "due")),
+                     Pos(16, 30, 0) * mirror(manneken(tocco == "due"), Plane.YZ)])
 
 
 # =====================================================================
@@ -481,9 +677,9 @@ def test_tenone():
 # =====================================================================
 def fianco_montato(lato):
     """lato = -1 (sinistro) o +1 (destro). Il fianco ruota: X = spessore, Y = u, Z = altezza."""
-    x0 = x_in if lato > 0 else -x_out
-    loc = Plane(origin=(x0, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location
-    return loc * fianco()
+    loc = Plane(origin=(x_in, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)).location
+    f = loc * fianco()
+    return f if lato > 0 else mirror(f, Plane.YZ)
 
 
 def seduta_montata():
@@ -495,7 +691,7 @@ def schienale_montato():
 
 
 def manneken_montato(lato):
-    fig = manneken()
+    fig = manneken(tocco == "due" or (tocco == "uno" and lato < 0))
     if lato > 0:
         fig = mirror(fig, Plane.YZ)
     loc = Plane(origin=(lato * x_manneken, w_fermo_in, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)).location
@@ -504,11 +700,11 @@ def manneken_montato(lato):
 
 # [pezzo, rotazione, x, y]: Pos(x, y) * Rot(Z=rot) * pezzo. Disposizioni calcolate con una
 # ricerca su griglia da 0.5 mm (almeno 2 mm tra i pezzi, area utile ~212 x 212 mm).
-layout_panchina_x1 = [("fianco", 0, 45.84, 0.00), ("fianco", 0, 61.84, 75.00),
-                      ("seduta", 0, 146.20, 53.00), ("schienale", 0, 162.20, 92.00)]
+layout_panchina_x1 = [("fianco", 0, 45.84, 0.00), ("fianco_sx", 90, 190.96, 96.69),
+                      ("seduta", 90, 4.30, 119.20), ("schienale", 90, 106.00, 154.20)]   # 28/11, 3 mm tra i pezzi
 layout_fianchi_x4 = [("fianco", 0, 45.84, 0.00), ("fianco", -270, 210.96, 50.84),
                      ("fianco", 0, 47.84, 89.00), ("fianco", -180, 135.69, 201.96)]
-FUNZIONI = {"fianco": fianco, "seduta": seduta, "schienale": schienale, "coppia_manneken": coppia_manneken}
+FUNZIONI = {"fianco": fianco, "fianco_sx": fianco_sx, "seduta": seduta, "schienale": schienale, "coppia_manneken": coppia_manneken}
 
 
 def piatto(layout):
@@ -550,6 +746,8 @@ if parte == "assemblato":
         show_object(schienale_loc * (cavo + overmold), id="cavo", name="Cavo USB-C", options={"color": "#d8d8d8", "floating": True})
 elif parte == "fianco":
     show_object(fianco(), options={"expect_solids": 1})
+elif parte == "fianco_sx":
+    show_object(fianco_sx(), options={"expect_solids": 1})
 elif parte == "seduta":
     show_object(seduta(), options={"expect_solids": 1})
 elif parte == "schienale":
@@ -559,8 +757,10 @@ elif parte == "manneken":
     show_object(c, options={"expect_solids": 2})
 elif parte == "piatto_panchina_x1":
     show_object(piatto(layout_panchina_x1), options={"expect_solids": 4})
-elif parte == "piatto_fianchi_x4":
+elif parte == "piatto_fianchi_x4":        # 4 fianchi DESTRI
     show_object(piatto(layout_fianchi_x4), options={"expect_solids": 4})
+elif parte == "piatto_fianchi_sx_x4":     # 4 fianchi SINISTRI: lo stesso piatto, speculare
+    show_object(mirror(piatto(layout_fianchi_x4), Plane.YZ), options={"expect_solids": 4})
 elif parte == "piatto_sedute_x8":
     show_object(griglia("seduta", 2, 4, 102, 44), options={"expect_solids": 8})
 elif parte == "piatto_schienali_x6":

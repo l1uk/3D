@@ -12,12 +12,14 @@ export AGENTCAD_VALIDATION_TIMEOUT_S=${AGENTCAD_VALIDATION_TIMEOUT_S:-900}
 export AGENTCAD_MESH_VALIDATION_TIMEOUT_S=${AGENTCAD_MESH_VALIDATION_TIMEOUT_S:-300}
 # parte | cartella in stl/ | nome file
 ELENCO=(
-  "fianco|pezzi|fianco"
+  "fianco|pezzi|fianco_dx"
+  "fianco_sx|pezzi|fianco_sx"
   "seduta|pezzi|seduta"
   "schienale|pezzi|schienale"
   "manneken|pezzi|manneken_coppia"
   "piatto_panchina_x1|piatti|panchina_x1_ugello04"
-  "piatto_fianchi_x4|piatti|fianchi_x4_ugello04"
+  "piatto_fianchi_x4|piatti|fianchi_dx_x4_ugello04"
+  "piatto_fianchi_sx_x4|piatti|fianchi_sx_x4_ugello04"
   "piatto_sedute_x8|piatti|sedute_x8_ugello04"
   "piatto_schienali_x6|piatti|schienali_x6_ugello04"
   "piatto_manneken|piatti|manneken_x10_coppie_ugello02"

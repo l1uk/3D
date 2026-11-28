@@ -1,6 +1,6 @@
 # Stampe da fare: priorità
 
-Aggiornato al 2026-11-28 (bomboniera: prova 2 della panchina; i piatti di produzione si riaffettano dopo). Stampante: Ender 3 V2, ugello **0,4** montato salvo dove indicato.
+Aggiornato al 2026-11-28 sera (bomboniera: prova 2 riuscita, serie di 8 panchine; fianchi con le spirali nuove in preparazione). Stampante: Ender 3 V2, ugello **0,4** montato salvo dove indicato.
 Tempi e grammi ricalcolati dai G-code (l'intestazione `;TIME:` di CuraEngine da riga di comando è
 un segnaposto: per tutti dice 111 min). Il tempo reale dei pezzi grandi di solito è un po' più lungo.
 PLA alla bobina nuova: 205 °C. Tutti i G-code della lista sono affettati a 205 (bomboniere riaffettate il 27/11).
@@ -11,15 +11,17 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 | Fatto | Stampa | Tempo | PLA | Perché ora |
 |---|---|---|---|---|
 | [x] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` prova 1 (ugello 0,4) | 4 h 37 | 45 g | 28/11: schienale toccava la seduta (accorciato a mano), brim difficile da togliere, fermo dei Manneken troppo avanti, scritte troppo piccole. Tutto corretto nel modello |
-| [ ] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` **prova 2** (ugello 0,4, notte) | 4 h 38 | 42 g | Senza brim; schienale 2 mm sopra la seduta, fianchi dx/sx con rilievo, waffle e 12 stelle UE sullo schienale, "BRUXELLES · 2026". Guardare: volute, incastri, foro del cavo col telefono, scritta e stelle. Se va bene è la panchina n. 1 |
+| [x] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` **prova 2** (ugello 0,4) | 4 h 38 | 42 g | 28/11: riuscita (incastri, scritta, waffle, stelle). Spirali a scalini irregolari e riccioli bitorzoluti in cima, qualche filo: modello corretto (salita a gradini uguali, strati da 0,12 per i fianchi). Seduta e schienale sono della panchina n. 1 |
+| [ ] | `BOMBONIERA/gcode/prova_manneken_ugello04_PLA.gcode` (coda, priorità 5) | 0 h 10 | 1 g | Coppia di Manneken **con lo 0,4**, solo funzionale: tenone nella fessura, telefono con cover appoggiato a Manneken e schienale, presa sopra il foro. Se va bene si stampano le sedute |
+| [ ] | `BOMBONIERA/gcode/prova_fianco_dx_PLA.gcode` (di giorno) | ~1 h 30 | ~9 g | Fianco destro con le spirali nuove (strati 0,12, primo 0,2). Se va bene si stampano i fianchi |
 
 ## Notte del 28/11
 | Fatto | Stampa | Tempo | PLA | Note |
 |---|---|---|---|---|
 | [x] | `CUBI_NATALE/gcode/piatto_struttura_PLA.gcode` (PLA bianco) | 8 h 16 | 69 g | Kit, pezzi bianchi definitivi (fori 5,3): 8 cubi, 2 travi da 3, 2 listelli da 7, 2 da 5, 2 piastre 5×2, **più il calibro delle costoline**. Senza brim |
 
-**Bomboniere ferme:** gli STL sono stati cambiati il 28/11 (dopo la panchina di prova) e i G-code in `BOMBONIERA/gcode/`
-sono ancora del 27/11: non stamparli finché non vengono riaffettati.
+**Bomboniere:** i G-code dei fianchi in `BOMBONIERA/gcode/` sono in rifacimento (spirali nuove, 0,12): usare
+solo quelli elencati qui sotto come pronti.
 
 ## Kit: in coda su OctoPrint (29/11)
 | Fatto | Stampa | Tempo | PLA | Note |
@@ -36,27 +38,22 @@ Prima serve il profilo di slicing per lo 0,2 (non esiste ancora in `tools/slicin
 | [ ] | `BOMBONIERA/stl/test/test_tenone_ugello02.stl` | da affettare | pochi g | Tara `gioco_manneken` (ora 0,55 provvisorio) |
 | [ ] | `BOMBONIERA/stl/piatti/manneken_x10_coppie_ugello02.stl` | da affettare | — | Dopo il tenone; layer 0,08 |
 
-## Bomboniere: obiettivo 5 panchine prima di Natale, 10 se c'è tempo
-Una panchina = 2 fianchi + 1 seduta + 1 schienale + 1 coppia di Manneken (ugello 0,2).
-Si parte solo se la `panchina_x1` di prova va bene. Piatti lunghi: **di notte**.
-
-**Tappa A: 5 panchine** (con la panchina di prova). ~25 h 30 oltre alla prova; avanzano 4 sedute e 2 schienali per la tappa B.
+## Bomboniere: 8 panchine (decise il 28/11)
+Una panchina = fianco destro + fianco sinistro + 1 seduta + 1 schienale + 1 coppia di Manneken (ugello 0,2).
+Seduta e schienale della prova 2 sono buoni (panchina n. 1); i suoi fianchi hanno le spirali vecchie,
+quindi si stampano 8 fianchi per lato. Piatti lunghi: **di notte**. Fianchi: strato 0,12 (primo 0,2).
 | Fatto | Stampa | Tempo | PLA | Dà |
 |---|---|---|---|---|
-| [ ] | `BOMBONIERA/gcode/sedute_x8_PLA.gcode` | 9 h 21 | 84 g | 8 sedute |
-| [ ] | `BOMBONIERA/gcode/schienali_x6_PLA.gcode` | 8 h 11 | 95 g | 6 schienali |
-| [ ] | `BOMBONIERA/gcode/fianchi_x4_PLA.gcode` | 4 h 14 | 38 g | 4 fianchi (2 panchine) |
-| [ ] | `BOMBONIERA/gcode/fianchi_x4_PLA.gcode` (2ª volta) | 4 h 14 | 38 g | 4 fianchi |
+| [ ] | `BOMBONIERA/gcode/sedute_x8_PLA.gcode` (coda, priorità 4, **notte 28/11**) | 8 h 50 | 80 g | 8 sedute (7 + 1 di scorta). Solo dopo l'ok della prova Manneken |
+| [ ] | `BOMBONIERA/gcode/schienali_x6_PLA.gcode` | da riaffettare (stelle) | ~95 g | 6 schienali |
+| [ ] | `BOMBONIERA/gcode/schienale_x1_PLA.gcode` | ~1 h 20 | ~16 g | il 7° schienale |
+| [ ] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` | ~5 h 40 | ~35 g | 4 fianchi destri |
+| [ ] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` (2ª volta) | ~5 h 40 | ~35 g | 4 fianchi destri |
+| [ ] | `BOMBONIERA/gcode/fianchi_sx_x4_PLA.gcode` | ~5 h 40 | ~35 g | 4 fianchi sinistri |
+| [ ] | `BOMBONIERA/gcode/fianchi_sx_x4_PLA.gcode` (2ª volta) | ~5 h 40 | ~35 g | 4 fianchi sinistri |
 
-**Tappa B: da 5 a 10 panchine.** ~21 h.
-| Fatto | Stampa | Tempo | PLA | Dà |
-|---|---|---|---|---|
-| [ ] | `BOMBONIERA/gcode/schienali_x6_PLA.gcode` (2ª volta) | 8 h 11 | 95 g | 6 schienali |
-| [ ] | `BOMBONIERA/gcode/fianchi_x4_PLA.gcode` (3ª volta) | 4 h 14 | 38 g | 4 fianchi |
-| [ ] | `BOMBONIERA/gcode/fianchi_x4_PLA.gcode` (4ª volta) | 4 h 14 | 38 g | 4 fianchi |
-| [ ] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` (2ª volta) | 4 h 37 | 45 g | 1 panchina intera |
-
-Totale 10 panchine: 20 fianchi, 10 sedute, 14 schienali (4 di scorta), ~52 h e ~620 g di PLA, più i Manneken.
+Totale ~42 h e ~370 g di PLA, più i Manneken (8 coppie, ugello 0,2): i tempi dei fianchi e degli
+schienali si confermano quando sono riaffettati.
 
 ## Kit di Natale (CUBI_NATALE)
 | Fatto | Stampa | Tempo | Condizione |
@@ -74,10 +71,10 @@ PULSANTE non va stampato qui (lo stampa qualcun altro). **Non mandare alla Ender
 `PULSANTE/gcode/*_P1S_ABS.gcode`: sono solo stime per una Bambu P1S.
 
 ## Conto delle ore fino a Natale (29 notti dal 26/11)
-- Prove (calibro, panchina di prova): ~5 h 30.
-- Bomboniere: tappa A ~25 h 30, tappa B ~21 h, più i Manneken con l'ugello 0,2 (tempo da calcolare).
+- Prove bomboniera rimaste: Manneken 0,4 (10 min) e fianco nuovo (~1 h 30).
+- Bomboniere: 8 panchine ~42 h, più i Manneken con l'ugello 0,2 (tempo da calcolare).
 - Kit: ~40 h.
-- Totale ~95 h più i Manneken: circa una stampa lunga a notte (bomboniere) e una o due corte di giorno (kit)
+- Totale ~87 h più i Manneken: circa una stampa lunga a notte (bomboniere) e una o due corte di giorno (kit)
   per 3 settimane. Fattibile, con poco margine per gli errori: per questo la tappa B viene dopo il kit.
 
 ## Fatto
