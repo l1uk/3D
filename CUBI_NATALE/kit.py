@@ -53,6 +53,8 @@ D_ASSE = 4.8      # gira nel foro D_FORO (gioco 0,4 diametrale)
 PIATTI_ASSE = 3.8
 L_ASSE = 40.0
 GIOCO_DD = 0.65   # gioco del foro a D nei mozzi. Calibro 27/11: 0,6 non entra, 0,7 troppo largo
+NERV_DD = 0.4     # costoline nei fori a D: sporgenza (mm) — da tarare col calibro_nervature
+LARG_NERV_DD = 1.2  # larghezza alla base delle costoline (triangolari)
 SMUSSO_DD = 0.5   # smusso d'imbocco dei fori a D (il primo strato stampato restringe il foro)
 
 # Ingranaggi
@@ -172,10 +174,21 @@ def doppio_piatto(lung, gioco=0.0, z0=0.0):
                     align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((0, 0, -1))
             ).translate((0, 0, z0))
 
-def foro_mozzo(h):
+def foro_mozzo(h, nerv=None):
     """Foro a D passante per un mozzo alto h (da z=0 a z=h), con smusso
-    d'imbocco SMUSSO_DD su tutte e due le facce."""
+    d'imbocco SMUSSO_DD su tutte e due le facce e due COSTOLINE da
+    schiacciare (crush ribs) a metà delle facce piatte: il foro resta largo
+    (GIOCO_DD) e la tenuta la danno le costoline, che si deformano un po'
+    quando entra l'asta. Così l'incastro regge le differenze tra un'asta e
+    l'altra (±0,1 mm). nerv = quanto sporge ogni costolina (mm)."""
+    nerv = NERV_DD if nerv is None else nerv
     f = doppio_piatto(h + 2, GIOCO_DD, -1)
+    yf = (PIATTI_ASSE + GIOCO_DD) / 2              # faccia piatta del foro
+    for s_ in (1, -1):                              # costoline triangolari lungo Z
+        tri = [(-LARG_NERV_DD / 2, s_ * (yf + 0.3)), (LARG_NERV_DD / 2, s_ * (yf + 0.3)),
+               (0, s_ * (yf - nerv))]
+        prisma = extrude(Face(Wire.make_polygon([Vector(x, y, 0) for x, y in tri], close=True)), amount=h + 4)
+        f -= prisma.translate((0, 0, -2))
     r = (D_ASSE + GIOCO_DD) / 2
     for z, verso in ((0, 1), (h, -1)):
         # cono a 45°: raggio r+SMUSSO_DD sulla faccia, r a profondità SMUSSO_DD
@@ -305,6 +318,25 @@ def calibro_fori():
                 (x + (t - (k - 1) / 2) * 1.8, y0, -1))
     return s
 
+CAL_NERV = [0.3, 0.4, 0.5]              # calibro costoline (tacche 1..3)
+
+def calibro_nervature():
+    """3 mozzi tondi (Ø14, alti 6 come gli ingranaggi) uniti da una barretta,
+    col foro a D e le costoline CAL_NERV. Tacche sul bordo = numero."""
+    pezzo = None
+    for i, n in enumerate(CAL_NERV):
+        x = i * 20.0
+        m = Cylinder(7, SPESS_INGR, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((x, 0, 0))
+        m -= foro_mozzo(SPESS_INGR, n).translate((x, 0, 0))
+        for t in range(i + 1):
+            m -= Box(0.8, 1.6, SPESS_INGR + 2, align=(Align.CENTER, Align.MIN, Align.MIN)).translate(
+                (x + (t - i / 2) * 1.8, -7.2, -1))
+        pezzo = m if pezzo is None else pezzo + m
+    barra = Box(40, 4, 2, align=(Align.MIN, Align.CENTER, Align.MIN)).translate((0, 9, 0))
+    for i in range(3):
+        barra += Box(4, 5, 2, align=(Align.CENTER, Align.MIN, Align.MIN)).translate((i * 20, 5.5, 0))
+    return pezzo + barra
+
 # =====================================================================
 # Pezzo selezionato
 # =====================================================================
@@ -332,6 +364,8 @@ elif parte == "listello":
     risultato = listello()
 elif parte == "piastra":
     risultato = piastra()
+elif parte == "calibro_nervature":
+    risultato = calibro_nervature()
 elif parte == "calibro_fori":
     risultato = calibro_fori()
 elif parte == "gancio":

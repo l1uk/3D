@@ -42,6 +42,11 @@ Niente cambi filamento a metà stampa: un colore per pezzo.
   a 45° su entrambe le facce dei mozzi (`foro_mozzo`).
 - Verifica: `gcode/piatto_argano_PLA.gcode` (ingranaggi 10/30, manovella, rocchetto, 2 aste; 1 h 38, 15 g, senza brim).
 
+## Piatto argano (28/11) → costoline nei fori a D
+- Con GIOCO_DD 0,65 le aste nuove scorrono libere (trascinano, ma non tengono in asse); le vecchie meno: le aste variano
+  di ~0,1 tra una stampa e l'altra. Soluzione: foro largo + 2 costoline triangolari da schiacciare (NERV_DD) sulle facce
+  piatte. Calibro `gcode/calibro_nervature_PLA.gcode` (0,3/0,4/0,5).
+
 ## Manuale (LaTeX, `manuale/`)
 - `latexmk -lualatex manuale.tex` in `manuale/`; immagini da `tools/manuale.py <modello> --render`
   (pezzi veri, passi "esplosi" con frecce, sfondo trasparente, icone dei pezzi).

@@ -10,7 +10,7 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 ## Priorità alta: sbloccano altro o hanno una scadenza
 | Fatto | Stampa | Tempo | PLA | Perché ora |
 |---|---|---|---|---|
-| [ ] | `CUBI_NATALE/gcode/piatto_argano_PLA.gcode` (nero se c'è, se no bianco) | 1 h 38 | 15 g | Verifica dei mozzi col gioco nuovo (0,65 + smussi). Se va bene, sono già i pezzi dell'argano del kit |
+| [ ] | `CUBI_NATALE/gcode/calibro_nervature_PLA.gcode` | 0 h 23 | 3 g | Fori a D con costoline 0,3/0,4/0,5 (tacche 1–3): scegliere quella che tiene sia l'asta nuova sia la vecchia. Poi si ristampano ingranaggi, manovella e puleggia |
 | [ ] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` (ugello 0,4) | 4 h 37 | 45 g | Prova di incastri, cavo USB-C e stabilità **prima** della produzione. Se va bene è la panchina n. 1 |
 
 ## Ugello 0,2: un solo cambio per tutte queste
@@ -65,6 +65,7 @@ PULSANTE non va stampato qui (lo stampa qualcun altro). **Non mandare alla Ender
   per 3 settimane. Fattibile, con poco margine per gli errori: per questo la tappa B viene dopo il kit.
 
 ## Fatto
+- [x] `CUBI_NATALE/gcode/piatto_argano_PLA.gcode` (28/11): aste nuove scorrono libere nei fori a D (0,65), le vecchie meno → costoline da schiacciare.
 - [x] `CUBI_NATALE/gcode/calibro_fori_PLA.gcode`: tondi → Ø 5,3; fori a D → gioco 0,65 (27/11).
 - [x] Supporto ciotole v6 (piano e base).
 - [x] `CALIBRATION/gcode/A_primo_strato_e_temperature.gcode` (bobina PLA nuova).
