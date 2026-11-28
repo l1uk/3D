@@ -25,7 +25,7 @@ sono ancora del 27/11: non stamparli finché non vengono riaffettati.
 ## Kit: prossime stampe (preparate la notte del 28/11)
 | Fatto | Stampa | Tempo | PLA | Note |
 |---|---|---|---|---|
-| [ ] | `CUBI_NATALE/gcode/piatto_novita_PLA.gcode` | 2 h 04 | 17 g | Pezzi nuovi: **croce** (mulino), 2 **viti senza fine** (prova di stampa: il filetto viene pulito?), 2 listelli da 5 |
+| [ ] | `CUBI_NATALE/gcode/piatto_novita_PLA.gcode` | 3 h 26 | 28 g | Pezzi nuovi: **croce** (mulino), 2 **viti senza fine** (prova di stampa: il filetto viene pulito?), 2 listelli da 5, 4 **ruote** (macchinina) |
 | [ ] | Pezzi neri definitivi (ingranaggi, manovella, puleggia) | ~1 h 40 | 15 g | Da preparare **dopo** l'esito del calibro delle costoline |
 
 ## Ugello 0,2: un solo cambio per tutte queste

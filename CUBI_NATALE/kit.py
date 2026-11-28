@@ -308,6 +308,22 @@ def vite(lung=14.0, gioco=0.3):
     v -= foro_mozzo(lung)
     return v
 
+def ruota(d=28.0, spess=6.0):
+    """Ruota Ø28 (due ruote stanno a 30 mm, cioè due fori, con 2 mm d'aria): foro a D con costoline al centro (gira con l'asta), gola sul bordo per un
+    elastico che fa da gomma, 5 fori di alleggerimento. Stampa piatta."""
+    r = d / 2
+    w = Cylinder(r, spess, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    w = chamfer(w.edges(), 0.6)
+    # gola per l'elastico (sezione tonda r 1,2, a metà spessore, profonda ~1)
+    gola = Torus(r + 0.2, 1.2).translate((0, 0, spess / 2))
+    w -= gola
+    for k in range(5):
+        a = 2 * pi * k / 5
+        w -= Cylinder(2.4, spess + 2, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate(
+            (8.3 * cos(a), 8.3 * sin(a), -1))
+    w -= foro_mozzo(spess)
+    return w
+
 def gancio():
     """Gancio della gru: occhiello per lo spago + uncino a J. Stampa piatto."""
     sp = 5.0
@@ -442,16 +458,18 @@ elif parte == "calibro_fori":
 elif parte == "vite":
     risultato = vite()
 elif parte == "piatto_novita":
-    # pezzi nuovi da provare: croce, vite senza fine (in piedi), 2 listelli da 5 per la girandola
+    # pezzi nuovi da provare: croce, vite senza fine (in piedi), 2 listelli da 5 per la girandola, 4 ruote
     risultato = Compound(children=[
         al_piatto(croce(), 0, 0),
         al_piatto(vite(), 52, 0),
         al_piatto(vite(), 52, 22),
         al_piatto(listello(5), 0, 52),
         al_piatto(listello(5), 0, 72),
-    ])
+    ] + [al_piatto(ruota(), 85 + (k % 2) * 33, (k // 2) * 33) for k in range(4)])
 elif parte == "croce":
     risultato = croce()
+elif parte == "ruota":
+    risultato = ruota()
 elif parte == "gancio":
     risultato = gancio()
 elif parte == "cucchiaio":

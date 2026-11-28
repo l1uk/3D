@@ -336,7 +336,46 @@ def mulino():
     return pezzi, {}, viste
 
 
-MODELLI = {"argano": argano, "catapulta": catapulta, "gru": gru, "mulino": mulino}
+# =====================================================================
+# MACCHININA A ELASTICO: trave da 3 sdraiata (telaio), 2 aste-assi nei quadretti 1 e 3,
+# 4 ruote Ø40 (asse a 20 mm: le ruote toccano terra), cubo-cabina sul quadretto 1,
+# asta-paletto nel quadretto 2. L'elastico entra dal foro in alto del quadretto 3 e
+# si avvolge sull'asse posteriore DENTRO la trave.
+# =====================================================================
+def macchinina():
+    B, N = A.BIANCO, A.NERO
+    X, Y, Z = Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1)
+    za = 14.0                                   # asse delle ruote = raggio ruota (Ø28)
+    zt = za - P / 2                             # base della trave: 12,5
+    xc = P / 2
+    asta_x = lambda y: K["doppio_piatto"](40).rotate(Axis.Y, 90).translate((xc - 20, y, za))
+    ruota = K["ruota"]().rotate(Axis.Y, 90)     # asse lungo X, da x 0 a 6
+    clip_z = perno_x().rotate(Axis.Y, 90)
+    pezzi = [("trave", K["blocco"](1, 3, 1).translate((0, 0, zt)), B, 1, None, 0),
+             ("asse_davanti", asta_x(xc), N, 1, -X, 40),
+             ("asse_dietro", asta_x(2.5 * P), N, 1, -X, 40)]
+    for nome, y in (("davanti", xc), ("dietro", 2.5 * P)):
+        pezzi.append((f"ruota_{nome}_sx", ruota.translate((-7, y, za)), N, 2, -X, 20))
+        pezzi.append((f"ruota_{nome}_dx", ruota.translate((P + 1, y, za)), N, 2, X, 20))
+    pezzi += [("clip_cabina", clip_z.translate((xc, xc, zt + P)), N, 3, Z, 14),
+              ("cabina", K["blocco"]().translate((0, 0, zt + P)), B, 3, Z, 34),
+              ("paletto", K["doppio_piatto"](40).translate((xc, 1.5 * P, zt)), N, 3, Z, 40)]
+    for dx in (-1.0, 1.0):
+        pezzi.append((f"elastico{dx}", A.filo((xc + dx, 1.5 * P + 1.5, zt + 38), (xc + dx, 2.5 * P, za + 2.5), 0.7),
+                      A.ELASTICO, 4, None, 0))
+    # le ruote girano libere (giro completo) e toccano terra
+    for n, f, *_ in pezzi:
+        if n.startswith("ruota"):
+            bb = f.bounding_box()
+            assert abs(bb.min.Z) < 0.05, f"{n} non tocca terra ({bb.min.Z:.2f})"
+    print("ruote a terra: ok")
+    viste = {1: [-50, 25], 2: [-50, 22], 3: [-50, 25], 4: [130, 30],
+             "finito": [-50, 20], "finito_retro": [130, 25]}
+    return pezzi, {}, viste
+
+
+MODELLI = {"argano": argano, "catapulta": catapulta, "gru": gru, "mulino": mulino,
+           "macchinina": macchinina}
 
 # Tutti i pezzi del kit (catalogo "I pezzi" del manuale): nome file icona -> funzione
 ICONE_KIT = {
@@ -354,6 +393,7 @@ ICONE_KIT = {
     "puleggia": lambda: K["rocchetto"](),
     "gancio": lambda: K["gancio"](),
     "croce": lambda: K["croce"](),
+    "ruota": lambda: K["ruota"](),
     "cucchiaio": lambda: K["cucchiaio"](),
 }
 BIANCHI = ("cubo", "trave3", "listello5", "listello7", "piastra", "piastra52")
@@ -381,7 +421,7 @@ def controlla_finito(pezzi):
             # le aste attraversano i mozzi: lì il contatto è voluto solo se il volume è ~0
             if v > 1e-3:
                 # asta in un mozzo a D: le costoline stringono l'asta apposta (pochi centesimi di mm3)
-                if (a.startswith(("asta", "fulcro", "fermo", "paletto")) or b.startswith(("asta", "fulcro", "fermo", "paletto"))) and v < 0.3:
+                if (a.startswith(("asta", "asse", "fulcro", "fermo", "paletto")) or b.startswith(("asta", "asse", "fulcro", "fermo", "paletto"))) and v < 0.3:
                     continue
                 print(f"[ATTENZIONE] interferenza {a} / {b}: {v:.3f} mm3"); ko += 1
     print("interferenze del modello finito:", "nessuna" if not ko else ko)

@@ -11,6 +11,7 @@ niente (tavolo compreso); i bracci mobili arrivano dove devono senza urtare.
 | 2. Gru | argano + braccio girevole + contrappeso (peso × distanza) | piastra 5×5 | completo, 7 passi, 3 esperimenti |
 | 3. Mulino a manovella | moltiplica 1:3, perché le pale piatte non fanno vento | **croce** (nuova) | completo, 5 passi, 4 esperimenti |
 | 4. Catapulta | energia elastica, leva, angolo di lancio (fermo regolabile a 73°/42°/19°) | cucchiaio, piastre 5×2 | completo, 7 passi, 4 esperimenti + tabella |
+| 5. Macchinina a elastico | energia arrotolata nell'elastico, attrito delle gomme, carico | **ruota** Ø28 (nuova) | completo, 4 passi, 4 esperimenti |
 | "Inventa tu" | 8 schede-idea senza istruzioni + pagina a quadretti da 15 mm | — | completo |
 
 ## Pezzi nuovi di stanotte
@@ -19,7 +20,9 @@ niente (tavolo compreso); i bracci mobili arrivano dove devono senza urtare.
 - **Vite senza fine** (`parte=vite`): m 1,5, Ø primitivo 15, lunga 14 (3 passi). Ingrana col 30 denti a **30 mm**
   (in griglia), angolo d'elica 5,7° → **autobloccante**. Al CAD: 0 interferenza su un giro intero (gioco 0,3).
   **Da stampare in piedi e provare**: fianchi del filetto a ~20° dall'orizzontale, sbalzo di 3,4 mm.
-- `gcode/piatto_novita_PLA.gcode`: croce, 2 viti, 2 listelli da 5 (2 h 04, 17 g).
+- **Ruota** (`parte=ruota`): Ø28 (due ruote a 30 mm con 2 mm d'aria; Ø40 si toccavano), foro a D con costoline,
+  gola per un elastico-gomma, 5 fori di alleggerimento. Usata nella macchinina.
+- `gcode/piatto_novita_PLA.gcode`: croce, 2 viti, 2 listelli da 5, 4 ruote (3 h 26, 28 g).
 
 ## Da fare prima di altri modelli
 1. **Costoline dei fori a D**: esito del calibro (nel piatto della notte) → `NERV_DD` → ristampare ingranaggi,
@@ -36,7 +39,6 @@ niente (tavolo compreso); i bracci mobili arrivano dove devono senza urtare.
 | **Passaggio a livello** | — | croce + listello sull'asta del 30 denti; scheda in "Inventa tu" | bassa |
 | **Carrucola / paranco** | 1–2 pulegge in più | la puleggia su un'asta libera nei fori tondi fa da carrucola; paranco con 2 pulegge = forza ×2 | bassa |
 | **Ponte levatoio / argano autobloccante** | vite | serve una "gabbia": vite su un'asta lungo X tra due supporti con una cella libera, ingranaggio su un'asta lungo Y tra altri due supporti, 30 mm più su. La punta della vite (r 9) sporge 1,5 mm nelle celle vicine: i supporti dell'ingranaggio non possono stare nelle colonne accanto alla vite → serve un ponte di listelli sopra | media |
-| **Macchinina a elastico** | ruote (Ø ~40, foro a D, gola per un elastico come gomma) | asse posteriore avvolge un elastico; riduzione = va lontano, moltiplica = va veloce | media |
 | **Martello del fabbro / pistone** | camma (disco eccentrico con foro a D) | la camma su un'asta alza un listello incernierato; giro di manovella = un colpo | media |
 | **Porta scorrevole / gru che trasla** | cremagliera (listello dentato m 1,5) | il piccolo da 10 sulla cremagliera: 1 giro = 47 mm | media |
 | **Trapano / frullino a 90°** | coppia di ingranaggi conici | cambia l'asse di 90°; conici m 1,5 stampabili piatti | media-alta |
