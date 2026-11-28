@@ -320,6 +320,7 @@ def calibro_fori():
 
 # piatto notturno della struttura (quantità)
 N_PIASTRE55, N_PIASTRE52, N_LIST7, N_LIST5, N_TRAVI, N_CUBI = 0, 2, 2, 2, 2, 8   # ~8 h
+CON_CALIBRO_NERV = 1   # aggiunge il calibro delle costoline (+~20 min)
 LATO_PIATTO, SPAZIO = 180.0, 5.0     # 180: lascia posto al contorno di spurgo (X 3..217)
 CAL_NERV = [0.3, 0.4, 0.5]              # calibro costoline (tacche 1..3)
 
@@ -371,7 +372,7 @@ elif parte == "piatto_struttura":
     # ---- pezzi bianchi del kit (fori tondi tarati): impaccati a righe sul piatto
     elenco = ([piastra(5, 5)] * N_PIASTRE55 + [piastra(5, 2)] * N_PIASTRE52 + [listello(7)] * N_LIST7
               + [listello(5)] * N_LIST5 + [blocco(1, 1, 3).rotate(Axis.Y, 90)] * N_TRAVI
-              + [blocco()] * N_CUBI)
+              + [blocco()] * N_CUBI + [calibro_nervature()] * CON_CALIBRO_NERV)
     # righe "first fit": ogni pezzo va nella prima riga dove ci sta (larghezza libera e
     # altezza della riga), così i cubi riempiono i buchi in fondo alle righe alte
     pezzi, righe = [], []                            # riga = [y, altezza, x libera]

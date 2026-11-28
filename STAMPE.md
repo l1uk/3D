@@ -10,14 +10,14 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 ## Priorità alta: sbloccano altro o hanno una scadenza
 | Fatto | Stampa | Tempo | PLA | Perché ora |
 |---|---|---|---|---|
-| [ ] | `CUBI_NATALE/gcode/calibro_nervature_PLA.gcode` | 0 h 23 | 3 g | Fori a D con costoline 0,3/0,4/0,5 (tacche 1–3): scegliere quella che tiene sia l'asta nuova sia la vecchia. Poi si ristampano ingranaggi, manovella e puleggia |
+| [ ] | `CUBI_NATALE/gcode/calibro_nervature_PLA.gcode` (incluso nel piatto della notte del 28/11) | 0 h 23 | 3 g | Fori a D con costoline 0,3/0,4/0,5 (tacche 1–3): scegliere quella che tiene sia l'asta nuova sia la vecchia. Poi si ristampano ingranaggi, manovella e puleggia |
 | [x] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` prova 1 (ugello 0,4) | 4 h 37 | 45 g | 28/11: schienale toccava la seduta (accorciato a mano), brim difficile da togliere, fermo dei Manneken troppo avanti, scritte troppo piccole. Tutto corretto nel modello |
 | [ ] | `BOMBONIERA/gcode/panchina_x1_PLA.gcode` **prova 2** (ugello 0,4, notte) | 4 h 30 | 42 g | Senza brim; schienale 2 mm sopra la seduta, fianchi dx/sx con rilievo, waffle, "BRUXELLES · 2026". Guardare: volute, incastri, foro del cavo col telefono, scritta. Se va bene è la panchina n. 1 |
 
 ## Notte del 28/11
 | Fatto | Stampa | Tempo | PLA | Note |
 |---|---|---|---|---|
-| [ ] | `CUBI_NATALE/gcode/piatto_struttura_PLA.gcode` (PLA bianco) | 7 h 54 | 66 g | Kit, pezzi bianchi definitivi (fori 5,3): 8 cubi, 2 travi da 3, 2 listelli da 7, 2 da 5, 2 piastre 5×2. Senza brim |
+| [ ] | `CUBI_NATALE/gcode/piatto_struttura_PLA.gcode` (PLA bianco) | 8 h 16 | 69 g | Kit, pezzi bianchi definitivi (fori 5,3): 8 cubi, 2 travi da 3, 2 listelli da 7, 2 da 5, 2 piastre 5×2, **più il calibro delle costoline**. Senza brim |
 
 **Bomboniere ferme:** gli STL sono stati cambiati il 28/11 (dopo la panchina di prova) e i G-code in `BOMBONIERA/gcode/`
 sono ancora del 27/11: non stamparli finché non vengono riaffettati.
