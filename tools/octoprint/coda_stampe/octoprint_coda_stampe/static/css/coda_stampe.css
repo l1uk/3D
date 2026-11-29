@@ -12,3 +12,4 @@
 .coda-stampe .cs-modulo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
 .coda-stampe .cs-modulo label { margin: 0; }
 .coda-stampe .cs-avviso { background: #dff0d8; color: #3c763d; border-radius: 4px; padding: 4px 8px; margin: 4px 0; }
+.coda-stampe .cs-cambio { flex-direction: column; align-items: flex-start; border-top: 1px solid #eee; padding-top: 6px; }

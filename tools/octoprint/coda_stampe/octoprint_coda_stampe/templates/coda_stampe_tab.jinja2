@@ -5,7 +5,8 @@
     <div class="cs-riga">
       <strong>Bobina</strong>
       <span data-bind="text: bobinaTesto"></span>
-      <button class="btn btn-mini" data-bind="click: apriBobina">modifica</button>
+      <button class="btn btn-mini" data-bind="click: apriBobina">correggi</button>
+      <button class="btn btn-mini" data-bind="click: apriCambio">cambia bobina</button>
     </div>
     <div class="cs-riga cs-piccolo" data-bind="visible: spazioTesto">
       <strong>Spazio SD</strong> <span data-bind="text: spazioTesto"></span>
@@ -16,7 +17,27 @@
       <label>Grammi rimasti <input type="number" class="input-small" data-bind="value: bGrammi"></label>
       <button class="btn btn-primary btn-small" data-bind="click: salvaBobina">salva</button>
       <button class="btn btn-small" data-bind="click: function() { bobinaAperta(false) }">annulla</button>
-      <div class="cs-piccolo">Bobina nuova: metti il peso del filamento (es. 1000). I grammi poi scendono da soli a ogni stampa.</div>
+      <div class="cs-piccolo">Correzione della bobina montata (es. dopo una pesata o una stampa fallita). Per cambiare bobina usa "cambia bobina".</div>
+    </div>
+    <div class="cs-modulo cs-cambio" data-bind="visible: cambioAperto">
+      <div class="cs-piccolo" data-bind="text: cambioTesto"></div>
+      <strong>Rimonta dal magazzino</strong>
+      <!-- ko foreach: magazzino -->
+      <div class="cs-riga">
+        <span data-bind="text: testo"></span>
+        <button class="btn btn-mini btn-primary" data-bind="click: function() { $root.monta($data) }">monta</button>
+        <button class="btn btn-mini" data-bind="click: function() { $root.butta($data) }">finita, togli</button>
+      </div>
+      <!-- /ko -->
+      <div class="cs-piccolo" data-bind="visible: magazzino().length === 0">Magazzino vuoto.</div>
+      <strong>Oppure bobina nuova</strong>
+      <div class="cs-riga">
+        <label>Materiale <select class="input-small" data-bind="options: ['PLA','PETG','ABS','TPU'], value: nMateriale"></select></label>
+        <label>Colore <input type="text" class="input-small" data-bind="value: nColore"></label>
+        <label>Grammi <input type="number" class="input-small" data-bind="value: nGrammi"></label>
+        <button class="btn btn-primary btn-small" data-bind="click: montaNuova">monta nuova</button>
+      </div>
+      <button class="btn btn-small" data-bind="click: function() { cambioAperto(false) }">chiudi</button>
     </div>
   </div>
 
@@ -69,8 +90,13 @@
   <div class="cs-riquadro">
     <div class="cs-riga">
       <strong>Pulizia</strong>
-      G-code già stampati da più di
-      <input type="number" min="0" class="input-mini" data-bind="value: giorni, valueUpdate: 'input'"> giorni, non in coda
+      G-code fuori coda più vecchi di
+      <input type="number" min="0" class="input-mini" data-bind="value: giorni, valueUpdate: 'input'"> giorni
+    </div>
+    <div class="cs-riga">
+      <select class="input-medium" data-bind="options: conteggiPulizia, optionsText: 't', optionsValue: 'v', value: filtroPulizia"></select>
+      <button class="btn btn-mini" data-bind="click: function() { spuntaTutti(true) }">spunta tutti</button>
+      <button class="btn btn-mini" data-bind="click: function() { spuntaTutti(false) }">nessuno</button>
     </div>
     <!-- ko foreach: candidatiPulizia -->
     <label class="cs-riga cs-piccolo">
@@ -78,7 +104,13 @@
       <span data-bind="text: testo"></span>
     </label>
     <!-- /ko -->
-    <div class="cs-piccolo" data-bind="visible: candidatiPulizia().length === 0">Niente da pulire.</div>
-    <button class="btn btn-danger btn-small" data-bind="click: elimina, visible: candidatiPulizia().length, text: eliminaTesto"></button>
+    <div class="cs-piccolo" data-bind="visible: filtratiPulizia().length === 0">Niente da pulire.</div>
+    <div class="cs-riga cs-piccolo" data-bind="visible: pagineTot() > 1">
+      <button class="btn btn-mini" data-bind="click: paginaPrima">&lsaquo; prima</button>
+      <span data-bind="text: paginaTesto"></span>
+      <button class="btn btn-mini" data-bind="click: paginaDopo">dopo &rsaquo;</button>
+    </div>
+    <div class="cs-piccolo">Di partenza sono spuntati solo i file già stampati con successo; la spunta vale anche nelle altre pagine.</div>
+    <button class="btn btn-danger btn-small" data-bind="click: elimina, visible: tuttiPulizia().length, text: eliminando() ? 'Elimino…' : eliminaTesto, disable: eliminando"></button>
   </div>
 </div>

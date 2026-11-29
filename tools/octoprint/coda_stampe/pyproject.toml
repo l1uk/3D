@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "OctoPrint-CodaStampe"
-version = "0.1.0"
+version = "0.2.2"
 description = "Coda di stampa con priorità, contatore della bobina e pulizia dei G-code vecchi"
 requires-python = ">=3.9"
 dependencies = []
