@@ -141,7 +141,25 @@
       "label": "calibro_clip_2_viti_petg",
       "status": "success",
       "path": "v23_calibro_clip_2_viti_petg/"
+    },
+    {
+      "version": 24,
+      "label": "kit_petg",
+      "status": "success",
+      "path": "v24_kit_petg/"
+    },
+    {
+      "version": 25,
+      "label": "kit_petg_viti",
+      "status": "success",
+      "path": "v25_kit_petg_viti/"
+    },
+    {
+      "version": 26,
+      "label": "kit_petg_aste70",
+      "status": "success",
+      "path": "v26_kit_petg_aste70/"
     }
   ],
-  "current": "calibro_clip_2_viti_petg"
+  "current": "kit_petg_aste70"
 }

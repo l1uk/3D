@@ -79,6 +79,16 @@ Dal 28/11 **tutti i prototipi in PLA bianco**; PETG solo se serve davvero o alla
   corta, gioco del filetto 0,3 e 0,5 (1–2 tacche radiali sulla faccia di sopra). In PLA (gioco 0,3) ingrana ma
   s'impunta sulle barbette.
 
+## Prova clip PETG, giro 2 (29/11, `gcode/piatto_petg_2_PETG.gcode`) → valori adottati
+- Clip: **variante II** (gambo 4,8, cresta 5,4) ha il gioco giusto → `D_PERNO = 4.8`, `D_DENTE = 5.4`.
+  Resta il difetto: una volta dentro **affonda** (la clip è liscia, lunga 10 mm, e il cubo è cavo: si lascia
+  spingere tutta in un cubo). Serve un fermo a metà clip (collarino) → vedi proposta in chat del 29/11 sera.
+- Aste: 4,9 / 3,9 (1 tacca) tengono bene nei fori a D ma **faticano a girare nei cubi**. Nel foro a D il tondo non
+  tocca (foro 5,45): la presa la danno solo i piatti → si separano le due misure: `D_ASSE = 4.85` (gira nei
+  cubi, via di mezzo tra 4,8 e 4,9), `PIATTI_ASSE = 3.9` (presa nei mozzi).
+- Viti senza fine: in PETG le imperfezioni sono minori ma non sparite; **ingranano** (provata a mano col pignone).
+  Va meglio la **gioco 0,5** (2 tacche) → default di `vite()`.
+
 ## Manuale (LaTeX, `manuale/`)
 - `latexmk -lualatex manuale.tex` in `manuale/`; immagini da `tools/manuale.py <modello> --render`
   (pezzi veri, passi "esplosi" con frecce, sfondo trasparente, icone dei pezzi).

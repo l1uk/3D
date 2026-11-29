@@ -20,6 +20,14 @@ niente (tavolo compreso); i bracci mobili arrivano dove devono senza urtare.
 - **Vite senza fine** (`parte=vite`): m 1,5, Ø primitivo 15, lunga 14 (3 passi). Ingrana col 30 denti a **30 mm**
   (in griglia), angolo d'elica 5,7° → **autobloccante**. Al CAD: 0 interferenza su un giro intero (gioco 0,3).
   **Da stampare in piedi e provare**: fianchi del filetto a ~20° dall'orizzontale, sbalzo di 3,4 mm.
+  **29/11: provata in PETG, ingrana** (anche col pignone da 10, a mano); colature e barbette troppo piccole per
+  dar fastidio → **entra nel kit** (2 viti nel piatto `piatto_kit_petg`) e nel manuale. Modelli candidati:
+  - **Ascensore della miniera** (vite + 30 = 1:30): il carico resta su quando molli la manovella. Esperimento:
+    stesso peso con l'argano 1:3 (scende da solo) e con la vite (resta fermo).
+  - **Ponte levatoio**: piastra incernierata su una clip (qui la rotazione della clip serve) tirata da uno spago
+    che si avvolge sull'asta del 30: si ferma a qualsiasi altezza.
+  - **Giostra o ruota panoramica lenta** (vite + 10 = 1:10, interasse 15 mm = un quadretto: da provare montata
+    nei cubi, col 10 corretto l'interasse ideale è 15,45).
 - **Ruota** (`parte=ruota`): Ø28 (due ruote a 30 mm con 2 mm d'aria; Ø40 si toccavano), foro a D con costoline,
   gola per un elastico-gomma, 5 fori di alleggerimento. Usata nella macchinina.
 - `gcode/piatto_novita_PLA.gcode`: croce, 2 viti, 2 listelli da 5, 4 ruote (3 h 26, 28 g).

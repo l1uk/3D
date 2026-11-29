@@ -27,7 +27,8 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 | [x] | `CUBI_NATALE/gcode/piatto_meccanismi_PLA.gcode` | 4 h 59 | 41 g | Finito il 29/11 alle 04:59. Pezzi neri con **costoline 0,5**: ingranaggi 10 e 30, manovella, puleggia, gancio, cucchiaio, **croce**, 4 **ruote**, 2 **viti senza fine** (prova di stampa del filetto) + **12 clip** (4 per variante, puntini 1–3) da provare nei cubi nuovi. Esito da annotare |
 | [x] | `CUBI_NATALE/gcode/piatto_piastra_PLA.gcode` | 1 h 53 | 19 g | Finito il 28/11 alle 22:55. Piastra 5×5 per gru e catapulta |
 | [x] | `CUBI_NATALE/gcode/piatto_petg_PETG.gcode` (PETG nero, prova clip giro 1) | 0 h 47 | 6,5 g PETG | 29/11: va solo la cresta **5,3** (gambo 4,7), ma "affonda" nei cubi e i cubi uniti ruotano troppo; aste PETG 4,8 un po' lente |
-| [ ] | `CUBI_NATALE/gcode/piatto_petg_2_PETG.gcode` (coda, priorità 5, **PETG nero**) | 1 h 51 | 14 g PETG | Prova clip giro 2: gambo 4,8, creste 5,3/5,4/5,5 (cartellini 1/2/3 tacche); aste +0,1 e +0,2 (1/2 tacche incise sull'asta); puleggia con la costolina solo nei 6 mm centrali; 2 viti senza fine (gioco 0,3 / 0,5 = 1/2 tacche sulla faccia di sopra) |
+| [x] | `CUBI_NATALE/gcode/piatto_petg_2_PETG.gcode` (**PETG nero**, prova clip giro 2) | 1 h 51 | 14 g PETG | 29/11: clip **II** (gambo 4,8, cresta 5,4) giusta ma affonda ancora nei cubi → collarino da disegnare; aste 4,9/3,9 tengono nei D ma faticano nei cubi → 4,85/3,9; viti migliori ma non perfette (in sospeso) |
+| [ ] | `CUBI_NATALE/gcode/piatto_kit_petg_PETG.gcode` (coda, priorità 5, **PETG nero**, notte 29–30/11) | ~7 h (stima) | ~59 g PETG | Produzione meccanica: 2 ingr. 30, 2 ingr. 10, 2 manovelle, puleggia, croce, gancio, cucchiaio, 4 ruote, **2 viti senza fine** (gioco 0,5), 6 aste da 40 + **4 aste da 70** (4,85/3,9). Senza clip (collarino) |
 
 `piatto_novita_PLA.gcode` e `piatto_argano_PLA.gcode` sono superati (costoline 0,4 o nessuna): non stamparli.
 

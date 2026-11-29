@@ -40,8 +40,8 @@ D_FORO = 5.3      # foro dei blocchi (mm). Calibro 27/11: 5,2 stretto, 5,4 un po
 SMUSSO = 0.5      # smusso degli spigoli esterni (anche anti "piede d'elefante")
 
 # Perno a scatto (stampato sdraiato su un piatto, i bracci flettono nel piano XY)
-D_PERNO = 5.0     # gambo nella parete: gioco 0,3 sul foro
-D_DENTE = 5.6     # cresta (+0,1 col foro da 5,3): interferenza (D_DENTE - D_FORO)/2 per braccio — VARIANTI nel test
+D_PERNO = 4.8     # gambo nella parete. Prova PETG 29/11 (giro 2): gambo 4,8 + cresta 5,4 (variante II) = gioco giusto
+D_DENTE = 5.4     # cresta, clip in PETG (giro 2: 5,3 lenta, 5,4 giusta). Resta il difetto: affonda nel cubo (vedi BRIEF)
 H_PIATTI = 3.8    # distanza tra i piatti del perno (appoggio sul piatto di stampa)
 FESSURA = 1.4     # larghezza della fessura che rende elastici i bracci
 PIENO = 1.6       # tratto pieno al centro del perno (dove lavora a taglio)
@@ -49,8 +49,9 @@ LUNG_DENTE = 0.25 # tratto cilindrico della cresta
 INVITO = 0.35     # smusso d'imbocco in punta
 
 # Asse a doppio piatto
-D_ASSE = 4.8      # gira nel foro D_FORO (gioco 0,4 diametrale)
-PIATTI_ASSE = 3.8
+D_ASSE = 4.85     # tondo dell'asta: gira nei cubi. PETG 29/11: 4,9 fatica nei fori laterali dei cubi, 4,8 gira
+PIATTI_ASSE = 3.9 # piatti: fanno presa nei fori a D (col tondo non toccano: foro 5,45). 3,8 lenti, 3,9 giusti
+D_DD, PIATTI_DD = 4.8, 3.8  # base dei fori a D dei mozzi (+ GIOCO_DD): tarati così, NON seguono l'asta
 L_ASSE = 40.0
 GIOCO_DD = 0.65   # gioco del foro a D nei mozzi. Calibro 27/11: 0,6 non entra, 0,7 troppo largo
 NERV_DD = 0.5     # costoline nei fori a D: sporgenza (mm). Calibro 29/11: 0,5 tiene l'asta nuova, la vecchia entra a mano
@@ -170,8 +171,8 @@ def perno(d_dente=D_DENTE, puntini=0, d_gambo=None):
 # Sagoma a doppio piatto (asse e fori dei mozzi), lungo Z
 # =====================================================================
 def doppio_piatto(lung, gioco=0.0, z0=0.0):
-    c = Cylinder((D_ASSE + gioco) / 2, lung, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    return (c & Box(10, PIATTI_ASSE + gioco, lung + 2,
+    c = Cylinder((D_DD + gioco) / 2, lung, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return (c & Box(10, PIATTI_DD + gioco, lung + 2,
                     align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((0, 0, -1))
             ).translate((0, 0, z0))
 
@@ -184,7 +185,7 @@ def foro_mozzo(h, nerv=None):
     l'altra (±0,1 mm). nerv = quanto sporge la costolina (mm); ce n'è una sola (vedi sotto)."""
     nerv = NERV_DD if nerv is None else nerv
     f = doppio_piatto(h + 2, GIOCO_DD, -1)
-    yf = (PIATTI_ASSE + GIOCO_DD) / 2              # faccia piatta del foro
+    yf = (PIATTI_DD + GIOCO_DD) / 2              # faccia piatta del foro
     # UNA costolina, sulla faccia piatta -Y. Fino al 29/11 il codice ne voleva due, ma quella su +Y
     # veniva estrusa verso il basso, fuori dal mozzo: tutti i pezzi stampati (e il calibro che ha dato
     # NERV_DD 0,5) ne hanno una sola, quindi si tiene così. Lungo Z sta in un tratto centrale di al
@@ -198,7 +199,7 @@ def foro_mozzo(h, nerv=None):
     prisma = extrude(Face(Wire.make_polygon([Vector(x, y, 0) for x, y in tri], close=True)), amount=ln)
     pb = prisma.bounding_box()
     f -= prisma.translate((0, 0, zn - pb.min.Z))    # il verso dell'estrusione dipende dal giro del triangolo
-    r = (D_ASSE + GIOCO_DD) / 2
+    r = (D_DD + GIOCO_DD) / 2
     for z, verso in ((0, 1), (h, -1)):
         # cono a 45°: raggio r+SMUSSO_DD sulla faccia, r a profondità SMUSSO_DD
         cono = Cone(r + SMUSSO_DD + 1, r - 1, SMUSSO_DD + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
@@ -300,7 +301,7 @@ def croce():
             c -= Cylinder(SVASO_D / 2, SVASO_H + 1, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((x, y, z))
     return c
 
-def vite(lung=14.0, gioco=0.3):
+def vite(lung=14.0, gioco=0.5):
     """Vite senza fine: modulo MODULO, 1 principio, diametro primitivo 15 -> ingrana con
     l'ingranaggio da 30 a 30 mm (due fori). Angolo d'elica 5,7°: non si lascia girare
     all'indietro (autobloccante). Verificata al CAD: 0 interferenza col 30 denti su un
@@ -397,6 +398,9 @@ def calibro_fori():
 N_PIASTRE55, N_PIASTRE52, N_LIST7, N_LIST5, N_TRAVI, N_CUBI = 0, 2, 2, 2, 2, 8   # ~8 h
 CON_CALIBRO_NERV = 1   # aggiunge il calibro delle costoline (+~20 min)
 N_ASTE_PETG = 6        # piatto PETG: aste (le uniche finora sono 4 avanzi delle prove)
+N_ASTE_KIT = 6        # piatto di produzione PETG: aste da L_ASSE (2–3 per modello)
+L_ASSE_LUNGA, N_ASTE_LUNGHE = 70.0, 4   # aste lunghe: passano due cubi a 2 quadretti (45 mm, vite in mezzo) e
+                                        # sporgono per manovella/ingranaggio; assali larghi, cascate di ingranaggi
 # Calibro clip in PETG (29/11). Le clip del piatto meccanismi (gambo 5,0, creste 5,5–5,7) non entrano
 # in nessun foro, nemmeno nei listelli; le vecchie (4,9 / 5,4–5,6) entrano a fatica. Dal calibro dei
 # fori un foro verticale da 5,3 esce reale ~5,05 (5,2 già stretto per l'asta da 4,8): gambo e creste
@@ -536,6 +540,15 @@ elif parte == "piatto_petg":
                 (3.1, 0, 14.0 - 0.4)).rotate(Axis.Z, 90 + t * 40)   # sul nocciolo (r 3,1–5,5), fuori dal foro
         pezzi.append(al_piatto(vt, 2 * (L_ASSE + 6) + v * 22, y + 28))
     risultato = Compound(children=pezzi)
+elif parte == "piatto_kit_petg":
+    # ---- PETG nero, produzione (29/11 sera): set di meccanica del kit con le misure del giro 2.
+    # Ingranaggi doppi (cascata 1:9 del laboratorio), aste 4,85/3,9. Niente clip (aspettano il collarino).
+    # Viti senza fine: la prova del giro 2 ingrana (difetti trascurabili), meglio la gioco 0,5 → nel kit 2 viti
+    viti = [vite()] * 2
+    elenco = ([ingranaggio(30, -X_CORR)[0]] * 2 + [croce(), cucchiaio(), gancio()] + [manovella()] * 2
+              + [ruota()] * 4 + [ingranaggio(10, X_CORR)[0]] * 2 + [rocchetto()] + viti
+              + [asse()] * N_ASTE_KIT + [asse(L_ASSE_LUNGA)] * N_ASTE_LUNGHE)
+    risultato = impacca(elenco)
 elif parte == "piatto_piastra":
     risultato = piastra(5, 5)
 elif parte == "calibro_nervature":
