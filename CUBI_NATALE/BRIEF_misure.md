@@ -45,12 +45,39 @@ Dal 28/11 **tutti i prototipi in PLA bianco**; PETG solo se serve davvero o alla
 
 ## Piatto argano (28/11) → costoline nei fori a D
 - Con GIOCO_DD 0,65 le aste nuove scorrono libere (trascinano, ma non tengono in asse); le vecchie meno: le aste variano
-  di ~0,1 tra una stampa e l'altra. Soluzione: foro largo + 2 costoline triangolari da schiacciare (NERV_DD) sulle facce
+  di ~0,1 tra una stampa e l'altra. Soluzione: foro largo + costoline triangolari da schiacciare (NERV_DD; in realtà una sola, sulla faccia −Y: vedi 29/11) sulle facce
   piatte. Calibro `gcode/calibro_nervature_PLA.gcode` (0,3/0,4/0,5).
 
 ## Costoline tarate (29/11)
 - Calibro: 0,5 → `NERV_DD = 0,5` in tutti i fori a D (ingranaggi, manovella, puleggia, croce, ruote, vite).
-- In coda: `gcode/piatto_meccanismi_PLA.gcode` (tutti i pezzi neri + 12 clip di prova) e `gcode/piatto_piastra_PLA.gcode`.
+- Stampati (28–29/11): `gcode/piatto_meccanismi_PLA.gcode` (tutti i pezzi neri + 12 clip di prova) e `gcode/piatto_piastra_PLA.gcode`. Esito delle clip e della vite da annotare.
+
+## Prove coi pezzi del piatto meccanismi (29/11)
+- **Clip nuove (gambo 5,0, creste 5,5–5,7): nessuna entra**, in nessun foro (nemmeno due listelli, fori
+  verticali). Le vecchie (4,9 / 5,4–5,6) entrano solo con molta forza. Causa: tarate sul foro nominale; un foro
+  verticale da 5,3 esce reale ~5,05 (dal calibro: 5,2 già stretto per l'asta da 4,8). I puntini da 0,7 non si
+  sono stampati: d'ora in poi le varianti si segnano con un cartellino a tacche.
+- **Aste: girano dure nei fori tondi dei cubi** (fori orizzontali), bene nei listelli. Il foro stampato di
+  lato si abbassa in cima: il calibro misurava solo fori verticali. Da decidere: fori a goccia sui fianchi dei
+  cubi (per i cubi nuovi) o ripassare a mano quelli stampati con una punta da 5,5.
+- **Puleggia (foro a D lungo 19): troppo dura** anche con l'asta buona; quella vecchia senza costoline era dura
+  solo con un'asta più grossa. → `LUNG_NERV_DD = 6`: nei mozzi più alti di 6 (puleggia, vite, manovella) la
+  costolina sta solo nel tratto centrale di 6 mm, come sul calibro.
+- Scoperto al CAD: le costoline erano **una sola** (faccia piatta −Y), non due: quella su +Y veniva estrusa verso il
+  basso, fuori dal mozzo. Tutti i pezzi stampati e il calibro che ha dato 0,5 sono così: si tiene una costolina.
+- Calibro clip in PETG nero: `gcode/piatto_petg_PETG.gcode` (gambo 4,7, creste 5,1/5,2/5,3 = 1/2/3 tacche, 4 per
+  variante, + 6 aste; 47 min, in stampa il 29/11). Puleggia corretta a parte: `gcode/prova_puleggia_PETG.gcode` (26 min).
+
+## Prova clip PETG, giro 1 (29/11, `gcode/piatto_petg_PETG.gcode`)
+- Gambo 4,7: creste 5,1 e 5,2 troppo lente, **5,3 va** ma "affonda" nei cubi (si lascia spingere oltre lo scatto) e
+  due cubi uniti ruotano molto (gioco del gambo). Una clip sola resta comunque una cerniera: giunti rigidi = 2 clip.
+- Aste PETG 4,8 / 3,8: un po' lente → da allargare di poco.
+- Vite senza fine: filetto abbastanza buono (qualche colatura e grana); è entrata nell'asta solo limandola (stesso
+  difetto della puleggia: costolina su 14 mm). Ingranamento col 30 da provare a mano.
+- Giro 2: `gcode/piatto_petg_2_PETG.gcode`: clip gambo 4,8, creste 5,3/5,4/5,5 (cartellini 1–3); aste 4,9/3,9 e
+  5,0/4,0 (1–2 tacche incise vicino a una punta); puleggia con costolina corta; 2 viti in PETG con la costolina
+  corta, gioco del filetto 0,3 e 0,5 (1–2 tacche radiali sulla faccia di sopra). In PLA (gioco 0,3) ingrana ma
+  s'impunta sulle barbette.
 
 ## Manuale (LaTeX, `manuale/`)
 - `latexmk -lualatex manuale.tex` in `manuale/`; immagini da `tools/manuale.py <modello> --render`

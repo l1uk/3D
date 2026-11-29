@@ -27,7 +27,121 @@
       "label": "calibro_fori",
       "status": "success",
       "path": "v4_calibro_fori/"
+    },
+    {
+      "version": 5,
+      "label": "piatto_argano",
+      "status": "success",
+      "path": "v5_piatto_argano/"
+    },
+    {
+      "version": 6,
+      "label": "calibro_nervature",
+      "status": "success",
+      "path": "v6_calibro_nervature/"
+    },
+    {
+      "version": 7,
+      "label": "piatto_struttura",
+      "status": "failed",
+      "path": "v7_piatto_struttura_failed/"
+    },
+    {
+      "version": 8,
+      "label": "piatto_struttura",
+      "status": "success",
+      "path": "v8_piatto_struttura/"
+    },
+    {
+      "version": 9,
+      "label": "piatto_struttura",
+      "status": "success",
+      "path": "v9_piatto_struttura/"
+    },
+    {
+      "version": 10,
+      "label": "piatto_struttura",
+      "status": "success",
+      "path": "v10_piatto_struttura/"
+    },
+    {
+      "version": 11,
+      "label": "piatto_struttura",
+      "status": "success",
+      "path": "v11_piatto_struttura/"
+    },
+    {
+      "version": 12,
+      "label": "piatto_novita",
+      "status": "success",
+      "path": "v12_piatto_novita/"
+    },
+    {
+      "version": 13,
+      "label": "piatto_novita",
+      "status": "success",
+      "path": "v13_piatto_novita/"
+    },
+    {
+      "version": 14,
+      "label": "piatto_meccanismi",
+      "status": "success",
+      "path": "v14_piatto_meccanismi/"
+    },
+    {
+      "version": 15,
+      "label": "piatto_piastra",
+      "status": "success",
+      "path": "v15_piatto_piastra/"
+    },
+    {
+      "version": 16,
+      "label": "piatto_petg",
+      "status": "success",
+      "path": "v16_piatto_petg/"
+    },
+    {
+      "version": 17,
+      "label": "calibro_clip_petg",
+      "status": "success",
+      "path": "v17_calibro_clip_petg/"
+    },
+    {
+      "version": 18,
+      "label": "calibro_clip_puleggia_petg",
+      "status": "success",
+      "path": "v18_calibro_clip_puleggia_petg/"
+    },
+    {
+      "version": 19,
+      "label": "calibro_clip_puleggia_petg",
+      "status": "success",
+      "path": "v19_calibro_clip_puleggia_petg/"
+    },
+    {
+      "version": 20,
+      "label": "calibro_clip_petg",
+      "status": "success",
+      "path": "v20_calibro_clip_petg/"
+    },
+    {
+      "version": 21,
+      "label": "prova_puleggia",
+      "status": "success",
+      "path": "v21_prova_puleggia/"
+    },
+    {
+      "version": 22,
+      "label": "calibro_clip_2_petg",
+      "status": "success",
+      "path": "v22_calibro_clip_2_petg/"
+    },
+    {
+      "version": 23,
+      "label": "calibro_clip_2_viti_petg",
+      "status": "success",
+      "path": "v23_calibro_clip_2_viti_petg/"
     }
   ],
-  "current": "calibro_fori"
+  "current": "calibro_clip_2_viti_petg"
 }

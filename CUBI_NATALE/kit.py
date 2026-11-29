@@ -55,6 +55,7 @@ L_ASSE = 40.0
 GIOCO_DD = 0.65   # gioco del foro a D nei mozzi. Calibro 27/11: 0,6 non entra, 0,7 troppo largo
 NERV_DD = 0.5     # costoline nei fori a D: sporgenza (mm). Calibro 29/11: 0,5 tiene l'asta nuova, la vecchia entra a mano
 LARG_NERV_DD = 1.2  # larghezza alla base delle costoline (triangolari)
+LUNG_NERV_DD = 6.0  # tratto con le costoline nei mozzi lunghi (29/11: puleggia da 19 troppo dura con costoline su tutta l'altezza)
 SMUSSO_DD = 0.5   # smusso d'imbocco dei fori a D (il primo strato stampato restringe il foro)
 
 # Ingranaggi
@@ -138,11 +139,11 @@ def listello(n=N_FORI):
 # =====================================================================
 # Perno a scatto: asse lungo X, centro in X = 0, sdraiato sul piatto
 # =====================================================================
-def perno(d_dente=D_DENTE, puntini=0):
+def perno(d_dente=D_DENTE, puntini=0, d_gambo=None):
     """Lungo 2 × SPESS: le creste stanno alle due estremità e scattano sulla
     faccia lontana dei due pezzi uniti. Asse lungo X, centro in X = 0."""
     L2 = SPESS                            # metà lunghezza
-    rg, rd = D_PERNO / 2, d_dente / 2
+    rg, rd = (D_PERNO if d_gambo is None else d_gambo) / 2, d_dente / 2
     # la cresta deve stare tutta nella svasatura (ultimi SVASO_H mm del pezzo)
     x0 = SPESS - SVASO_H + 0.05           # inizio della rampa di ritenuta
     x1 = x0 + 0.15                        # retro della cresta, ripido: tiene
@@ -176,19 +177,27 @@ def doppio_piatto(lung, gioco=0.0, z0=0.0):
 
 def foro_mozzo(h, nerv=None):
     """Foro a D passante per un mozzo alto h (da z=0 a z=h), con smusso
-    d'imbocco SMUSSO_DD su tutte e due le facce e due COSTOLINE da
+    d'imbocco SMUSSO_DD su tutte e due le facce e una COSTOLINA da
     schiacciare (crush ribs) a metà delle facce piatte: il foro resta largo
     (GIOCO_DD) e la tenuta la danno le costoline, che si deformano un po'
     quando entra l'asta. Così l'incastro regge le differenze tra un'asta e
-    l'altra (±0,1 mm). nerv = quanto sporge ogni costolina (mm)."""
+    l'altra (±0,1 mm). nerv = quanto sporge la costolina (mm); ce n'è una sola (vedi sotto)."""
     nerv = NERV_DD if nerv is None else nerv
     f = doppio_piatto(h + 2, GIOCO_DD, -1)
     yf = (PIATTI_ASSE + GIOCO_DD) / 2              # faccia piatta del foro
-    for s_ in (1, -1):                              # costoline triangolari lungo Z
-        tri = [(-LARG_NERV_DD / 2, s_ * (yf + 0.3)), (LARG_NERV_DD / 2, s_ * (yf + 0.3)),
-               (0, s_ * (yf - nerv))]
-        prisma = extrude(Face(Wire.make_polygon([Vector(x, y, 0) for x, y in tri], close=True)), amount=h + 4)
-        f -= prisma.translate((0, 0, -2))
+    # UNA costolina, sulla faccia piatta -Y. Fino al 29/11 il codice ne voleva due, ma quella su +Y
+    # veniva estrusa verso il basso, fuori dal mozzo: tutti i pezzi stampati (e il calibro che ha dato
+    # NERV_DD 0,5) ne hanno una sola, quindi si tiene così. Lungo Z sta in un tratto centrale di al
+    # massimo LUNG_NERV_DD (il calibro era alto 6): nei mozzi lunghi (puleggia 19, vite 14, manovella 8)
+    # il resto del foro fa solo da guida (29/11: puleggia troppo dura con la costolina su tutti i 19 mm).
+    if h <= LUNG_NERV_DD:
+        zn, ln = -2.0, h + 4                        # passante, come prima
+    else:
+        zn, ln = (h - LUNG_NERV_DD) / 2, LUNG_NERV_DD
+    tri = [(-LARG_NERV_DD / 2, -(yf + 0.3)), (LARG_NERV_DD / 2, -(yf + 0.3)), (0, -(yf - nerv))]
+    prisma = extrude(Face(Wire.make_polygon([Vector(x, y, 0) for x, y in tri], close=True)), amount=ln)
+    pb = prisma.bounding_box()
+    f -= prisma.translate((0, 0, zn - pb.min.Z))    # il verso dell'estrusione dipende dal giro del triangolo
     r = (D_ASSE + GIOCO_DD) / 2
     for z, verso in ((0, 1), (h, -1)):
         # cono a 45°: raggio r+SMUSSO_DD sulla faccia, r a profondità SMUSSO_DD
@@ -199,12 +208,19 @@ def foro_mozzo(h, nerv=None):
             f += cono.rotate(Axis.X, 180).translate((0, 0, h + 1))
     return f
 
-def asse(lung=L_ASSE):
-    # sdraiato su un piatto: asse lungo X
-    a = Cylinder(D_ASSE / 2, lung).rotate(Axis.Y, 90) & Box(lung + 2, 10, PIATTI_ASSE)
+def asse(lung=L_ASSE, d=None, piatti=None, tacche=0):
+    # sdraiato su un piatto: asse lungo X. tacche = segni incisi sulla faccia piatta di sopra,
+    # vicino a una punta (varianti di prova): larghe 1, profonde 0,4, a 3 mm dalla punta
+    d = D_ASSE if d is None else d
+    piatti = PIATTI_ASSE if piatti is None else piatti
+    a = Cylinder(d / 2, lung).rotate(Axis.Y, 90) & Box(lung + 2, 10, piatti)
     a = chamfer(a.edges().filter_by(GeomType.CIRCLE), 0.4)   # imbocco nei mozzi
     bb = a.bounding_box()
-    return a.translate((-bb.min.X, -bb.center().Y, -bb.min.Z))
+    a = a.translate((-bb.min.X, -bb.center().Y, -bb.min.Z))
+    for t in range(tacche):
+        a -= Box(1.0, 10, 1, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate(
+            (3.5 + t * 2.2, 0, piatti - 0.4))
+    return a
 
 # =====================================================================
 # Ingranaggio a evolvente (con correzione di dentatura x)
@@ -380,8 +396,29 @@ def calibro_fori():
 # piatto notturno della struttura (quantità)
 N_PIASTRE55, N_PIASTRE52, N_LIST7, N_LIST5, N_TRAVI, N_CUBI = 0, 2, 2, 2, 2, 8   # ~8 h
 CON_CALIBRO_NERV = 1   # aggiunge il calibro delle costoline (+~20 min)
+N_ASTE_PETG = 6        # piatto PETG: aste (le uniche finora sono 4 avanzi delle prove)
+# Calibro clip in PETG (29/11). Le clip del piatto meccanismi (gambo 5,0, creste 5,5–5,7) non entrano
+# in nessun foro, nemmeno nei listelli; le vecchie (4,9 / 5,4–5,6) entrano a fatica. Dal calibro dei
+# fori un foro verticale da 5,3 esce reale ~5,05 (5,2 già stretto per l'asta da 4,8): gambo e creste
+# vanno tarati sul foro vero. 4 clip per variante, una fila per variante con il suo cartellino a tacche
+# (i puntini da 0,7 non si stampano con l'ugello da 0,4).
+D_GAMBO_PROVA = 4.8      # giro 1 (29/11): 4,7 con creste 5,1/5,2/5,3 → va solo la 5,3, e ancora "affonda"
+VARIANTI_CLIP_PROVA = [5.3, 5.4, 5.5]   # nei cubi e lascia ruotare troppo i pezzi uniti → gambo +0,1, creste su
+# Aste di prova (giro 2): le PETG da 4,8 / 3,8 sono un po' lente → +0,1 e +0,2 (tacche 1, 2 sull'asta)
+VARIANTI_ASTA_PROVA = [(4.9, 3.9), (5.0, 4.0)]
+GIOCHI_VITE_PROVA = [0.3, 0.5]   # vite in PETG: 0,3 = quella del CAD (in PLA ingrana ma s'impunta sulle barbette)
+LATO_PETG = 90.0       # piatto PETG compatto, al centro della lamina
 LATO_PIATTO, SPAZIO = 180.0, 5.0     # 180: lascia posto al contorno di spurgo (X 3..217)
 CAL_NERV = [0.3, 0.4, 0.5]              # calibro costoline (tacche 1..3)
+
+def cartellino(n):
+    """Targhetta 10 × 7 × 1,6 con n tacche larghe 1 mm sul bordo: segna la variante di una fila
+    di pezzi piccoli (va nel sacchetto insieme a loro)."""
+    t = Box(10, 7, 1.6, align=(Align.MIN, Align.MIN, Align.MIN))
+    for i in range(n):
+        t -= Box(1.0, 2.5, 4, align=(Align.CENTER, Align.MIN, Align.MIN)).translate(
+            (5 + (i - (n - 1) / 2) * 2.2, -0.01, -1))
+    return t
 
 def calibro_nervature():
     """3 mozzi tondi (Ø14, alti 6 come gli ingranaggi) uniti da una barretta,
@@ -478,6 +515,27 @@ elif parte == "piatto_meccanismi":
               + [ruota()] * 4 + [ingranaggio(10, X_CORR)[0], rocchetto()] + [vite()] * 2
               + [perno(d, v + 1) for v, d in enumerate(VARIANTI_DENTE) for _ in range(4)])
     risultato = impacca(elenco)
+elif parte == "piatto_petg":
+    # ---- PETG nero, prove (29/11). Giro 1 (gcode/piatto_petg_PETG): clip gambo 4,7, creste 5,1/5,2/5,3
+    # + 6 aste standard. Giro 2 (gcode/piatto_petg_2_PETG): clip gambo 4,8, creste 5,3/5,4/5,5 (cartellini
+    # 1–3), aste +0,1 e +0,2 (tacche 1–2 incise), puleggia con la costolina corta
+    pezzi, y = [], 0.0
+    for v, d in enumerate(VARIANTI_CLIP_PROVA):     # una fila per variante: cartellino + 4 clip
+        pezzi.append(al_piatto(cartellino(v + 1), 0, y))
+        for k in range(4):
+            pezzi.append(al_piatto(perno(d, 0, D_GAMBO_PROVA), 15 + k * 15, y))
+        y += 12
+    for v, (da, pa) in enumerate(VARIANTI_ASTA_PROVA):   # una colonna per variante, 3 aste
+        for k in range(3):
+            pezzi.append(al_piatto(asse(d=da, piatti=pa, tacche=v + 1), v * (L_ASSE + 6), y + 2 + k * 9))
+    pezzi.append(al_piatto(rocchetto(), 2 * (L_ASSE + 6), y))   # puleggia: costolina solo nei 6 mm centrali
+    for v, g_ in enumerate(GIOCHI_VITE_PROVA):      # viti: gioco del filetto, tacche radiali sulla faccia di sopra
+        vt = vite(gioco=g_)
+        for t in range(v + 1):
+            vt -= Box(2.4, 1.0, 1, align=(Align.MIN, Align.CENTER, Align.MIN)).translate(
+                (3.1, 0, 14.0 - 0.4)).rotate(Axis.Z, 90 + t * 40)   # sul nocciolo (r 3,1–5,5), fuori dal foro
+        pezzi.append(al_piatto(vt, 2 * (L_ASSE + 6) + v * 22, y + 28))
+    risultato = Compound(children=pezzi)
 elif parte == "piatto_piastra":
     risultato = piastra(5, 5)
 elif parte == "calibro_nervature":

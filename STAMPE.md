@@ -1,6 +1,6 @@
 # Stampe da fare: priorità
 
-Aggiornato al 2026-11-28 sera (bomboniera: prova 2 riuscita, serie di 8 panchine; fianchi con le spirali nuove in preparazione). Stampante: Ender 3 V2, ugello **0,4** montato salvo dove indicato.
+Aggiornato al 2026-11-29 (kit: piatti meccanismi e piastra 5×5 stampati; montata la bobina **PETG nero** da 1 kg, in stampa `campana_doccia_PETG.gcode`; PLA bianco nel magazzino del plugin a ~434 g). Stampante: Ender 3 V2, ugello **0,4** montato salvo dove indicato.
 Tempi e grammi ricalcolati dai G-code (l'intestazione `;TIME:` di CuraEngine da riga di comando è
 un segnaposto: per tutti dice 111 min). Il tempo reale dei pezzi grandi di solito è un po' più lungo.
 PLA alla bobina nuova: 205 °C. Tutti i G-code della lista sono affettati a 205 (bomboniere riaffettate il 27/11).
@@ -21,11 +21,13 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 |---|---|---|---|---|
 | [x] | `CUBI_NATALE/gcode/piatto_struttura_PLA.gcode` (PLA bianco) | 8 h 16 | 69 g | Kit, pezzi bianchi definitivi (fori 5,3): 8 cubi, 2 travi da 3, 2 listelli da 7, 2 da 5, 2 piastre 5×2, **più il calibro delle costoline**. Senza brim |
 
-## Kit: in coda su OctoPrint (29/11)
+## Kit: piatti di OctoPrint
 | Fatto | Stampa | Tempo | PLA | Note |
 |---|---|---|---|---|
-| [ ] | `CUBI_NATALE/gcode/piatto_meccanismi_PLA.gcode` (coda, priorità 4) | 4 h 59 | 41 g | Pezzi neri con **costoline 0,5**: ingranaggi 10 e 30, manovella, puleggia, gancio, cucchiaio, **croce**, 4 **ruote**, 2 **viti senza fine** (prova di stampa del filetto) + **12 clip** (4 per variante, puntini 1–3) da provare nei cubi nuovi |
-| [ ] | `CUBI_NATALE/gcode/piatto_piastra_PLA.gcode` (coda, priorità 3) | 1 h 53 | 19 g | Piastra 5×5 per gru e catapulta |
+| [x] | `CUBI_NATALE/gcode/piatto_meccanismi_PLA.gcode` | 4 h 59 | 41 g | Finito il 29/11 alle 04:59. Pezzi neri con **costoline 0,5**: ingranaggi 10 e 30, manovella, puleggia, gancio, cucchiaio, **croce**, 4 **ruote**, 2 **viti senza fine** (prova di stampa del filetto) + **12 clip** (4 per variante, puntini 1–3) da provare nei cubi nuovi. Esito da annotare |
+| [x] | `CUBI_NATALE/gcode/piatto_piastra_PLA.gcode` | 1 h 53 | 19 g | Finito il 28/11 alle 22:55. Piastra 5×5 per gru e catapulta |
+| [x] | `CUBI_NATALE/gcode/piatto_petg_PETG.gcode` (PETG nero, prova clip giro 1) | 0 h 47 | 6,5 g PETG | 29/11: va solo la cresta **5,3** (gambo 4,7), ma "affonda" nei cubi e i cubi uniti ruotano troppo; aste PETG 4,8 un po' lente |
+| [ ] | `CUBI_NATALE/gcode/piatto_petg_2_PETG.gcode` (coda, priorità 5, **PETG nero**) | 1 h 51 | 14 g PETG | Prova clip giro 2: gambo 4,8, creste 5,3/5,4/5,5 (cartellini 1/2/3 tacche); aste +0,1 e +0,2 (1/2 tacche incise sull'asta); puleggia con la costolina solo nei 6 mm centrali; 2 viti senza fine (gioco 0,3 / 0,5 = 1/2 tacche sulla faccia di sopra) |
 
 `piatto_novita_PLA.gcode` e `piatto_argano_PLA.gcode` sono superati (costoline 0,4 o nessuna): non stamparli.
 
