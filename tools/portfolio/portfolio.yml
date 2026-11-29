@@ -22,24 +22,27 @@ progetti:
   - id: bomboniera
     titolo: "Bomboniera panchina"
     descrizione: >
-      Porta-telefono a forma di panchina da parco, con fianchi in ferro battuto alla
-      Victor Horta e due Manneken Pis che fanno da fermo. Quattro pezzi piatti a
-      incastro senza colla; il cavo USB-C passa sotto la seduta e la geometria è
-      verificata contro il ribaltamento al tocco dello schermo.
-    tag: [decorativo, art-nouveau, modulare, incastri]
-    materiale: PLA
+      Porta-telefono a forma di panchina da parco, ricordo di una laurea a Bruxelles: fianchi
+      in ferro battuto con volute che salgono a spirale, waffle e stelle europee sullo schienale,
+      due Manneken Pis (uno col tocco di laurea) che fanno da fermo. Quattro pezzi piatti a
+      incastro senza colla, stampati senza supporti; il cavo USB-C passa sotto la seduta e la
+      geometria è verificata contro il ribaltamento al tocco dello schermo.
+    tag: [decorativo, art-nouveau, modulare, incastri, parametrico]
+    materiale: "PLA nero e rovere"
     ugello: "0.4 / 0.2 per i Manneken"
-    copertina: BOMBONIERA/reference/v7_openscad/render_v7/2_vuota.png
+    stato: stampato
+    copertina: BOMBONIERA/png/render_finale/3q.png
     immagini:
-      - { src: BOMBONIERA/reference/v7_openscad/render_v7/1_con_telefono.png, didascalia: "Con il telefono appoggiato" }
-      - { src: BOMBONIERA/reference/v7_openscad/render_v7/5_fermo.png, didascalia: "I Manneken Pis fanno da fermo" }
-      - { src: BOMBONIERA/reference/v7_openscad/render_v7/6_manneken_pezzo.png, didascalia: "Coppia di Manneken (ugello 0.2)" }
-      - { src: BOMBONIERA/reference/v7_openscad/render_v7/piatti/panchina_x1.png, didascalia: "Una panchina intera su un piatto" }
+      - { src: BOMBONIERA/png/render_finale/3q_telefono.png, didascalia: "Con il telefono in carica" }
+      - { src: BOMBONIERA/png/render_finale/dettaglio_voluta.png, didascalia: "Voluta del bracciolo: sale di 2 mm a gradini da 0,12" }
+      - { src: BOMBONIERA/png/render_finale/dettaglio_waffle_stelle.png, didascalia: "Waffle e dodici stelle incisi nello schienale" }
+      - { src: BOMBONIERA/png/render_finale/dettaglio_manneken.png, didascalia: "I Manneken Pis fanno da fermo" }
+      - { src: BOMBONIERA/png/render_finale/lato.png, didascalia: "Di lato: telefono a 65°, seduta a 6°" }
     metriche:
-      ingombro_mm: "142 × 98 × 105"
-      massa_g: "47"                 # 45.9 g panchina + 0.9 g Manneken
-      tempo_stampa: "6h 51m"        # 6h 11m (ugello 0.4) + 0h 40m (ugello 0.2)
-    sorgente: BOMBONIERA/phone_holder_v7_horta.scad
+      ingombro_mm: "142 × 102 × 105"
+      massa_g: "42"                 # dai G-code: 2 fianchi 15,7 + seduta 10,0 + schienale 15,0 + Manneken 0,8
+      tempo_stampa: "6h 09m"        # per panchina, dai piatti di serie: fianchi 2h57 + seduta 1h06 + schienale 1h25 + Manneken 0h41 (ugello 0.2)
+    sorgente: BOMBONIERA/panchina.py
 
   - id: practice-mute
     titolo: "Practice mute per tromba"

@@ -261,7 +261,67 @@
       "label": "fianco",
       "status": "success",
       "path": "v43_fianco/"
+    },
+    {
+      "version": 44,
+      "label": "fianco_sx",
+      "status": "success",
+      "path": "v44_fianco_sx/"
+    },
+    {
+      "version": 45,
+      "label": "piatto_fianchi_x4",
+      "status": "success",
+      "path": "v45_piatto_fianchi_x4/"
+    },
+    {
+      "version": 46,
+      "label": "piatto_fianchi_sx_x4",
+      "status": "invalid_geometry",
+      "path": "v46_piatto_fianchi_sx_x4_invalid/"
+    },
+    {
+      "version": 47,
+      "label": "prova_tenoni",
+      "status": "success",
+      "path": "v47_prova_tenoni/"
+    },
+    {
+      "version": 48,
+      "label": "piatto_schienali_x6",
+      "status": "success",
+      "path": "v48_piatto_schienali_x6/"
+    },
+    {
+      "version": 49,
+      "label": "piatto_fianchi_sx_x4",
+      "status": "invalid_geometry",
+      "path": "v49_piatto_fianchi_sx_x4_invalid/"
+    },
+    {
+      "version": 50,
+      "label": "manneken",
+      "status": "success",
+      "path": "v50_manneken/"
+    },
+    {
+      "version": 51,
+      "label": "piatto_manneken",
+      "status": "success",
+      "path": "v51_piatto_manneken/"
+    },
+    {
+      "version": 52,
+      "label": "manneken",
+      "status": "success",
+      "path": "v52_manneken/"
+    },
+    {
+      "version": 53,
+      "label": "piatto_manneken",
+      "status": "success",
+      "path": "v53_piatto_manneken/"
     }
   ],
-  "current": "fianco"
+  "current": "piatto_manneken"
 }

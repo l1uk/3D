@@ -1,0 +1,18 @@
+{
+ "profile": "../../tools/slicing/profili/pla.json",
+ "global": {
+  "material_print_temperature": 205,
+  "material_print_temperature_layer_0": 205,
+  "material_initial_print_temperature": 205,
+  "material_final_print_temperature": 205,
+  "adhesion_type": "none",
+  "cool_min_layer_time": 10,
+  "cool_min_speed": 5
+ },
+ "meshes": [
+  {
+   "file": "../stl/test/prova_tenoni_ugello04.stl"
+  }
+ ],
+ "output": "../gcode/prova_tenoni_ugello04_PLA.gcode"
+}

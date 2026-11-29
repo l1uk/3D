@@ -85,6 +85,10 @@ gioco_schienale = 2.0   # aria tra il fondo dello schienale e la seduta (si vede
 gioco_manneken = 0.55   # tenone dei Manneken nella doga. PROVVISORIO: stesso valore di clearance
                         # (anche la fessura e' stampata con l'ugello 0.4); da tarare con
                         # test_tenone stampato con l'ugello 0.2
+                        # Dal 29/11 vale solo per la FESSURA nella seduta (sedute gia' in stampa):
+gioco_tenone = 0.35     # gioco vero del tenone: il tenone cresce di (gioco_manneken - gioco_tenone)
+                        # in larghezza e spessore. Con 0.55 i Manneken di prova (ugello 0.4)
+                        # entravano e uscivano troppo facilmente; provati 0.35, 0.25, 0.15 (29/11): entra solo 0.35
 
 # Fermo anti-scivolamento (Manneken Pis)
 spessore_max_tel = 12.0   # telefono + cover piu' spesso che deve entrare. Era 14.5: con i telefoni
@@ -612,7 +616,9 @@ def tocco_2d():
     return unary_union([calotta, tavola, nappina, fiocco])
 
 
-def manneken(con_tocco=False):
+def manneken(con_tocco=False, gioco=None, segni=0):
+    """gioco: gioco del tenone nella fessura (default gioco_tenone); segni: fori di
+    riconoscimento nel corpo (solo per i provini)."""
     sagoma = manneken_2d()
     if con_tocco:
         sagoma = unary_union([sagoma, tocco_2d()]).simplify(tol_contorni)
@@ -624,8 +630,21 @@ def manneken(con_tocco=False):
     incisioni = incisioni.simplify(tol_contorni)
     if not incisioni.is_empty:
         corpo = corpo - estrudi(incisioni, 1.0, t_manneken - prof_dettagli)
-    tenone = Pos(-3, -sp + 0.2, 0) * Box(6, sp, t_tenone, align=Align.MIN)
+    extra = max(0.0, gioco_manneken - (gioco_tenone if gioco is None else gioco))
+    # cresce in larghezza al centro e in spessore verso l'interno (la faccia sul piatto resta)
+    tenone = Pos(-3 - extra / 2, -sp + 0.2, 0) * Box(6 + extra, sp, t_tenone + extra, align=Align.MIN)
+    for i in range(segni):
+        corpo = corpo - Pos(0.5, 5 + 3 * i, -1) * Cylinder(0.6, t_manneken + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
     return corpo + tenone
+
+
+giochi_prova_tenoni = (0.35, 0.25, 0.15)   # 1, 2, 3 fori nel corpo
+
+
+def prova_tenoni():
+    """Tre Manneken (ugello 0.4) con il tenone sempre piu' grosso, da provare nella seduta vera."""
+    return Compound([Pos(22 * i, 0, 0) * manneken(False, g, i + 1)
+                     for i, g in enumerate(giochi_prova_tenoni)])
 
 
 def coppia_manneken():
@@ -731,7 +750,7 @@ def conta_solidi(shape):
 
 
 if parte == "assemblato":
-    ferro, legno, bronzo = "#2c3737", "#b9803f", "#b08d3c"
+    ferro, legno, bronzo = "#1e1e20", "#b0804c", "#1e1e20"   # colori di serie (29/11): PLA nero e rovere
     show_object(fianco_montato(-1), id="fianco_sx", name="Fianco sinistro", options={"color": ferro})
     show_object(fianco_montato(1), id="fianco_dx", name="Fianco destro", options={"color": ferro})
     show_object(seduta_montata(), id="seduta", name="Seduta", options={"color": legno})
@@ -760,7 +779,9 @@ elif parte == "piatto_panchina_x1":
 elif parte == "piatto_fianchi_x4":        # 4 fianchi DESTRI
     show_object(piatto(layout_fianchi_x4), options={"expect_solids": 4})
 elif parte == "piatto_fianchi_sx_x4":     # 4 fianchi SINISTRI: lo stesso piatto, speculare
-    show_object(mirror(piatto(layout_fianchi_x4), Plane.YZ), options={"expect_solids": 4})
+    # speculare di quello destro pezzo per pezzo (lo specchio del piatto intero non e' valido)
+    show_object(piatto([("fianco_sx", -r, -x, y) for _, r, x, y in layout_fianchi_x4]),
+                options={"expect_solids": 4})
 elif parte == "piatto_sedute_x8":
     show_object(griglia("seduta", 2, 4, 102, 44), options={"expect_solids": 8})
 elif parte == "piatto_schienali_x6":
@@ -771,6 +792,8 @@ elif parte == "piatto_manneken":
                 options={"expect_solids": 2 * coppie_per_piatto})
 elif parte == "test_giunti":
     show_object(test_giunti(), options={"expect_solids": 3})
+elif parte == "prova_tenoni":
+    show_object(prova_tenoni(), options={"expect_solids": 3})
 elif parte == "test_tenone":
     show_object(test_tenone(), options={"expect_solids": 3})
 else:

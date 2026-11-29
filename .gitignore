@@ -32,6 +32,11 @@ PULSANTE/.agentcad/changes/attempts/
 *.blend1
 # File oltre i 50 MB (GitHub avvisa a 50 e rifiuta a 100): restano solo su disco
 BOMBONIERA/finale/manneken_x10_coppie_ugello02.step
+BOMBONIERA/finale/fianco_dx.step
+BOMBONIERA/finale/fianco_sx.step
+BOMBONIERA/finale/fianchi_dx_x4_ugello04.step
+BOMBONIERA/finale/fianchi_sx_x4_ugello04.step
+BOMBONIERA/finale/panchina_x1_ugello04.step
 ciotola supporto/v6/base_v6_PLA.gcode
 # CUBI_NATALE: STL degli assiemi per i render (li rigenera tools/assiemi.py)
 CUBI_NATALE/png/*/stl/

@@ -1,5 +1,5 @@
 # Bomboniera panchina porta-telefono: stato delle misure
-Aggiornato al 2026-11-28 (prima versione: 2026-11-19, `v2_assemblato_telefono`). Sorgente: `panchina.py`
+Aggiornato al 2026-11-29 (prima versione: 2026-11-19, `v2_assemblato_telefono`). Sorgente: `panchina.py`
 (+ `manneken_dati.py`). Il design è il v7 OpenSCAD (`reference/v7_openscad/`) portato in
 build123d senza cambiarlo: stesse quote, stessi incastri.
 Dal 2026-11-28 (dopo il provino `panchina_x1`) il design cambia in tre punti: vedi le ultime righe
@@ -28,24 +28,22 @@ cavo USB-C dritto 55 mm (piega a 4 mm dal tavolo), appoggio posteriore `u_coda` 
 Forza di un dito che ribalta la panchina (in alto sullo schermo): 0,80 N per il telefono più
 critico (175 mm, 170 g), da 0,99 a 1,01 N per gli altri; un tap normale è ~0,5 N.
 
-## Cosa manca (in ordine di priorità)
-1. **Giochi del tenone dei Manneken** (`gioco_manneken`, ora 0,55 **provvisorio** = `clearance`).
-   Si tara stampando `stl/test/test_tenone_ugello02.stl` con l'ugello 0.2 (layer 0.08) e
-   provando i 3 tenoni nelle fessure della striscia del provino già stampato (0,10 ... 0,50 mm).
-   Se nessun tenone entra neanche nella fessura da 0,50 serve una striscia più larga.
-   Serve anche un profilo di slicing per l'ugello 0.2: `tools/slicing/profili/` ha solo PLA e
-   ABS da 0.4.
-2. **Valore esatto della clearance**: il provino dice "tra 0,50 e 0,60". 0,55 è il punto di
-   mezzo, scelto senza altri dati. Se l'incastro balla o è duro si cambia solo `clearance`.
-3. **Misure col calibro** del provino stampato (spessore e larghezza della linguetta, fori da
-   0,50 e 0,60): dicono di quanto sbaglia la stampante in X/Y e in Z, e servono anche per gli altri
-   progetti.
-4. **Prova completa su macchina**: la `panchina_x1` (prova 2, 28/11) è riuscita; manca la coppia di
-   Manneken: `gcode/prova_manneken_ugello04_PLA.gcode` (ugello 0,4, solo funzionale). Verificare fermo
-   anti-scivolamento, passaggio del cavo USB-C e stabilità al tocco sullo schermo: oggi sono
-   calcolati e controllati al computer, non provati.
-5. **Dettagli dei Manneken a 0.2**: incisioni (0,5 mm di profondità) e zampillo da 1 mm sono una
-   stima di stampabilità. Se vengono impastati, alzare `mp_soglia` o la `prof_dettagli`.
+## Stato: PRONTO PER LA SERIE (29/11)
+Prova 2 della panchina, Manneken di prova e fianco con le spirali nuove stampati e approvati.
+Serie di 8 panchine: fianchi e Manneken in PLA nero, seduta e schienale in PLA rovere (`STAMPE.md`).
+
+| Cosa | Valore | Fonte |
+|---|---|---|
+| Tenone dei Manneken | **`gioco_tenone = 0,35`**: il tenone cresce di 0,20 mm in larghezza e spessore; la fessura nella seduta resta con `gioco_manneken = 0,55` | 29/11, `prova_tenoni_ugello04` (0,35 / 0,25 / 0,15): entra solo 0,35; con 0,55 entrava e usciva da solo |
+| Profilo ugello 0,2 | nel JSON del piatto (`stampa/manneken_x10_coppie_ugello02_PLA.json`): linea 0,22, strato 0,08 (primo 0,12), velocità dimezzate, senza brim | **mai provato**: guardare il primo strato |
+| Piatto fianchi sinistri | specchio della mesh del piatto destro (`tools/specchia_stl.py`, chiamato da `esporta_tutto.sh`) | agentcad rifiuta il piatto costruito con 4 fianchi sinistri (invalid_geometry) |
+
+Restano da verificare:
+1. **Bobine nuove** (nero e rovere): i giochi sono tarati sul PLA bianco. Il primo schienale in rovere
+   e il primo piatto di fianchi in nero servono anche da prova dell'incastro.
+2. **Manneken con lo 0,2**: con lo 0,2 il tenone viene più preciso, quindi un po' più sottile che con
+   lo 0,4: se balla, `gioco_tenone = 0.25` e si riesporta solo il piatto dei Manneken.
+3. **Dettagli dei Manneken a 0,2**: incisioni da 0,5 mm e zampillo da 1 mm sono una stima.
 
 ## Da verificare con una stampa di prova
 - Incastri: tenuta a pressione senza colla. L'obiettivo è zero colla; se serve, solo una goccia
@@ -64,10 +62,11 @@ critico (175 mm, 170 g), da 0,99 a 1,01 N per gli altri; un tap normale è ~0,5 
   fianchi_dx_x4, fianchi_sx_x4, sedute_x8, schienali_x6, manneken_x10_coppie), `stl/test/` (test_giunti,
   test_tenone). Esportati con `clearance = gioco_manneken = 0,55`, tranne `test_giunti`, che è
   quello già stampato.
-- G-code PLA 0.4 (`gcode/`, profilo `pla.json`, **205 °C**, senza brim): `panchina_x1_PLA` 4h38m 42 g (prova 2);
-  `sedute_x8_PLA` 8h50m 80 g; `prova_manneken_ugello04_PLA` 10 min 1 g. Fianchi (`fianchi_dx_x4`, `fianchi_sx_x4`,
-  `prova_fianco_dx`, strato 0,12) e schienali (`schienali_x6`, `schienale_x1`) in rifacimento il 28/11 sera.
-  Non esiste ancora il G-code dei Manneken veri (0.2).
+- G-code di serie (`gcode/`, profilo `pla.json`, **205 °C**, senza brim): `fianchi_dx_x4_PLA` 5h52m 31 g e
+  `fianchi_sx_x4_PLA` 5h56m 31 g (strato 0,12, primo 0,2); `sedute_x8_PLA` 8h50m 80 g; `schienali_x6_PLA`
+  8h31m 90 g; `schienale_x1_PLA` 1h25m 15 g; `manneken_x10_coppie_ugello02_PLA` (ugello 0,2).
+  Prove: `panchina_x1_PLA` (prova 2), `prova_manneken_ugello04_PLA`, `prova_tenoni_ugello04_PLA`, `prova_fianco_dx_PLA`.
+- Render a colori della panchina montata: `png/render_finale/` (Blender, `tools/harness/render_fissi.py`).
 - `gcode/test_giunti_pla.gcode` e `stampa/test_giunti_pla.json` sono il provino v1, troppo
   stretto: non stamparlo.
 - Riferimento: `reference/v7_openscad/` (sorgente OpenSCAD, STL, render); esplorazione ferro

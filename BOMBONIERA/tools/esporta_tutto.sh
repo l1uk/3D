@@ -25,12 +25,18 @@ ELENCO=(
   "piatto_manneken|piatti|manneken_x10_coppie_ugello02"
   "test_giunti|test|test_giunti_ugello04"
   "test_tenone|test|test_tenone_ugello02"
+  "prova_tenoni|test|prova_tenoni_ugello04"
 )
 mkdir -p BOMBONIERA/stl/{pezzi,piatti,test}
 for voce in "${ELENCO[@]}"; do
   IFS='|' read -r parte cart nome <<< "$voce"
   if [ "$#" -gt 0 ] && ! printf '%s\n' "$@" | grep -qx "$parte"; then continue; fi
   echo "=== $parte"
+  if [ "$parte" = piatto_fianchi_sx_x4 ]; then   # specchio del piatto destro (vedi specchia_stl.py)
+    .venv/bin/python BOMBONIERA/tools/specchia_stl.py BOMBONIERA/stl/piatti/fianchi_dx_x4_ugello04.stl \
+      "BOMBONIERA/stl/$cart/$nome.stl"
+    continue
+  fi
   P="parte=$parte${PARAMS:+,$PARAMS}"
   bash tools/esporta_stl.sh BOMBONIERA panchina.py "$nome" "$parte" "$P" | tail -2
   mv "BOMBONIERA/$nome.stl" "BOMBONIERA/stl/$cart/$nome.stl"
