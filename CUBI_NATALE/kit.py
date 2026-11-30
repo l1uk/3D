@@ -58,7 +58,8 @@ GIOCHI_SEDE_PROVA = [0.2, 0.35, 0.5]   # gioco della sede sulla larghezza del co
 
 # Asse a doppio piatto
 D_ASSE = 4.85     # tondo dell'asta: gira nei cubi. PETG 29/11: 4,9 fatica nei fori laterali dei cubi, 4,8 gira
-PIATTI_ASSE = 3.9 # piatti: fanno presa nei fori a D (col tondo non toccano: foro 5,45). 3,8 lenti, 3,9 giusti
+PIATTI_ASSE = 4.0 # piatti: fanno presa nei fori a D (il tondo non tocca: foro 5,45). Mozzi PETG (30/11): 3,9 balla,
+                  # 4,0 (aste II del giro 2) giusto. Nei mozzi PLA 3,9 bastava: 4,0 lì è più dura
 D_DD, PIATTI_DD = 4.8, 3.8  # base dei fori a D dei mozzi (+ GIOCO_DD): tarati così, NON seguono l'asta
 L_ASSE = 40.0
 GIOCO_DD = 0.65   # gioco del foro a D nei mozzi. Calibro 27/11: 0,6 non entra, 0,7 troppo largo
@@ -625,9 +626,10 @@ elif parte == "piatto_piastra":
 elif parte == "calibro_nervature":
     risultato = calibro_nervature()
 elif parte == "prova_collare_petg":
-    # ---- PETG (30/11): calibro dei fori a D (facce piatte 0,65/0,55/0,45/0,35 = tacche 1–4)
-    # + 8 clip col collarino (gambo 4,8, cresta 5,4)
-    elenco = [calibro_piatti()] + [perno(collare=True)] * 8
+    # ---- PETG (30/11): 8 clip col collarino (gambo 4,8, cresta 5,4) + 6 aste 4,85/4,0.
+    # Il calibro dei fori a D (calibro_piatti) non serve più: le aste II del giro 2 (piatti 4,0)
+    # tengono già bene nei mozzi PETG → si allargano i piatti dell'asta, non si stringono i fori
+    elenco = [perno(collare=True)] * 8 + [asse()] * 6
     risultato = impacca(elenco, 100)
 elif parte == "prova_collare_pla":
     # ---- PLA bianco (30/11): 3 cubi con sedi a croce (gioco 0,2/0,35/0,5 = tacche 1–3) e fori a goccia

@@ -171,7 +171,13 @@
       "label": "collare_pla",
       "status": "success",
       "path": "v28_collare_pla/"
+    },
+    {
+      "version": 29,
+      "label": "collare_petg_aste",
+      "status": "success",
+      "path": "v29_collare_petg_aste/"
     }
   ],
-  "current": "collare_pla"
+  "current": "collare_petg_aste"
 }
