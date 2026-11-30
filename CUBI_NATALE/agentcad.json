@@ -159,7 +159,19 @@
       "label": "kit_petg_aste70",
       "status": "success",
       "path": "v26_kit_petg_aste70/"
+    },
+    {
+      "version": 27,
+      "label": "collare_petg",
+      "status": "success",
+      "path": "v27_collare_petg/"
+    },
+    {
+      "version": 28,
+      "label": "collare_pla",
+      "status": "success",
+      "path": "v28_collare_pla/"
     }
   ],
-  "current": "kit_petg_aste70"
+  "current": "collare_pla"
 }

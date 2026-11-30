@@ -89,6 +89,19 @@ Dal 28/11 **tutti i prototipi in PLA bianco**; PETG solo se serve davvero o alla
 - Viti senza fine: in PETG le imperfezioni sono minori ma non sparite; **ingranano** (provata a mano col pignone).
   Va meglio la **gioco 0,5** (2 tacche) → default di `vite()`.
 
+## Piatto di produzione PETG (30/11, `gcode/piatto_kit_petg_PETG.gcode`) → prova del collarino
+- Fori a D in PETG (costolina 0,5, gioco 0,65 tarati sul PLA) + aste PETG 4,85/3,9: **ballano** (gioco di rotazione
+  e su/giù invertendo il verso) su ingranaggi, ruote, croce; il 30 con la vite si muove un po' mentre gira.
+  → `calibro_piatti()`: stringe solo le facce piatte (0,65/0,55/0,45/0,35, tacche 1–4).
+- Aste 4,85 nei cubi: alcuni fori stretti, altri giusti, anche sullo stesso cubo (sono i fori orizzontali,
+  schiacciati in stampa) → fori laterali **a goccia** (`blocco(goccia=True)`).
+- Ingranaggi fluidi, ma i cubi uniti ruotano: vanno tenuti a mano → **collarino** sulla clip (Ø6,2 × 1,2,
+  tagliato dai piatti) e **sedi a croce** profonde 0,65 su tutte le facce esterne dei cubi: la clip non affonda
+  e i cubi non ruotano (a scatti di 90°). Ø6,2 entra anche nella svasatura Ø6,4 di listelli e piastre
+  (lì fa da battuta ma non blocca la rotazione).
+- Prova: `gcode/prova_collare_petg_PETG.gcode` (calibro + 8 clip) e `gcode/prova_collare_pla_PLA.gcode`
+  (3 cubi, sede con gioco 0,2/0,35/0,5 = tacche 1–3).
+
 ## Manuale (LaTeX, `manuale/`)
 - `latexmk -lualatex manuale.tex` in `manuale/`; immagini da `tools/manuale.py <modello> --render`
   (pezzi veri, passi "esplosi" con frecce, sfondo trasparente, icone dei pezzi).

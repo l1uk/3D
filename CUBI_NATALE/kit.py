@@ -48,6 +48,14 @@ PIENO = 1.6       # tratto pieno al centro del perno (dove lavora a taglio)
 LUNG_DENTE = 0.25 # tratto cilindrico della cresta
 INVITO = 0.35     # smusso d'imbocco in punta
 
+# Collarino della clip e sedi a croce sulle facce esterne dei cubi (prova del 30/11).
+# Collarino Ø6,2 spesso 1,2, tagliato dai piatti della clip (3,8): sta per 0,6 in ciascuno dei due cubi,
+# nella sede a croce (due fessure incrociate). Ferma la clip (non affonda) e, coi suoi lati piatti,
+# impedisce ai due cubi di ruotare. Ø6,2 entra anche nella svasatura Ø6,4 di listelli e piastre.
+D_COLLARE, H_COLLARE = 6.2, 1.2
+PROF_SEDE = 0.65                 # profondità della sede a croce (2 × 0,65 > 1,2: le facce si toccano)
+GIOCHI_SEDE_PROVA = [0.2, 0.35, 0.5]   # gioco della sede sulla larghezza del collarino: 1 cubo per variante
+
 # Asse a doppio piatto
 D_ASSE = 4.85     # tondo dell'asta: gira nei cubi. PETG 29/11: 4,9 fatica nei fori laterali dei cubi, 4,8 gira
 PIATTI_ASSE = 3.9 # piatti: fanno presa nei fori a D (col tondo non toccano: foro 5,45). 3,8 lenti, 3,9 giusti
@@ -78,7 +86,7 @@ CAL_TONDI = [5.2, 5.4, 5.6]             # calibro: fori tondi (tacche 1..3 sull'
 # =====================================================================
 # Blocco cavo nx × ny × nz celle
 # =====================================================================
-def blocco(nx=1, ny=1, nz=1):
+def blocco(nx=1, ny=1, nz=1, gioco_sede=None, goccia=False, tacche=0):
     Lx, Ly, Lz = nx * P, ny * P, nz * P
     esterno = Box(Lx, Ly, Lz, align=(Align.MIN, Align.MIN, Align.MIN))
     esterno = chamfer(esterno.edges(), SMUSSO)
@@ -114,6 +122,43 @@ def blocco(nx=1, ny=1, nz=1):
         for k in range(nz):
             b -= Cylinder(r, Lx + 2, align=(Align.CENTER, Align.CENTER, Align.MIN)).rotate(
                 Axis.Y, 90).translate((-1, (j + .5) * P, (k + .5) * P))
+    if goccia:      # fori orizzontali a goccia (punta in su, fianchi a 45°): escono tondi e non schiacciati
+        q = r / sqrt(2)
+        tri = Face(Wire.make_polygon([Vector(0, 0, 0), Vector(q, q, 0), Vector(0, r * sqrt(2), 0),
+                                      Vector(-q, q, 0)], close=True))
+        pr = extrude(tri, amount=max(Lx, Ly) + 2)                 # lungo Z, punta verso +Y
+        pr_y = pr.rotate(Axis.X, -90)                               # lungo +Y, punta verso +Z
+        pr_y = pr_y.translate((0, -1 - pr_y.bounding_box().min.Y, 0))
+        pr_x = pr.rotate(Axis.X, -90).rotate(Axis.Z, -90)           # lungo +X, punta verso +Z
+        pr_x = pr_x.translate((-1 - pr_x.bounding_box().min.X, 0, 0))
+        for i in range(nx):
+            for k in range(nz):
+                b -= pr_y.translate(((i + .5) * P, 0, (k + .5) * P))
+        for j in range(ny):
+            for k in range(nz):
+                b -= pr_x.translate((0, (j + .5) * P, (k + .5) * P))
+    if gioco_sede is not None:   # sedi a croce del collarino su tutte le facce esterne
+        w, t = D_COLLARE + gioco_sede, H_PIATTI + gioco_sede
+        sede = (Box(w, t, PROF_SEDE + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
+                + Box(t, w, PROF_SEDE + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
+                ).translate((0, 0, -PROF_SEDE))                     # da z=-PROF_SEDE a z=+1
+        giu = sede.rotate(Axis.X, 180)
+        for i in range(nx):
+            for j in range(ny):
+                c = ((i + .5) * P, (j + .5) * P)
+                b -= sede.translate((*c, Lz)); b -= giu.translate((*c, 0))
+        for i in range(nx):
+            for k in range(nz):
+                c = ((i + .5) * P, (k + .5) * P)
+                b -= sede.rotate(Axis.X, -90).translate((c[0], Ly, c[1]))
+                b -= sede.rotate(Axis.X, 90).translate((c[0], 0, c[1]))
+        for j in range(ny):
+            for k in range(nz):
+                c = ((j + .5) * P, (k + .5) * P)
+                b -= sede.rotate(Axis.Y, 90).translate((Lx, c[0], c[1]))
+                b -= sede.rotate(Axis.Y, -90).translate((0, c[0], c[1]))
+    for t in range(tacche):     # segno della variante: tacche sullo spigolo di sopra, vicino a un angolo
+        b -= Box(0.8, 2.0, 0.6, align=(Align.CENTER, Align.MIN, Align.MAX)).translate((2.5 + t * 1.8, 0, Lz))
     return b
 
 # =====================================================================
@@ -140,7 +185,7 @@ def listello(n=N_FORI):
 # =====================================================================
 # Perno a scatto: asse lungo X, centro in X = 0, sdraiato sul piatto
 # =====================================================================
-def perno(d_dente=D_DENTE, puntini=0, d_gambo=None):
+def perno(d_dente=D_DENTE, puntini=0, d_gambo=None, collare=False):
     """Lungo 2 × SPESS: le creste stanno alle due estremità e scattano sulla
     faccia lontana dei due pezzi uniti. Asse lungo X, centro in X = 0."""
     L2 = SPESS                            # metà lunghezza
@@ -155,6 +200,8 @@ def perno(d_dente=D_DENTE, puntini=0, d_gambo=None):
             (x0, rg), (x1, rd), (x2, rd), (L2, rp), (L2, 0)]
     sez = Face(Wire.make_polygon([Vector(x, y, 0) for x, y in prof], close=True))
     p = revolve(sez, axis=Axis.X)
+    if collare:     # battuta a metà: non affonda; coi piatti diventa una chiavetta per le sedi a croce
+        p += Cylinder(D_COLLARE / 2, H_COLLARE).rotate(Axis.Y, 90)
     p = p & Box(2 * L2 + 2, 10, H_PIATTI)            # piatti sopra e sotto
     for seg in (1, -1):                               # fessure dalle due punte
         p -= Box(L2, FESSURA, 10, align=(Align.MIN if seg > 0 else Align.MAX,
@@ -170,13 +217,14 @@ def perno(d_dente=D_DENTE, puntini=0, d_gambo=None):
 # =====================================================================
 # Sagoma a doppio piatto (asse e fori dei mozzi), lungo Z
 # =====================================================================
-def doppio_piatto(lung, gioco=0.0, z0=0.0):
+def doppio_piatto(lung, gioco=0.0, z0=0.0, gioco_piatti=None):
+    gp = gioco if gioco_piatti is None else gioco_piatti
     c = Cylinder((D_DD + gioco) / 2, lung, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    return (c & Box(10, PIATTI_DD + gioco, lung + 2,
+    return (c & Box(10, PIATTI_DD + gp, lung + 2,
                     align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((0, 0, -1))
             ).translate((0, 0, z0))
 
-def foro_mozzo(h, nerv=None):
+def foro_mozzo(h, nerv=None, gioco_piatti=None):
     """Foro a D passante per un mozzo alto h (da z=0 a z=h), con smusso
     d'imbocco SMUSSO_DD su tutte e due le facce e una COSTOLINA da
     schiacciare (crush ribs) a metà delle facce piatte: il foro resta largo
@@ -184,8 +232,9 @@ def foro_mozzo(h, nerv=None):
     quando entra l'asta. Così l'incastro regge le differenze tra un'asta e
     l'altra (±0,1 mm). nerv = quanto sporge la costolina (mm); ce n'è una sola (vedi sotto)."""
     nerv = NERV_DD if nerv is None else nerv
-    f = doppio_piatto(h + 2, GIOCO_DD, -1)
-    yf = (PIATTI_DD + GIOCO_DD) / 2              # faccia piatta del foro
+    gp = GIOCO_DD if gioco_piatti is None else gioco_piatti   # gioco sulle facce piatte (calibro PETG)
+    f = doppio_piatto(h + 2, GIOCO_DD, -1, gp)
+    yf = (PIATTI_DD + gp) / 2              # faccia piatta del foro
     # UNA costolina, sulla faccia piatta -Y. Fino al 29/11 il codice ne voleva due, ma quella su +Y
     # veniva estrusa verso il basso, fuori dal mozzo: tutti i pezzi stampati (e il calibro che ha dato
     # NERV_DD 0,5) ne hanno una sola, quindi si tiene così. Lungo Z sta in un tratto centrale di al
@@ -414,6 +463,9 @@ GIOCHI_VITE_PROVA = [0.3, 0.5]   # vite in PETG: 0,3 = quella del CAD (in PLA in
 LATO_PETG = 90.0       # piatto PETG compatto, al centro della lamina
 LATO_PIATTO, SPAZIO = 180.0, 5.0     # 180: lascia posto al contorno di spurgo (X 3..217)
 CAL_NERV = [0.3, 0.4, 0.5]              # calibro costoline (tacche 1..3)
+# Calibro dei fori a D in PETG (30/11): con le aste PETG 4,85/3,9 i mozzi PETG (costolina 0,5, gioco 0,65)
+# ballano. Si stringono le sole facce piatte (il tondo non tocca): tacche 1..4
+CAL_PIATTI_PETG = [0.65, 0.55, 0.45, 0.35]
 
 def cartellino(n):
     """Targhetta 10 × 7 × 1,6 con n tacche larghe 1 mm sul bordo: segna la variante di una fila
@@ -423,6 +475,25 @@ def cartellino(n):
         t -= Box(1.0, 2.5, 4, align=(Align.CENTER, Align.MIN, Align.MIN)).translate(
             (5 + (i - (n - 1) / 2) * 2.2, -0.01, -1))
     return t
+
+def calibro_piatti(giochi=None):
+    """Come il calibro delle costoline, ma varia il gioco delle FACCE PIATTE del foro a D
+    (costolina NERV_DD fissa). Mozzi Ø14 alti 6 come gli ingranaggi; tacche = numero."""
+    giochi = CAL_PIATTI_PETG if giochi is None else giochi
+    pezzo = None
+    for i, g in enumerate(giochi):
+        x = i * 20.0
+        m = Cylinder(7, SPESS_INGR, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((x, 0, 0))
+        m -= foro_mozzo(SPESS_INGR, gioco_piatti=g).translate((x, 0, 0))
+        for t in range(i + 1):
+            m -= Box(0.8, 1.6, SPESS_INGR + 2, align=(Align.CENTER, Align.MIN, Align.MIN)).translate(
+                (x + (t - i / 2) * 1.8, -7.2, -1))
+        pezzo = m if pezzo is None else pezzo + m
+    n = len(giochi)
+    barra = Box(20 * (n - 1), 4, 2, align=(Align.MIN, Align.CENTER, Align.MIN)).translate((0, 9, 0))
+    for i in range(n):
+        barra += Box(4, 5, 2, align=(Align.CENTER, Align.MIN, Align.MIN)).translate((i * 20, 5.5, 0))
+    return pezzo + barra
 
 def calibro_nervature():
     """3 mozzi tondi (Ø14, alti 6 come gli ingranaggi) uniti da una barretta,
@@ -553,6 +624,15 @@ elif parte == "piatto_piastra":
     risultato = piastra(5, 5)
 elif parte == "calibro_nervature":
     risultato = calibro_nervature()
+elif parte == "prova_collare_petg":
+    # ---- PETG (30/11): calibro dei fori a D (facce piatte 0,65/0,55/0,45/0,35 = tacche 1–4)
+    # + 8 clip col collarino (gambo 4,8, cresta 5,4)
+    elenco = [calibro_piatti()] + [perno(collare=True)] * 8
+    risultato = impacca(elenco, 100)
+elif parte == "prova_collare_pla":
+    # ---- PLA bianco (30/11): 3 cubi con sedi a croce (gioco 0,2/0,35/0,5 = tacche 1–3) e fori a goccia
+    risultato = Compound(children=[al_piatto(blocco(gioco_sede=g, goccia=True, tacche=v + 1), v * (P + 6), 0)
+                                   for v, g in enumerate(GIOCHI_SEDE_PROVA)])
 elif parte == "calibro_fori":
     risultato = calibro_fori()
 elif parte == "vite":
