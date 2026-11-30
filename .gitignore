@@ -48,3 +48,7 @@ CUBI_NATALE/manuale/*.fdb_latexmk
 CUBI_NATALE/manuale/*.toc
 CUBI_NATALE/manuale/*.out
 CUBI_NATALE/manuale/img/*/stl/
+
+# copie derivate, non versionate
+CUBI_NATALE/manuale/manuale_leggero.pdf
+dosatore_lavastoviglie/dosatore_progetto.zip
