@@ -1,7 +1,8 @@
 % ======================================================================
 % Parte 1: I pezzi. Una scheda per ogni componente del kit.
-% Misure da kit.py: griglia 15 mm, spessore 5 mm, asta Ø4,8 lunga 40, ingranaggi
-% modulo 1,5 (10 e 30 denti), manovella con manico a 30 mm, puleggia nocciolo r 5.
+% Misure da kit.py: griglia 15 mm, spessore 5 mm, asta Ø4,85 lunga 40 o 70, ingranaggi
+% modulo 1,5 (10 e 30 denti), manovella con manico a 30 mm, puleggia nocciolo r 5,
+% vite senza fine m 1,5 lunga 14 (ingrana col 30 a 30 mm, 1:30, autobloccante).
 % ======================================================================
 \chapter*{I pezzi}
 \addcontentsline{toc}{chapter}{I pezzi}
@@ -50,6 +51,12 @@
   {Per infilarla in un foro a D, gira il pezzo nero finché i lati piatti combaciano, poi
    spingi dritto e deciso.}
 
+\scheda{asta70}{Asta lunga}{nero}
+  {Uguale all'asta, ma lunga \SI{70}{mm}. Serve quando l'asta deve attraversare
+   \textbf{due supporti lontani} e sporgere ancora per una manovella o un ingranaggio: per
+   esempio per reggere la vite senza fine, o per gli assi larghi di un carrello.}
+  {Se un'asta corta non arriva da un supporto all'altro, è il lavoro per quella lunga.}
+
 \section*{I meccanismi}
 
 \scheda{ingr10}{Ingranaggio piccolo}{nero}
@@ -62,6 +69,16 @@
    \textbf{versi opposti}.}
   {Se non ingranano al primo colpo, gira un pochino uno dei due finché i denti si
    infilano.}
+
+\scheda{vite}{Vite senza fine}{nero}
+  {Un ingranaggio con \textbf{un dente solo}, avvolto a spirale come una vite. Si infila su
+   un'asta (foro a D) e fa girare l'ingranaggio grande, che però sta \textbf{di traverso}:
+   le due aste sono una perpendicolare all'altra, a \textbf{due fori di distanza}. A ogni giro
+   della vite il grande avanza di un dente solo: servono \textbf{30 giri} per fargli fare un
+   giro. In cambio la forza è enorme, e c'è un trucco: il grande \textbf{non riesce a far
+   girare la vite}. Se lasci la manovella, tutto resta fermo dov'è.}
+  {Lunga \SI{14}{mm}: sta giusta nel buco tra due cubi a due fori di distanza, che la tengono
+   ferma. L'ingranaggio grande va proprio sopra il centro della vite.}
 
 \scheda{manovella}{Manovella}{nero}
   {Si infila su un'asta e la fa girare a mano. Il manico sta a \SI{30}{mm} dall'asta: è

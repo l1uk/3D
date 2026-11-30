@@ -2,6 +2,7 @@
 e prepara i render Blender (sfondo trasparente) per il LaTeX in manuale/.
 
   .venv/bin/python CUBI_NATALE/tools/manuale.py argano [--render]
+  .venv/bin/python CUBI_NATALE/tools/manuale.py pezzi --render [vite asta70 ...]   (icone, tutte o solo alcune)
 
 Per ogni modello si scrive una lista di pezzi: (nome, forma, stile, passo, direzione, distanza).
 Nel render del passo N:
@@ -387,6 +388,7 @@ ICONE_KIT = {
     "piastra52": lambda: K["piastra"](5, 2),
     "clip": lambda: K["perno"](),
     "asta": lambda: K["asse"](),
+    "asta70": lambda: K["asse"](K["L_ASSE_LUNGA"]),
     "ingr10": lambda: K["ingranaggio"](10, K["X_CORR"])[0],
     "ingr30": lambda: K["ingranaggio"](30, -K["X_CORR"])[0],
     "manovella": lambda: K["manovella"](),
@@ -395,6 +397,7 @@ ICONE_KIT = {
     "croce": lambda: K["croce"](),
     "ruota": lambda: K["ruota"](),
     "cucchiaio": lambda: K["cucchiaio"](),
+    "vite": lambda: K["vite"](),
 }
 BIANCHI = ("cubo", "trave3", "listello5", "listello7", "piastra", "piastra52")
 
@@ -402,7 +405,10 @@ BIANCHI = ("cubo", "trave3", "listello5", "listello7", "piastra", "piastra52")
 def icone_kit(render):
     ic = QUI / "manuale" / "img" / "pezzi"
     jobs = []
+    scelte = [a for a in sys.argv[2:] if not a.startswith("--")]   # solo alcune icone, se indicate
     for k, fn in ICONE_KIT.items():
+        if scelte and k not in scelte:
+            continue
         stile = A.BIANCO if k in BIANCHI else A.NERO
         jobs.append(scrivi_render(k, ic, [(k, fn(), stile)], [-30, 30], ris=(700, 520), campioni=40))
     return jobs
