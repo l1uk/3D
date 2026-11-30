@@ -103,20 +103,18 @@ progetti:
   - id: dosatore
     titolo: "Dosatore per detersivo in polvere"
     descrizione: >
-      Dosatore monodose per lavastoviglie a cassetto scorrevole: tirato, la camera si
-      riempie dalla tramoggia; spinto, la polvere scende e la tramoggia si chiude.
+      Dosatore a pulsante: premi e la navetta porta la camera da 21 ml sopra l'uscita, la dose
+      cade; rilasci e una molla stampata a zig-zag la riporta sotto il serbatoio, che la
+      riempie. Serbatoio da ~890 ml con attacco a baionetta; navetta ridimensionata sulle
+      misure reali del corpo stampato; molla v3 in PETG a lamelle rastremate.
     tag: [casa, meccanismo]
-    materiale: PLA / ABS
+    materiale: PLA / PETG
     ugello: "0.4"
-    copertina: dosatore_lavastoviglie/png/dosatore_3q.png
+    copertina: dosatore_lavastoviglie/dosatore_progetto/immagini/render/dosatore_pulsante_riposo.png
     immagini:
-      - { src: dosatore_lavastoviglie/png/dosatore_sezione_3q.png, didascalia: "Sezione: tramoggia, camera e uscita" }
-      - { src: dosatore_lavastoviglie/png/dosatore_sezione_lato.png, didascalia: "Sezione laterale" }
-    metriche:
-      ingombro_mm: "259 × 90 × 169"
-      massa_g: "300"                # piatto di stampa print_plate
-      tempo_stampa: "29h 48m"
-    sorgente: dosatore_lavastoviglie/dosatore_lavastoviglie.scad
+      - { src: dosatore_lavastoviglie/dosatore_progetto/immagini/render/dosatore_pulsante_premuto.png, didascalia: "Pulsante premuto: la camera è sopra l'uscita" }
+    # metriche omesse: quelle vecchie erano della versione a cassetto; da rimisurare con misura_portfolio.sh
+    sorgente: dosatore_lavastoviglie/dosatore_progetto/modelli_scad/dosatore_pulsante.scad
 
   - id: trumpet-stand
     titolo: "Supporto per tromba"
