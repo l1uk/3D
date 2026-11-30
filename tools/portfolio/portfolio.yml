@@ -226,8 +226,53 @@ progetti:
       tempo_stampa: "7h 12m"        # 2 × 3h 36m (stampa mezza porta, ugello 0.4)
     sorgente: PASSAGATTO/porta_gattaiola.scad
 
+  - id: campana-doccia
+    titolo: "Campana per lo scarico della doccia"
+    descrizione: >
+      Ricambio della campana (il bicchierino sifonato) di uno scarico doccia, con il passaggio
+      dell'acqua maggiorato rispetto all'originale: anello e quattro pioli presi col calibro dal
+      pezzo vecchio, bicchiere nuovo con quattro aperture larghe, alette di centraggio nello
+      scarico e un foro sul fondo che le impedisce di galleggiare. Stampata capovolta, anello
+      sul piatto, senza supporti.
+    tag: [casa, ricambio, misure-reali]
+    materiale: PETG
+    ugello: "0.4"
+    stato: stampato
+    copertina: campana_doccia/png/campana_3q.png
+    immagini:
+      - { src: campana_doccia/png/campana_lato.png, didascalia: "Di lato: anello, pioli e bicchiere" }
+    metriche:
+      ingombro_mm: "47.5 × 47.5 × 50"   # stl_info.py, montata
+      massa_g: "10"                 # dal G-code PETG (estrusione, carica.py)
+      tempo_stampa: "1h 29m"        # stima PrusaSlicer nel G-code stampato
+    sorgente: campana_doccia/campana_doccia.scad
+
+  - id: supporto-ciotole
+    titolo: "Supporto per ciotole del gatto"
+    descrizione: >
+      Supporto rialzato con il piano inclinato di 15°: un guscio a pareti sottili con coste
+      verticali e un canale per la zavorra di sabbia, e quattro barrette scorrevoli a scatto
+      (tacche ogni 3 mm) che tengono ciotole da Ø56 a Ø153 sempre alla stessa profondità.
+      Tre pezzi a incastro, senza colla: ~205 g contro i 436 della versione piena precedente.
+    tag: [casa, animali, incastri, regolabile]
+    materiale: PLA
+    ugello: "0.4"
+    stato: stampato
+    copertina: "ciotola supporto/v6/render_v6_ciotola150.png"
+    immagini:
+      - { src: "ciotola supporto/v6/render_v6_ciotola70.png", didascalia: "Con una ciotola piccola: le barrette rientrano" }
+      - { src: "ciotola supporto/v6/render_v6_guide_sotto.png", didascalia: "Sotto il piano: guide e barrette sulle diagonali" }
+    metriche:
+      ingombro_mm: "195 × 195 × 102"  # base + piano montati (STL di v6/)
+      massa_g: "205"                # dai G-code di v6/: base 115 + piano 77 + barrette 13
+      tempo_stampa: "16h 06m"       # dai G-code: base ~8h30 + piano ~6h + barrette 1h36
+    sorgente: "ciotola supporto/supporto_v6_guscio.py"
+
 # Progetti volutamente fuori dal portfolio (con motivo):
 escludi:
   - CALZASCARPE   # solo un STL, nessun sorgente
   - CALIBRATION   # utility di calibrazione stampante, non un progetto
   - GUN           # prototipo in sviluppo (test balistici non fatti): da valutare prima di pubblicarlo
+  - SCOOP         # solo STL, nessun sorgente
+  - GCODE_SPERIMENTALE  # esperimenti di G-code non planare, non un oggetto
+  - CUBI_NATALE   # regalo di Natale 2026: in vetrina dopo Natale

@@ -15,8 +15,7 @@ VOCI=(
   "MORSETTO_MICROFONO|morsetto_completo.scad|morsetto|"
   "TAPPO FLACONE|tappo_flacone.scad|tappo|mode=\"full\""
   "MAPPAMONDO|boccola_mappamondo.scad|boccola|"
-  "dosatore_lavastoviglie|dosatore_lavastoviglie.scad|dosatore|part=\"assembly\""
-  "dosatore_lavastoviglie|dosatore_lavastoviglie.scad|dosatore_sezione|part=\"section\""
+  "campana_doccia|campana_doccia.scad|campana|per_stampa=false"
   "TOOTHPASTE SQUEEZER|LUCHIX/ratchet_squeezer.scad|squeezer|part=\"assembly\""
   "PASSAGATTO|porta_gattaiola.scad|porta|modo=\"intera\""
 )
