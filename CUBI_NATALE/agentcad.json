@@ -183,7 +183,13 @@
       "label": "aste_petg",
       "status": "success",
       "path": "v30_aste_petg/"
+    },
+    {
+      "version": 31,
+      "label": "aste_viti_petg",
+      "status": "success",
+      "path": "v31_aste_viti_petg/"
     }
   ],
-  "current": "aste_petg"
+  "current": "aste_viti_petg"
 }

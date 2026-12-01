@@ -56,6 +56,11 @@ D_COLLARE, H_COLLARE = 6.2, 1.2
 PROF_SEDE = 0.65                 # profondità della sede a croce (2 × 0,65 > 1,2: le facce si toccano)
 GIOCHI_SEDE_PROVA = [0.2, 0.35, 0.5]   # gioco della sede sulla larghezza del collarino: 1 cubo per variante
 
+# Vite senza fine: stampata in piedi, il foro a D verticale esce più stretto (5,3 → ~5,05). Con costolina
+# 0,5 l'asta 4,0 non entra (1/12) → costolina più bassa. Prova: 0,3 / 0,15 (tacche radiali 1–2)
+NERV_VITE = 0.3
+NERV_VITE_PROVA = [0.3, 0.15]
+
 # Asse a doppio piatto
 D_ASSE = 4.85     # tondo dell'asta: gira nei cubi. PETG 29/11: 4,9 fatica nei fori laterali dei cubi, 4,8 gira
 PIATTI_ASSE = 4.0 # piatti: fanno presa nei fori a D (il tondo non tocca: foro 5,45). Mozzi PETG (30/11): 3,9 balla,
@@ -351,7 +356,7 @@ def croce():
             c -= Cylinder(SVASO_D / 2, SVASO_H + 1, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((x, y, z))
     return c
 
-def vite(lung=14.0, gioco=0.5):
+def vite(lung=14.0, gioco=0.5, nerv=None):
     """Vite senza fine: modulo MODULO, 1 principio, diametro primitivo 15 -> ingrana con
     l'ingranaggio da 30 a 30 mm (due fori). Angolo d'elica 5,7°: non si lascia girare
     all'indietro (autobloccante). Verificata al CAD: 0 interferenza col 30 denti su un
@@ -372,7 +377,7 @@ def vite(lung=14.0, gioco=0.5):
     filetto = sweep(sez, path=eli, is_frenet=True)
     corpo = Cylinder(rf, lung, align=(Align.CENTER, Align.CENTER, Align.MIN))
     v = corpo + (filetto & Cylinder(ra + 1, lung, align=(Align.CENTER, Align.CENTER, Align.MIN)))
-    v -= foro_mozzo(lung)
+    v -= foro_mozzo(lung, NERV_VITE if nerv is None else nerv)   # foro verticale: esce più stretto
     return v
 
 def ruota(d=28.0, spess=6.0):
@@ -633,8 +638,16 @@ elif parte == "prova_collare_petg":
     risultato = impacca(elenco, 100)
 elif parte == "piatto_aste_petg":
     # ---- PETG (1/12): aste di produzione 4,85/4,0 (prova del 1/12: tengono nei mozzi PETG, girano nei cubi)
-    # 10 corte + 4 lunghe; le lunghe del piatto_kit_petg (piatti 3,9) ballano nei mozzi
-    risultato = impacca([asse()] * 10 + [asse(L_ASSE_LUNGA)] * 4, 120)
+    # 10 corte + 4 lunghe; le lunghe del piatto_kit_petg (piatti 3,9) ballano nei mozzi.
+    # + 2 viti con la costolina più bassa (l'asta 4,0 non entra nelle viti con costolina 0,5)
+    viti = []
+    for v, n_ in enumerate(NERV_VITE_PROVA):
+        vt = vite(nerv=n_)
+        for t in range(v + 1):
+            vt -= Box(2.4, 1.0, 1, align=(Align.MIN, Align.CENTER, Align.MIN)).translate(
+                (3.1, 0, 14.0 - 0.4)).rotate(Axis.Z, 90 + t * 40)
+        viti.append(vt)
+    risultato = impacca([asse()] * 10 + [asse(L_ASSE_LUNGA)] * 4 + viti, 120)
 elif parte == "prova_collare_pla":
     # ---- PLA bianco (30/11): 3 cubi con sedi a croce (gioco 0,2/0,35/0,5 = tacche 1–3) e fori a goccia
     risultato = Compound(children=[al_piatto(blocco(gioco_sede=g, goccia=True, tacche=v + 1), v * (P + 6), 0)
