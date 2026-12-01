@@ -684,6 +684,9 @@ elif parte == "piatto_aste_petg":
                 (3.1, 0, 14.0 - 0.4)).rotate(Axis.Z, 90 + t * 40)
         viti.append(vt)
     risultato = impacca([asse()] * 10 + [asse(L_ASSE_LUNGA)] * 4 + viti, 120)
+elif parte == "piatto_clip_petg":
+    # ---- PETG (1/12): 30 clip di produzione col collarino (gambo 4,8, cresta 5,4, collarino Ø6,2 × 1,2)
+    risultato = impacca([perno(collare=True)] * 30, 120)
 elif parte == "minerali":
     # ---- n_minerali di tipo_minerale, in fila (un colore per piatto)
     risultato = Compound(children=[al_piatto(minerale(tipo_minerale), k * (P + 6), 0) for k in range(n_minerali)])

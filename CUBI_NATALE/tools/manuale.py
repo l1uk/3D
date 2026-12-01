@@ -375,7 +375,111 @@ def macchinina():
     return pezzi, {}, viste
 
 
-MODELLI = {"argano": argano, "catapulta": catapulta, "gru": gru, "mulino": mulino,
+# =====================================================================
+# ASCENSORE DELLA MINIERA (1/12): vite senza fine + ingranaggio grande = 1:30, autobloccante.
+# Piastra 5x5; davanti due travi da 3 in piedi reggono l'asta lunga della vite (vite nel buco da
+# 15 mm tra le travi, manovella a sinistra); dietro due colonne di 4 cubi e in cima una trave da 3
+# coricata che regge l'asta lunga del 30 (a 30 mm sopra la vite, nello stesso piano) e, oltre il
+# bordo della piastra, la puleggia: lo spago scende fuori dalla piastra, nel "pozzo" (giù dal tavolo).
+# =====================================================================
+def ascensore():
+    S, H = K["SPESS"], K["H_PIATTI"]
+    B, N = A.BIANCO, A.NERO
+    X, Y, Z = Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1)
+    G = 0.35                                        # gioco della sede (da confermare con la prova)
+    cubo = lambda: K["blocco"](gioco_sede=G, goccia=True)
+    trave_v = K["blocco"](1, 1, 3, gioco_sede=G, goccia=True)          # in piedi
+    trave_o = K["blocco"](3, 1, 1, gioco_sede=G, goccia=True)          # coricata lungo X
+    cx = K["perno"](collare=True).translate((0, 0, -H / 2))           # clip lungo X
+    clip_y, clip_z = cx.rotate(Axis.Z, 90), cx.rotate(Axis.Y, 90)
+    pia = K["piastra"](5, 5)
+    bb = pia.bounding_box()
+    pia = pia.translate(-bb.min)                                       # x, y 0..75, z 0..5
+    xa, xb = P, 3 * P                                                  # colonne: x 15..30 e 45..60
+    yv, yd = 2 * P, 3 * P                                              # travi davanti y 30..45, colonne dietro 45..60
+    zv = S + 2.5 * P                                                   # asta della vite: z 42,5
+    zg = zv + 2 * P                                                    # asta del 30: z 72,5 (30 mm sopra)
+    xv = 2.5 * P                                                       # x 37,5: centro della vite e del 30
+    yc = yv + P / 2                                                    # piano della vite e del 30: y 37,5
+
+    def su_x(f, p_loc, p, verso=1):    # mozzo sull'asta lungo X (piatti del foro come l'asta)
+        return A.metti(f, p_loc, p, x_dir=(0, 0, 1), z_dir=(verso, 0, 0))
+
+    def su_y(f, p_loc, p):             # mozzo sull'asta lungo Y
+        return A.metti(f, p_loc, p, x_dir=(1, 0, 0), z_dir=(0, 1, 0))
+
+    asta_v = K["doppio_piatto"](K["L_ASSE_LUNGA"]).rotate(Axis.Y, 90).translate((3, yc, zv))   # x 3..73
+    vite = su_x(K["vite"](), (0, 0, 7), (xv, yc, zv))
+    man = A.metti(K["manovella"](), (0, 0, 0), (14, yc, zv), x_dir=(0, 0, 1), z_dir=(-1, 0, 0))
+    asta_g = A.asse_y(K["L_ASSE_LUNGA"], yc - 3.5, xv, zg)                                     # y 34..104
+    g30 = K["ingranaggio"](30, -K["X_CORR"])[0]
+    # fase del 30 rispetto alla vite: quella con meno interferenza (passo dei denti 12°)
+    asse_g = Axis((xv, yc, zg), (0, 1, 0))
+    g30_0 = su_y(g30, (0, 0, 3), (xv, yc, zg))
+    fasi = []
+    for f in range(0, 12):
+        r = g30_0.rotate(asse_g, f) & vite
+        if isinstance(r, ShapeList):
+            r = Compound(list(r)) if len(r) else None
+        fasi.append((r.volume if r is not None else 0, f))
+    print("interferenza vite/30 per fase:", " ".join(f"{f}°:{v:.1f}" for v, f in fasi))
+    v_min, f_min = min(fasi)
+    print(f"fase del 30: {f_min}°, interferenza con la vite {v_min:.3f} mm3")
+    g30 = g30_0.rotate(asse_g, f_min)
+    pul = su_y(K["rocchetto"](), (0, 0, 0), (xv, 85, zg))                                     # y 85..104
+    # spago dal nocciolo (r 5) a y 96, gancio e secchio appeso fuori dalla piastra (y > 75)
+    xs, ys = xv + 5.5, 96.5
+    zgancio = 52.0
+    gancio = K["gancio"]().rotate(Axis.X, 90).translate((xs, ys + 2.5, zgancio))
+    z0 = zgancio - 29 - 37.4 + 0.6                                  # manico appoggiato in fondo all'uncino
+    secchio = K["secchio"]().rotate(Axis.Z, 90).translate((xs, ys, z0))
+    ROVERE = {"colore": "#b5865a", "ruvidita": 0.6}
+    tavolo = Box(105, 90, 6, align=(Align.CENTER, Align.MAX, Align.MAX)).translate((37.5, 75, 0))   # bordo a y 75: il pozzo
+    pezzi = [("tavolo", tavolo, {"colore": "#d9d4cc", "ruvidita": 0.8}, 1, None, 0),
+             ("piastra", pia, B, 1, None, 0)]
+    for i, x in enumerate((xa, xb)):
+        c = (x + P / 2, yv + P / 2)
+        pezzi += [(f"clip_trave{i}", clip_z.translate((*c, S)), N, 1, Z, 14),
+                  (f"trave{i}", trave_v.translate((x, yv, S)), B, 1, Z, 36)]
+    for i, x in enumerate((xa, xb)):
+        c = (x + P / 2, yd + P / 2)
+        for k in range(4):
+            pezzi += [(f"clip_col{i}_{k}", clip_z.translate((*c, S + k * P)), N, 2, Z, 14),
+                      (f"cubo_col{i}_{k}", cubo().translate((x, yd, S + k * P)), B, 2, Z, 34)]
+        pezzi.append((f"clip_lega{i}", clip_y.translate((x + P / 2, yd, S + 1.5 * P)), N, 2, -Y, 14))
+    for i, x in enumerate((xa, xb)):
+        pezzi.append((f"clip_cima{i}", clip_z.translate((x + P / 2, yd + P / 2, S + 4 * P)), N, 3, Z, 14))
+    pezzi.append(("trave_cima", trave_o.translate((xa, yd, S + 4 * P)), B, 3, Z, 36))
+    pezzi += [("asta_vite", asta_v, N, 4, -X, 50),
+              ("vite", vite, N, 4, Z, 30),
+              ("manovella", man, N, 5, -X, 26),
+              ("asta_30", asta_g, N, 6, Y, 50),
+              ("ingr_grande", g30, N, 6, -Y, 26),
+              ("puleggia", pul, N, 7, Y, 26),
+              ("spago", A.filo((xs, ys, zg), (xs, ys, zgancio + 3.5)), A.SPAGO, 8, None, 0),
+              ("gancio", gancio, N, 8, None, 0),
+              ("secchio", secchio, N, 8, None, 0)]
+    pieni = [("carbone", N), ("ferro", B), ("oro", ROVERE), ("carbone", N)]
+    for k, (t, st) in enumerate(pieni):
+        dx, dy = (k % 2 - 0.5) * 15.5, (k // 2 - 0.5) * 15.5
+        pezzi.append((f"minerale_{k}", K["minerale"](t).translate((xs + dx, ys + dy, z0 + 1.6)), st, 8, None, 0))
+    # la manovella deve fare il giro completo senza toccare niente
+    asse_m = Axis((0, yc, zv), (1, 0, 0))
+    altri = [(n, f) for n, f, *_ in pezzi if n not in ("manovella", "asta_vite", "vite", "tavolo")]
+    ko = []
+    for ang in range(0, 360, 30):
+        m = man.rotate(asse_m, ang)
+        for n, f in altri:
+            r = m & f
+            if r is not None and r.volume > 1e-3:
+                ko.append(f"{ang}°: {n}")
+    print("giro della manovella:", "libero" if not ko else "URTA " + ", ".join(ko))
+    viste = {1: [-40, 28], 2: [-40, 25], 3: [-40, 25], 4: [-40, 20], 5: [-40, 18], 6: [-40, 18],
+             7: [140, 18], 8: [140, 12], "finito": [-40, 16], "finito_retro": [140, 14]}
+    return pezzi, {}, viste
+
+
+MODELLI = {"ascensore": ascensore, "argano": argano, "catapulta": catapulta, "gru": gru, "mulino": mulino,
            "macchinina": macchinina}
 
 # Tutti i pezzi del kit (catalogo "I pezzi" del manuale): nome file icona -> funzione
@@ -423,6 +527,8 @@ def controlla_finito(pezzi):
     for i, (a, fa) in enumerate(solidi):
         for b, fb in solidi[i + 1:]:
             r = fa & fb
+            if isinstance(r, ShapeList):           # intersezione in più pezzi separati
+                r = Compound(list(r)) if len(r) else None
             v = r.volume if r is not None else 0
             # le aste attraversano i mozzi: lì il contatto è voluto solo se il volume è ~0
             if v > 1e-3:

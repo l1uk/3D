@@ -213,7 +213,13 @@
       "label": "minerali_carbone",
       "status": "success",
       "path": "v35_minerali_carbone/"
+    },
+    {
+      "version": 36,
+      "label": "clip_petg",
+      "status": "success",
+      "path": "v36_clip_petg/"
     }
   ],
-  "current": "minerali_carbone"
+  "current": "clip_petg"
 }
