@@ -56,8 +56,8 @@ INVITO = 0.35     # smusso d'imbocco in punta
 # impedisce ai due cubi di ruotare. Ø6,2 entra anche nella svasatura Ø6,4 di listelli e piastre.
 D_COLLARE, H_COLLARE = 6.2, 1.2
 PROF_SEDE = 0.65                 # profondità della sede a croce (2 × 0,65 > 1,2: le facce si toccano)
-GIOCHI_SEDE_PROVA = [0.2, 0.35, 0.5]
-GIOCO_SEDE = 0.2                 # 1/12: coppia 1+2 ok (facce a contatto, cedono appena con forza) → la più stretta   # gioco della sede sulla larghezza del collarino: 1 cubo per variante
+GIOCHI_SEDE_PROVA = [0.2, 0.35, 0.5]   # gioco della sede sulla larghezza del collarino: 1 cubo per variante
+GIOCO_SEDE = 0.2                 # 1/12: coppia 1+2 ok (facce a contatto, cedono appena con forza) → la più stretta
 
 # Vite senza fine: stampata in piedi, il foro a D verticale esce più stretto (5,3 → ~5,05). Con costolina
 # 0,5 l'asta 4,0 non entra (1/12) → costolina più bassa. Prova: 0,3 / 0,15 (tacche radiali 1–2)
@@ -147,10 +147,7 @@ def blocco(nx=1, ny=1, nz=1, gioco_sede=None, goccia=False, tacche=0):
             for k in range(nz):
                 b -= pr_x.translate((0, (j + .5) * P, (k + .5) * P))
     if gioco_sede is not None:   # sedi a croce del collarino su tutte le facce esterne
-        w, t = D_COLLARE + gioco_sede, H_PIATTI + gioco_sede
-        sede = (Box(w, t, PROF_SEDE + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
-                + Box(t, w, PROF_SEDE + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
-                ).translate((0, 0, -PROF_SEDE))                     # da z=-PROF_SEDE a z=+1
+        sede = sede_croce(gioco_sede)                               # da z=-PROF_SEDE a z=+1
         giu = sede.rotate(Axis.X, 180)
         for i in range(nx):
             for j in range(ny):
@@ -174,22 +171,34 @@ def blocco(nx=1, ny=1, nz=1, gioco_sede=None, goccia=False, tacche=0):
 # Piastra / listello nx × ny celle: piena, spessa SPESS, fori svasati sulle
 # due facce (reversibile). Si stampa piatta.
 # =====================================================================
-def piastra(nx=NX, ny=NY):
+def sede_croce(g=None):
+    """Sede a croce del collarino (due fessure incrociate), da z=-PROF_SEDE a z=+1: si sottrae su una faccia."""
+    g = GIOCO_SEDE if g is None else g
+    w, t = D_COLLARE + g, H_PIATTI + g
+    return (Box(w, t, PROF_SEDE + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            + Box(t, w, PROF_SEDE + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))).translate((0, 0, -PROF_SEDE))
+
+def piastra(nx=NX, ny=NY, sede=None):
+    """sede = gioco della sede a croce (oltre alla svasatura tonda, sulle due facce); None = come prima.
+    Tutti i fori e le sedi si tolgono con UNA sottrazione (50 sottrazioni una per una: troppo lento)."""
     Lx, Ly = nx * P, ny * P
     p = Box(Lx, Ly, SPESS, align=(Align.MIN, Align.MIN, Align.MIN))
     p = chamfer(p.edges(), SMUSSO)
+    utensili = []
+    foro = Cylinder(D_FORO / 2, SPESS + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    svaso = Cylinder(SVASO_D / 2, SVASO_H + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    sc = sede_croce(sede) if sede is not None else None
     for i in range(nx):
         for j in range(ny):
             c = ((i + .5) * P, (j + .5) * P)
-            p -= Cylinder(D_FORO / 2, SPESS + 2, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate(
-                (*c, -1))
-            for z in (-1, SPESS - SVASO_H):                       # svasature sulle due facce
-                p -= Cylinder(SVASO_D / 2, SVASO_H + 1, align=(Align.CENTER, Align.CENTER, Align.MIN)
-                              ).translate((*c, z if z > 0 else -1 + 0))
-    return p
+            utensili += [foro.translate((*c, -1)), svaso.translate((*c, SPESS - SVASO_H)),   # svasature
+                         svaso.translate((*c, -1))]                                         # sulle due facce
+            if sc is not None:
+                utensili += [sc.translate((*c, SPESS)), sc.rotate(Axis.X, 180).translate((*c, 0))]
+    return p - Compound(children=utensili)
 
-def listello(n=N_FORI):
-    return piastra(n, 1)
+def listello(n=N_FORI, sede=None):
+    return piastra(n, 1, sede)
 
 # =====================================================================
 # Perno a scatto: asse lungo X, centro in X = 0, sdraiato sul piatto
@@ -209,8 +218,10 @@ def perno(d_dente=D_DENTE, puntini=0, d_gambo=None, collare=False):
             (x0, rg), (x1, rd), (x2, rd), (L2, rp), (L2, 0)]
     sez = Face(Wire.make_polygon([Vector(x, y, 0) for x, y in prof], close=True))
     p = revolve(sez, axis=Axis.X)
-    if collare:     # battuta a metà: non affonda; coi piatti diventa una chiavetta per le sedi a croce
-        p += Cylinder(D_COLLARE / 2, H_COLLARE).rotate(Axis.Y, 90)
+    if collare:     # battuta a metà: non affonda; RETTANGOLARE (spigoli vivi), tagliato dai piatti a 6,2 × 3,8:
+        # gli spigoli (a 3,6 dal centro) non passano nei bracci larghi 4 della croce → i pezzi non ruotano.
+        # (1/12: il collarino TONDO girava liscio nella croce: sporgeva solo 0,2 negli angoli)
+        p += Box(H_COLLARE, D_COLLARE, 10)
     p = p & Box(2 * L2 + 2, 10, H_PIATTI)            # piatti sopra e sotto
     for seg in (1, -1):                               # fessure dalle due punte
         p -= Box(L2, FESSURA, 10, align=(Align.MIN if seg > 0 else Align.MAX,
@@ -714,7 +725,15 @@ elif parte == "piatto_struttura_2":
     # ---- PLA bianco (notte del 3/12): struttura definitiva con sedi a croce (0,2) e fori a goccia.
     # 16 cubi + 4 travi da 3 (coricate) + 1 piastra 5×5. Senza brim.
     c, t = blocco(gioco_sede=GIOCO_SEDE, goccia=True), blocco(3, 1, 1, gioco_sede=GIOCO_SEDE, goccia=True)
-    risultato = impacca([piastra(5, 5)] + [t] * 4 + [c] * 16, LATO_PIATTO)
+    risultato = impacca([piastra(5, 5, GIOCO_SEDE)] + [t] * 4 + [c] * 16, LATO_PIATTO)
+elif parte == "prova_collare_2_petg":
+    # ---- PETG (1/12): 6 clip col collarino RETTANGOLARE, da provare nei 3 cubi di prova già stampati
+    risultato = impacca([perno(collare=True)] * 6, 60)
+elif parte == "piatto_listelli_2":
+    # ---- PLA bianco: listelli e piastre 5×2 con la sede a croce (il collarino rettangolare non entra
+    # nella sola svasatura tonda). 4 listelli da 7, 4 da 5, 2 piastre 5×2
+    risultato = impacca([listello(7, GIOCO_SEDE)] * 4 + [listello(5, GIOCO_SEDE)] * 4
+                        + [piastra(5, 2, GIOCO_SEDE)] * 2, LATO_PIATTO)
 elif parte == "minerali":
     # ---- n_minerali di tipo_minerale, in fila (un colore per piatto)
     risultato = Compound(children=[al_piatto(minerale(tipo_minerale), k * (P + 6), 0) for k in range(n_minerali)])

@@ -34,8 +34,10 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 | [x] | `CUBI_NATALE/gcode/piatto_aste_petg_PETG.gcode` (**PETG nero**) | ~1 h 50 | ~16 g | 1/12: aste 4,85/4,0 (10 da 40 + 4 da 70) ok ovunque; vite con costolina **0,3** ok |
 | [ ] | `CUBI_NATALE/gcode/secchio_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~1 h | ~10 g | Secchio col manico basso (sbarra 3 × 3): prova col gancio |
 | [ ] | `CUBI_NATALE/gcode/tamburo_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~0 h 50 | ~8 g | Tamburo Ø40 dell'ascensore |
-| [ ] | `CUBI_NATALE/gcode/piatto_struttura_2_PLA.gcode` (coda, priorità 3, **PLA bianco**, notte del 3/12) | ~10 h | ~79 g | Struttura definitiva: 16 cubi + 4 travi + piastra 5×5, sedi a croce **0,2**, fori a goccia |
-| [ ] | `CUBI_NATALE/gcode/piatto_clip_petg_PETG.gcode` (coda, priorità 4, **PETG nero**) | ~1 h | ~5 g | 30 clip di produzione col collarino |
+| [ ] | `CUBI_NATALE/gcode/prova_collare_2_petg_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~0 h 13 | ~1 g | 6 clip col collarino **rettangolare**: provarle nei 3 cubi di prova (non devono più ruotare) |
+| [ ] | `CUBI_NATALE/gcode/piatto_struttura_2_PLA.gcode` (coda, priorità 3, **PLA bianco**, notte del 3/12) | ~10 h 25 | ~79 g | Struttura definitiva: 16 cubi + 4 travi + piastra 5×5, sedi a croce **0,2**, fori a goccia. Dopo la prova delle clip |
+| [ ] | `CUBI_NATALE/gcode/piatto_listelli_2_PLA.gcode` (coda, priorità 3, **PLA bianco**) | ~6 h 10 | ~55 g | 4 listelli da 7, 4 da 5, 2 piastre 5×2 con la sede a croce (i vecchi non prendono il collarino rettangolare) |
+| [ ] | `CUBI_NATALE/gcode/piatto_clip_petg_PETG.gcode` (coda, priorità 3, **PETG nero**) | ~1 h | ~5 g | 30 clip di produzione col collarino rettangolare. Dopo la prova |
 | [ ] | `CUBI_NATALE/gcode/minerali_oro_PLA.gcode` (coda, priorità 4, **PLA rovere**) | ~0 h 45 | ~7 g | 3 minerali oro |
 | [ ] | `CUBI_NATALE/gcode/minerali_carbone_PLA.gcode` (coda, priorità 3, **PLA nero**) | ~0 h 50 | ~7 g | 3 minerali carbone |
 

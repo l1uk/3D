@@ -119,6 +119,12 @@ Dal 28/11 **tutti i prototipi in PLA bianco**; PETG solo se serve davvero o alla
 - Coppia 1+2 (sedi 0,2 + 0,35): la clip col collarino entra, facce a contatto, ruotano appena e solo con forza →
   sede più stretta, 0,2. Piatto `gcode/piatto_struttura_2_PLA.gcode` (16 cubi + 4 travi + piastra 5×5).
 - Da confermare: asta nei fori laterali a goccia; prova del braccio a sbalzo col secchio pieno.
+- **Ma col test a mano i cubi girano lisci come prima**: il collarino TONDO (disco Ø6,2 tagliato dai piatti) sporge
+  dalla croce solo 0,2 mm negli angoli interni, che in stampa vengono arrotondati → non blocca niente.
+  → **collarino RETTANGOLARE** 6,2 × 3,8 a spigoli vivi (spigoli a 3,6 dal centro, bracci della croce larghi 4):
+  al CAD tocca la sede da 2–3° in su. Non entra più nella sola svasatura tonda → sede a croce anche su listelli e
+  piastre (`piastra(..., sede=)`): `gcode/piatto_listelli_2_PLA.gcode`. Prova: `gcode/prova_collare_2_petg_PETG.gcode`
+  (6 clip, nei 3 cubi di prova già stampati).
 
 ## Manuale (LaTeX, `manuale/`)
 - `latexmk -lualatex manuale.tex` in `manuale/`; immagini da `tools/manuale.py <modello> --render`

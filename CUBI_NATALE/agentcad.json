@@ -237,7 +237,49 @@
       "label": "struttura_2",
       "status": "success",
       "path": "v39_struttura_2/"
+    },
+    {
+      "version": 40,
+      "label": "collare_rett_petg",
+      "status": "success",
+      "path": "v40_collare_rett_petg/"
+    },
+    {
+      "version": 41,
+      "label": "clip_rett_petg",
+      "status": "success",
+      "path": "v41_clip_rett_petg/"
+    },
+    {
+      "version": 42,
+      "label": "struttura_2_croce",
+      "status": "success",
+      "path": "v42_struttura_2_croce/"
+    },
+    {
+      "version": 43,
+      "label": "listelli_2",
+      "status": "success",
+      "path": "v43_listelli_2/"
+    },
+    {
+      "version": 44,
+      "label": "debug_struttura",
+      "status": "success",
+      "path": "v44_debug_struttura/"
+    },
+    {
+      "version": 45,
+      "label": "debug_struttura",
+      "status": "success",
+      "path": "v45_debug_struttura/"
+    },
+    {
+      "version": 46,
+      "label": "struttura_2_croce",
+      "status": "success",
+      "path": "v46_struttura_2_croce/"
     }
   ],
-  "current": "struttura_2"
+  "current": "struttura_2_croce"
 }

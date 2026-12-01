@@ -392,7 +392,7 @@ def ascensore():
     trave_o = K["blocco"](3, 1, 1, gioco_sede=G, goccia=True)          # coricata lungo X
     cx = K["perno"](collare=True).translate((0, 0, -H / 2))           # clip lungo X
     clip_y, clip_z = cx.rotate(Axis.Z, 90), cx.rotate(Axis.Y, 90)
-    pia = K["piastra"](5, 5)
+    pia = K["piastra"](5, 5, G)
     bb = pia.bounding_box()
     pia = pia.translate(-bb.min)                                       # x, y 0..75, z 0..5
     xa, xb = P, 3 * P                                                  # colonne: x 15..30 e 45..60
