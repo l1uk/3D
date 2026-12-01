@@ -189,7 +189,31 @@
       "label": "aste_viti_petg",
       "status": "success",
       "path": "v31_aste_viti_petg/"
+    },
+    {
+      "version": 32,
+      "label": "collare_pla_ferro",
+      "status": "success",
+      "path": "v32_collare_pla_ferro/"
+    },
+    {
+      "version": 33,
+      "label": "secchio",
+      "status": "success",
+      "path": "v33_secchio/"
+    },
+    {
+      "version": 34,
+      "label": "minerali_oro",
+      "status": "success",
+      "path": "v34_minerali_oro/"
+    },
+    {
+      "version": 35,
+      "label": "minerali_carbone",
+      "status": "success",
+      "path": "v35_minerali_carbone/"
     }
   ],
-  "current": "aste_viti_petg"
+  "current": "minerali_carbone"
 }

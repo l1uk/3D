@@ -1,6 +1,6 @@
 # Stampe da fare: priorità
 
-Aggiornato al 2026-11-29 (kit: piatti meccanismi e piastra 5×5 stampati; montata la bobina **PETG nero** da 1 kg, in stampa `campana_doccia_PETG.gcode`; PLA bianco nel magazzino del plugin a ~434 g). Stampante: Ender 3 V2, ugello **0,4** montato salvo dove indicato.
+Aggiornato al 2026-12-01: **scadenza di tutto domenica 13/12** (piano a giorni più sotto). Bobine: PETG nero montato (~870 g), PLA bianco ~430 g, PLA nero e rovere disponibili. Stampante: Ender 3 V2, ugello **0,4** montato salvo dove indicato.
 Tempi e grammi ricalcolati dai G-code (l'intestazione `;TIME:` di CuraEngine da riga di comando è
 un segnaposto: per tutti dice 111 min). Il tempo reale dei pezzi grandi di solito è un po' più lungo.
 PLA alla bobina nuova: 205 °C. Tutti i G-code della lista sono affettati a 205 (bomboniere riaffettate il 27/11).
@@ -30,7 +30,11 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 | [x] | `CUBI_NATALE/gcode/piatto_petg_2_PETG.gcode` (**PETG nero**, prova clip giro 2) | 1 h 51 | 14 g PETG | 29/11: clip **II** (gambo 4,8, cresta 5,4) giusta ma affonda ancora nei cubi → collarino da disegnare; aste 4,9/3,9 tengono nei D ma faticano nei cubi → 4,85/3,9; viti migliori ma non perfette (in sospeso) |
 | [x] | `CUBI_NATALE/gcode/piatto_kit_petg_PETG.gcode` (**PETG nero**, notte 29–30/11) | ~7 h | ~59 g PETG | 30/11: ingranaggi fluidi, vite ok; ma i fori a D in PETG **ballano** sulle aste 4,85/3,9 (ingranaggi, ruote, croce) → calibro; aste nei cubi: alcuni fori stretti, altri ok → fori a goccia; cubi che ruotano → collarino |
 | [ ] | `CUBI_NATALE/gcode/prova_collare_petg_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~0 h 45 | ~6 g PETG | 8 clip col collarino + 6 aste 4,85/4,0 (piatti più larghi: tengono nei mozzi PETG) |
-| [ ] | `CUBI_NATALE/gcode/prova_collare_pla_PLA.gcode` (coda, priorità 4, **PLA bianco**) | ~1 h | ~7 g | 3 cubi con sedi a croce (gioco 0,2/0,35/0,5 = tacche 1–3 sullo spigolo di sopra) e fori laterali a goccia |
+| [ ] | `CUBI_NATALE/gcode/prova_collare_pla_PLA.gcode` (coda, priorità 5, **PLA bianco**) | ~1 h 50 | ~13 g | 3 cubi con sedi a croce (gioco 0,2/0,35/0,5 = tacche 1–3 sullo spigolo di sopra) e fori laterali a goccia + 3 minerali **ferro** |
+| [ ] | `CUBI_NATALE/gcode/piatto_aste_petg_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~1 h 50 | ~16 g | Aste di produzione 4,85/4,0: 10 da 40 + 4 da 70; 2 viti con costolina 0,3 / 0,15 (1/2 tacche) |
+| [ ] | `CUBI_NATALE/gcode/secchio_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~1 h | ~10 g | Secchio della miniera (prova del manico col gancio) |
+| [ ] | `CUBI_NATALE/gcode/minerali_oro_PLA.gcode` (coda, priorità 4, **PLA rovere**) | ~0 h 45 | ~7 g | 3 minerali oro |
+| [ ] | `CUBI_NATALE/gcode/minerali_carbone_PLA.gcode` (coda, priorità 3, **PLA nero**) | ~0 h 50 | ~7 g | 3 minerali carbone |
 
 ## Dosatore detersivo
 | Fatto | Stampa | Tempo | Filamento | Note |
@@ -77,12 +81,20 @@ Totale: nero ~133 g (fianchi 125 + Manneken 8), rovere ~200 g. Circa 44 h con l'
 PULSANTE non va stampato qui (lo stampa qualcun altro). **Non mandare alla Ender**
 `PULSANTE/gcode/*_P1S_ABS.gcode`: sono solo stime per una Bambu P1S.
 
-## Conto delle ore fino a Natale (29 notti dal 26/11)
-- Prove bomboniera: finite (29/11).
-- Bomboniere: 8 panchine ~51 h (44 h ugello 0,4 + 6 h 50 ugello 0,2).
-- Kit: ~40 h.
-- Totale ~87 h più i Manneken: circa una stampa lunga a notte (bomboniere) e una o due corte di giorno (kit)
-  per 3 settimane. Fattibile, con poco margine per gli errori: per questo la tappa B viene dopo il kit.
+## Piano fino a domenica 13/12 (scadenza di TUTTO: kit + 8 bomboniere)
+~70 h di stampa in 12 giorni: la stampante non resta mai ferma. Notti = bomboniere lunghe, giorni = kit.
+| Giorno | Giorno | Notte |
+|---|---|---|
+| Mar 1 | aste PETG → secchio PETG → **cambio bianco**: prova cubi + ferro → **cambio rovere**: schienale ×1 (prova incastro) + minerali oro | sedute ×8 rovere |
+| Mer 2 | **cambio nero**: minerali carbone | fianchi dx ×4 nero |
+| Gio 3 | clip PETG di produzione (+ secchio di serie) | struttura bianca del kit (cubi, travi, piastra) |
+| Ven 4 | fianchi sx ×4 nero | schienali ×6 rovere |
+| Sab 5 | minerali di serie / ristampe kit | fianchi dx ×4 nero (2ª) |
+| Dom 6 | schienale ×1 rovere (2ª) | fianchi sx ×4 nero (2ª) |
+| Lun 7 | ristampe | Manneken **ugello 0,2** |
+| Mar 8 – Gio 10 | margine | margine |
+| Ven 11 | PDF finale del manuale | |
+| Sab 12 | scatola, conta dei pezzi | |
 
 ## Fatto
 - [x] Calibro delle costoline (29/11): **0,5** (tiene l'asta nuova, la vecchia entra a mano) → applicato a tutti i fori a D.

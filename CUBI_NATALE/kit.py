@@ -30,6 +30,8 @@ from math import pi, cos, sin, tan, acos, sqrt
 
 # ---- Parametri ----
 parte = "piatto_test"
+tipo_minerale = "ferro"   # per parte="minerali": carbone (PLA nero), ferro (PLA bianco), oro (PLA rovere)
+n_minerali = 3
 
 P = 15.0          # passo della griglia = lato del cubo (mm)
 SPESS = 5.0       # spessore unico: parete dei cubi, listelli, piastre (mm)
@@ -406,6 +408,40 @@ def gancio():
     uncino -= Box(12, 12, sp, align=(Align.MAX, Align.MIN, Align.MIN)).translate((-2.5, -24, 0))
     return occhio + gambo + uncino
 
+# =====================================================================
+# La miniera (1/12): carichi da muovere. Minerali = cubi PIENI da 15 con un motivo a quadretti
+# inciso su 5 facce (si riconoscono anche al tatto); secchio col manico ad arco per il gancio.
+# =====================================================================
+MOTIVI_MINERALE = {
+    "carbone": [(0, 0), (1, 3), (3, 1), (3, 4), (4, 2)],          # macchie sparse
+    "ferro":   [(0, 1), (1, 1), (2, 3), (3, 3), (4, 0), (1, 4)],   # coppie
+    "oro":     [(1, 1), (2, 2), (3, 3), (3, 1), (1, 3)],           # a X
+}
+
+def minerale(tipo="ferro"):
+    """Cubo pieno da 15 (z da 0 a 15), spigoli smussati 0,8, quadretti da 2 incisi 0,6 su sopra e
+    4 fianchi (il fondo resta liscio: va sul piatto)."""
+    b = chamfer(Box(P, P, P).edges(), 0.8)
+    passo, lato, prof = 2.6, 2.0, 0.6
+    stampo = Compound(children=[Box(lato, lato, 2 * prof).translate(((c - 2) * passo, (r - 2) * passo, P / 2))
+                                for c, r in MOTIVI_MINERALE[tipo]])
+    for ax, ang in ((Axis.X, 0), (Axis.X, 90), (Axis.X, -90), (Axis.Y, 90), (Axis.Y, -90)):
+        b -= stampo.rotate(ax, ang)
+    return b.translate((0, 0, P / 2))
+
+L_SECCHIO, H_SECCHIO, PARETE_SECCHIO = 38.0, 22.0, 1.6   # dentro 34,8: 4 minerali (2 × 2)
+
+def secchio():
+    """Secchio PETG col manico ad arco (Ø esterno 38, spesso 2,6 × 3: entra nell'uncino Ø10 del gancio).
+    Si stampa in piedi: il manico è un arco verticale, sbalzo solo in cima."""
+    L, H, s = L_SECCHIO, H_SECCHIO, PARETE_SECCHIO
+    v = chamfer(Box(L, L, H, align=(Align.CENTER, Align.CENTER, Align.MIN)).edges().group_by(Axis.Z)[0], 1)
+    v -= Box(L - 2 * s, L - 2 * s, H, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((0, 0, s))
+    ro, ri = L / 2, L / 2 - 2.6
+    arco = (Cylinder(ro, 3) - Cylinder(ri, 3)).rotate(Axis.X, 90) & Box(
+        2 * ro, 3, ro, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return v + arco.translate((0, 0, H - 1))
+
 def cucchiaio():
     """Cucchiaio della catapulta: linguetta con 2 fori (si fissa di fianco al
     braccio con 2 perni) + coppa per una biglia da 16 mm in punta.
@@ -648,10 +684,17 @@ elif parte == "piatto_aste_petg":
                 (3.1, 0, 14.0 - 0.4)).rotate(Axis.Z, 90 + t * 40)
         viti.append(vt)
     risultato = impacca([asse()] * 10 + [asse(L_ASSE_LUNGA)] * 4 + viti, 120)
+elif parte == "minerali":
+    # ---- n_minerali di tipo_minerale, in fila (un colore per piatto)
+    risultato = Compound(children=[al_piatto(minerale(tipo_minerale), k * (P + 6), 0) for k in range(n_minerali)])
+elif parte == "secchio":
+    risultato = secchio()
 elif parte == "prova_collare_pla":
     # ---- PLA bianco (30/11): 3 cubi con sedi a croce (gioco 0,2/0,35/0,5 = tacche 1–3) e fori a goccia
+    # + 3 minerali di ferro (1/12: stessa bobina, nessun cambio)
     risultato = Compound(children=[al_piatto(blocco(gioco_sede=g, goccia=True, tacche=v + 1), v * (P + 6), 0)
-                                   for v, g in enumerate(GIOCHI_SEDE_PROVA)])
+                                   for v, g in enumerate(GIOCHI_SEDE_PROVA)]
+                         + [al_piatto(minerale("ferro"), k * (P + 6), P + 8) for k in range(3)])
 elif parte == "calibro_fori":
     risultato = calibro_fori()
 elif parte == "vite":
