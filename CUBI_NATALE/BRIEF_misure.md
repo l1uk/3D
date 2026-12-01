@@ -104,6 +104,13 @@ Dal 28/11 **tutti i prototipi in PLA bianco**; PETG solo se serve davvero o alla
 - Prova: `gcode/prova_collare_petg_PETG.gcode` (8 clip + 6 aste 4,85/4,0) e `gcode/prova_collare_pla_PLA.gcode`
   (3 cubi, sede con gioco 0,2/0,35/0,5 = tacche 1–3).
 
+## Prova del 1/12 (`gcode/prova_collare_petg_PETG.gcode`): aste 4,85/4,0 → **adottate**
+- Negli ingranaggi PETG: entrano, appena morbide, ma girando non si muovono. Nei cubi vecchi e negli ingranaggi
+  PLA: molto meglio delle precedenti. Le aste del `piatto_kit_petg` (piatti 3,9, anche le 4 lunghe) vanno
+  sostituite → `gcode/piatto_aste_petg_PETG.gcode` (10 da 40 + 4 da 70).
+- Clip col collarino (PETG): il collarino si ferma sulla faccia del cubo (non affonda più), lo scatto tiene.
+  Da provare coi cubi con la sede a croce (`gcode/prova_collare_pla_PLA.gcode`): facce a contatto e rotazione.
+
 ## Manuale (LaTeX, `manuale/`)
 - `latexmk -lualatex manuale.tex` in `manuale/`; immagini da `tools/manuale.py <modello> --render`
   (pezzi veri, passi "esplosi" con frecce, sfondo trasparente, icone dei pezzi).

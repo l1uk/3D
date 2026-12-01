@@ -177,7 +177,13 @@
       "label": "collare_petg_aste",
       "status": "success",
       "path": "v29_collare_petg_aste/"
+    },
+    {
+      "version": 30,
+      "label": "aste_petg",
+      "status": "success",
+      "path": "v30_aste_petg/"
     }
   ],
-  "current": "collare_petg_aste"
+  "current": "aste_petg"
 }

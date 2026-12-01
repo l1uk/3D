@@ -631,6 +631,10 @@ elif parte == "prova_collare_petg":
     # tengono già bene nei mozzi PETG → si allargano i piatti dell'asta, non si stringono i fori
     elenco = [perno(collare=True)] * 8 + [asse()] * 6
     risultato = impacca(elenco, 100)
+elif parte == "piatto_aste_petg":
+    # ---- PETG (1/12): aste di produzione 4,85/4,0 (prova del 1/12: tengono nei mozzi PETG, girano nei cubi)
+    # 10 corte + 4 lunghe; le lunghe del piatto_kit_petg (piatti 3,9) ballano nei mozzi
+    risultato = impacca([asse()] * 10 + [asse(L_ASSE_LUNGA)] * 4, 120)
 elif parte == "prova_collare_pla":
     # ---- PLA bianco (30/11): 3 cubi con sedi a croce (gioco 0,2/0,35/0,5 = tacche 1–3) e fori a goccia
     risultato = Compound(children=[al_piatto(blocco(gioco_sede=g, goccia=True, tacche=v + 1), v * (P + 6), 0)
