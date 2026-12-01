@@ -31,8 +31,10 @@ Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 | [x] | `CUBI_NATALE/gcode/piatto_kit_petg_PETG.gcode` (**PETG nero**, notte 29–30/11) | ~7 h | ~59 g PETG | 30/11: ingranaggi fluidi, vite ok; ma i fori a D in PETG **ballano** sulle aste 4,85/3,9 (ingranaggi, ruote, croce) → calibro; aste nei cubi: alcuni fori stretti, altri ok → fori a goccia; cubi che ruotano → collarino |
 | [ ] | `CUBI_NATALE/gcode/prova_collare_petg_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~0 h 45 | ~6 g PETG | 8 clip col collarino + 6 aste 4,85/4,0 (piatti più larghi: tengono nei mozzi PETG) |
 | [ ] | `CUBI_NATALE/gcode/prova_collare_pla_PLA.gcode` (coda, priorità 5, **PLA bianco**) | ~1 h 50 | ~13 g | 3 cubi con sedi a croce (gioco 0,2/0,35/0,5 = tacche 1–3 sullo spigolo di sopra) e fori laterali a goccia + 3 minerali **ferro** |
-| [ ] | `CUBI_NATALE/gcode/piatto_aste_petg_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~1 h 50 | ~16 g | Aste di produzione 4,85/4,0: 10 da 40 + 4 da 70; 2 viti con costolina 0,3 / 0,15 (1/2 tacche) |
-| [ ] | `CUBI_NATALE/gcode/secchio_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~1 h | ~10 g | Secchio della miniera (prova del manico col gancio) |
+| [x] | `CUBI_NATALE/gcode/piatto_aste_petg_PETG.gcode` (**PETG nero**) | ~1 h 50 | ~16 g | 1/12: aste 4,85/4,0 (10 da 40 + 4 da 70) ok ovunque; vite con costolina **0,3** ok |
+| [ ] | `CUBI_NATALE/gcode/secchio_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~1 h | ~10 g | Secchio col manico basso (sbarra 3 × 3): prova col gancio |
+| [ ] | `CUBI_NATALE/gcode/tamburo_PETG.gcode` (coda, priorità 5, **PETG nero**) | ~0 h 50 | ~8 g | Tamburo Ø40 dell'ascensore |
+| [ ] | `CUBI_NATALE/gcode/piatto_clip_petg_PETG.gcode` (coda, priorità 4, **PETG nero**) | ~1 h | ~5 g | 30 clip di produzione col collarino |
 | [ ] | `CUBI_NATALE/gcode/minerali_oro_PLA.gcode` (coda, priorità 4, **PLA rovere**) | ~0 h 45 | ~7 g | 3 minerali oro |
 | [ ] | `CUBI_NATALE/gcode/minerali_carbone_PLA.gcode` (coda, priorità 3, **PLA nero**) | ~0 h 50 | ~7 g | 3 minerali carbone |
 

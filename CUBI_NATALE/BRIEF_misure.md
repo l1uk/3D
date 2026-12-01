@@ -111,6 +111,10 @@ Dal 28/11 **tutti i prototipi in PLA bianco**; PETG solo se serve davvero o alla
 - Clip col collarino (PETG): il collarino si ferma sulla faccia del cubo (non affonda più), lo scatto tiene.
   Da provare coi cubi con la sede a croce (`gcode/prova_collare_pla_PLA.gcode`): facce a contatto e rotazione.
 
+## Piatto aste di produzione (1/12, `gcode/piatto_aste_petg_PETG.gcode`) → misure dei pezzi neri CHIUSE
+- Vite con costolina **0,3** (1 tacca): l'asta 4,0 entra e tiene → `NERV_VITE = 0.3` (default).
+- Aste lunghe 70 (4,85/4,0): tengono negli ingranaggi, girano nei cubi. Puleggia e manovella: ok con le aste nuove.
+
 ## Manuale (LaTeX, `manuale/`)
 - `latexmk -lualatex manuale.tex` in `manuale/`; immagini da `tools/manuale.py <modello> --render`
   (pezzi veri, passi "esplosi" con frecce, sfondo trasparente, icone dei pezzi).
