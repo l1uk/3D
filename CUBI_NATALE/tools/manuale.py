@@ -386,7 +386,7 @@ def ascensore():
     S, H = K["SPESS"], K["H_PIATTI"]
     B, N = A.BIANCO, A.NERO
     X, Y, Z = Vector(1, 0, 0), Vector(0, 1, 0), Vector(0, 0, 1)
-    G = 0.35                                        # gioco della sede (da confermare con la prova)
+    G = K["GIOCO_SEDE"]
     cubo = lambda: K["blocco"](gioco_sede=G, goccia=True)
     trave_v = K["blocco"](1, 1, 3, gioco_sede=G, goccia=True)          # in piedi
     trave_o = K["blocco"](3, 1, 1, gioco_sede=G, goccia=True)          # coricata lungo X

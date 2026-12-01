@@ -56,7 +56,8 @@ INVITO = 0.35     # smusso d'imbocco in punta
 # impedisce ai due cubi di ruotare. Ø6,2 entra anche nella svasatura Ø6,4 di listelli e piastre.
 D_COLLARE, H_COLLARE = 6.2, 1.2
 PROF_SEDE = 0.65                 # profondità della sede a croce (2 × 0,65 > 1,2: le facce si toccano)
-GIOCHI_SEDE_PROVA = [0.2, 0.35, 0.5]   # gioco della sede sulla larghezza del collarino: 1 cubo per variante
+GIOCHI_SEDE_PROVA = [0.2, 0.35, 0.5]
+GIOCO_SEDE = 0.2                 # 1/12: coppia 1+2 ok (facce a contatto, cedono appena con forza) → la più stretta   # gioco della sede sulla larghezza del collarino: 1 cubo per variante
 
 # Vite senza fine: stampata in piedi, il foro a D verticale esce più stretto (5,3 → ~5,05). Con costolina
 # 0,5 l'asta 4,0 non entra (1/12) → costolina più bassa. Prova: 0,3 / 0,15 (tacche radiali 1–2)
@@ -709,6 +710,11 @@ elif parte == "piatto_aste_petg":
 elif parte == "piatto_clip_petg":
     # ---- PETG (1/12): 30 clip di produzione col collarino (gambo 4,8, cresta 5,4, collarino Ø6,2 × 1,2)
     risultato = impacca([perno(collare=True)] * 30, 120)
+elif parte == "piatto_struttura_2":
+    # ---- PLA bianco (notte del 3/12): struttura definitiva con sedi a croce (0,2) e fori a goccia.
+    # 16 cubi + 4 travi da 3 (coricate) + 1 piastra 5×5. Senza brim.
+    c, t = blocco(gioco_sede=GIOCO_SEDE, goccia=True), blocco(3, 1, 1, gioco_sede=GIOCO_SEDE, goccia=True)
+    risultato = impacca([piastra(5, 5)] + [t] * 4 + [c] * 16, LATO_PIATTO)
 elif parte == "minerali":
     # ---- n_minerali di tipo_minerale, in fila (un colore per piatto)
     risultato = Compound(children=[al_piatto(minerale(tipo_minerale), k * (P + 6), 0) for k in range(n_minerali)])

@@ -231,7 +231,13 @@
       "label": "tamburo",
       "status": "success",
       "path": "v38_tamburo/"
+    },
+    {
+      "version": 39,
+      "label": "struttura_2",
+      "status": "success",
+      "path": "v39_struttura_2/"
     }
   ],
-  "current": "tamburo"
+  "current": "struttura_2"
 }
