@@ -219,7 +219,19 @@
       "label": "clip_petg",
       "status": "success",
       "path": "v36_clip_petg/"
+    },
+    {
+      "version": 37,
+      "label": "secchio",
+      "status": "success",
+      "path": "v37_secchio/"
+    },
+    {
+      "version": 38,
+      "label": "tamburo",
+      "status": "success",
+      "path": "v38_tamburo/"
     }
   ],
-  "current": "clip_petg"
+  "current": "tamburo"
 }

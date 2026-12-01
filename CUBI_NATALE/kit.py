@@ -430,6 +430,7 @@ def minerale(tipo="ferro"):
     return b.translate((0, 0, P / 2))
 
 L_SECCHIO, H_SECCHIO, PARETE_SECCHIO = 38.0, 22.0, 1.6   # dentro 34,8: 4 minerali (2 × 2)
+ALTEZZA_MANICO = 8.0     # cima della sbarra del manico sopra il bordo (dentro l'uncino: sbarra 3 × 3)
 
 def secchio():
     """Secchio PETG col manico ad arco (Ø esterno 38, spesso 2,6 × 3: entra nell'uncino Ø10 del gancio).
@@ -437,10 +438,31 @@ def secchio():
     L, H, s = L_SECCHIO, H_SECCHIO, PARETE_SECCHIO
     v = chamfer(Box(L, L, H, align=(Align.CENTER, Align.CENTER, Align.MIN)).edges().group_by(Axis.Z)[0], 1)
     v -= Box(L - 2 * s, L - 2 * s, H, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((0, 0, s))
-    ro, ri = L / 2, L / 2 - 2.6
-    arco = (Cylinder(ro, 3) - Cylinder(ri, 3)).rotate(Axis.X, 90) & Box(
-        2 * ro, 3, ro, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    return v + arco.translate((0, 0, H - 1))
+    # manico BASSO (1/12): due montanti sul bordo e una sbarra 3 × 3 a ALTEZZA_MANICO sopra il bordo
+    # (ponte di 35 mm in stampa). Rispetto all'arco (in cima a +18) il secchio sale ~10 mm più in alto.
+    hm = ALTEZZA_MANICO
+    for sx in (-1, 1):
+        v += Box(3, 3, hm + 1, align=(Align.CENTER, Align.CENTER, Align.MIN)).translate((sx * (L / 2 - 1.5), 0, H - 1))
+    v += Box(L, 3, 3, align=(Align.CENTER, Align.CENTER, Align.MAX)).translate((0, 0, H + hm))
+    return v
+
+def tamburo(d=40.0, lung=16.0):
+    """Tamburo dell'ascensore (1/12): come la puleggia ma Ø40, così ogni giro del 30 avvolge ~12,5 cm
+    di spago (puleggia: ~3 cm). Si stampa in piedi: disco pieno sul piatto (fa da flangia), tubo
+    sottile, flangia in cima a 45°, mozzo con foro a D. Foro radiale per legare lo spago."""
+    r, s, fl = d / 2, 1.6, 4.0
+    prof_disco = [(0, 0), (r + fl, 0), (r + fl, 2), (0, 2)]
+    prof_tubo = [(r - s, 2), (r, 2), (r, lung - fl), (r + fl, lung), (r + fl - s, lung), (r - s, lung - fl + s * 0.4)]
+    prof_mozzo = [(0, 2), (6, 2), (6, lung), (0, lung)]
+    t = None
+    for pr in (prof_disco, prof_tubo, prof_mozzo):
+        sz = revolve(Face(Wire.make_polygon([Vector(x, 0, z) for x, z in pr], close=True)), axis=Axis.Z)
+        t = sz if t is None else t + sz
+    for a in (0, 90, 180, 270):       # 4 razze sul disco, per rigidità
+        t += Box(r - 6, 2, 4, align=(Align.MIN, Align.CENTER, Align.MIN)).translate((6, 0, 2)).rotate(Axis.Z, a + 45)
+    t -= foro_mozzo(lung)
+    t -= Cylinder(1.0, 6).rotate(Axis.Y, 90).translate((r - s / 2, 0, lung / 2))   # foro per lo spago
+    return t
 
 def cucchiaio():
     """Cucchiaio della catapulta: linguetta con 2 fori (si fissa di fianco al
@@ -692,6 +714,8 @@ elif parte == "minerali":
     risultato = Compound(children=[al_piatto(minerale(tipo_minerale), k * (P + 6), 0) for k in range(n_minerali)])
 elif parte == "secchio":
     risultato = secchio()
+elif parte == "tamburo":
+    risultato = tamburo()
 elif parte == "prova_collare_pla":
     # ---- PLA bianco (30/11): 3 cubi con sedi a croce (gioco 0,2/0,35/0,5 = tacche 1–3) e fori a goccia
     # + 3 minerali di ferro (1/12: stessa bobina, nessun cambio)

@@ -426,12 +426,12 @@ def ascensore():
     v_min, f_min = min(fasi)
     print(f"fase del 30: {f_min}°, interferenza con la vite {v_min:.3f} mm3")
     g30 = g30_0.rotate(asse_g, f_min)
-    pul = su_y(K["rocchetto"](), (0, 0, 0), (xv, 85, zg))                                     # y 85..104
+    pul = su_y(K["tamburo"](), (0, 0, 0), (xv, 86, zg))                                       # y 86..102, Ø40
     # spago dal nocciolo (r 5) a y 96, gancio e secchio appeso fuori dalla piastra (y > 75)
-    xs, ys = xv + 5.5, 96.5
-    zgancio = 52.0
+    xs, ys = xv + 20.5, 97.0                    # spago tangente al tubo del tamburo (r 20)
+    zgancio = 50.0                              # occhiello sotto il tubo del tamburo
     gancio = K["gancio"]().rotate(Axis.X, 90).translate((xs, ys + 2.5, zgancio))
-    z0 = zgancio - 29 - 37.4 + 0.6                                  # manico appoggiato in fondo all'uncino
+    z0 = zgancio - 29 - (K["H_SECCHIO"] + K["ALTEZZA_MANICO"] - 3) + 0.6                                  # manico appoggiato in fondo all'uncino
     secchio = K["secchio"]().rotate(Axis.Z, 90).translate((xs, ys, z0))
     ROVERE = {"colore": "#b5865a", "ruvidita": 0.6}
     tavolo = Box(105, 90, 6, align=(Align.CENTER, Align.MAX, Align.MAX)).translate((37.5, 75, 0))   # bordo a y 75: il pozzo
@@ -455,7 +455,7 @@ def ascensore():
               ("manovella", man, N, 5, -X, 26),
               ("asta_30", asta_g, N, 6, Y, 50),
               ("ingr_grande", g30, N, 6, -Y, 26),
-              ("puleggia", pul, N, 7, Y, 26),
+              ("tamburo", pul, N, 7, Y, 26),
               ("spago", A.filo((xs, ys, zg), (xs, ys, zgancio + 3.5)), A.SPAGO, 8, None, 0),
               ("gancio", gancio, N, 8, None, 0),
               ("secchio", secchio, N, 8, None, 0)]
