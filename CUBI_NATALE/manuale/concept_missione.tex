@@ -1,0 +1,69 @@
+% Concept (1/12): una pagina-missione del tema "La miniera". Non è nel manuale.
+%   cd CUBI_NATALE/manuale && latexmk -lualatex concept_missione.tex
+\documentclass[11pt,oneside]{report}
+\usepackage{stile}
+\usepackage{amssymb}
+\pagestyle{empty}
+
+\newcommand{\stella}{{\color{arancio}$\bigstar$}}
+
+\begin{document}
+{\color{arancio}\bfseries\large Missione 1 \quad·\quad La miniera\par}
+{\color{grafite}\bfseries\fontsize{30}{36}\selectfont Il primo carico\par}
+\vspace{2mm}
+{\large Sotto la miniera c'è un secchio pieno di minerali. Portalo su con l'argano!\par}
+\vspace{4mm}
+
+\begin{minipage}[c]{0.58\linewidth}
+  \includegraphics[width=\linewidth]{img/concept/argano_secchio}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.39\linewidth}
+  \begin{tcolorbox}[colback=carta, colframe=carta, arc=3mm]
+    {\bfseries\color{grafite} Ti servono}\par\smallskip
+    l'\textbf{argano} già costruito (capitolo 1)\\
+    il \textbf{secchio}\\
+    \textbf{4 minerali}: 2 carbone, 1 ferro, 1 oro\\
+    un \textbf{libro} o una scatola alta
+  \end{tcolorbox}
+  \vspace{2mm}
+  \begin{tcolorbox}[colback=white, colframe=azzurro!60, arc=3mm]
+    {\bfseries\color{azzurro} Come si prepara}\par\smallskip
+    Metti l'argano sul bordo del libro, con il gancio che pende nel vuoto. Il secchio
+    con i minerali sta sul tavolo, sotto il gancio: quella è la miniera.
+  \end{tcolorbox}
+\end{minipage}
+
+\vspace{5mm}
+\begin{tcolorbox}[enhanced, colback=white, colframe=arancio!70, arc=3mm,
+    title={\bfseries Gli obiettivi}, coltitle=white, colbacktitle=arancio!85]
+  \begin{tabular}{@{}p{14mm}p{0.78\linewidth}@{}}
+    \stella & Aggancia il secchio e portalo su fino al bordo del libro, senza far cadere
+                 i minerali.\\[2mm]
+    \stella\stella & Conta i \textbf{giri di manovella} che servono. Poi togli 2 minerali e rifallo:
+                 i giri cambiano? E la fatica?\\[2mm]
+    \stella\stella\stella & A metà salita \textbf{lascia la manovella}. Cosa succede al secchio?
+                 Trova un modo per bloccarlo con un pezzo del kit, senza tenerlo con la mano.
+  \end{tabular}
+\end{tcolorbox}
+
+\vspace{3mm}
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+  {\bfseries\color{grafite} Il mio record}\par\smallskip
+  \renewcommand{\arraystretch}{1.6}
+  \begin{tabular}{|p{27mm}|p{15mm}|p{18mm}|}
+    \hline \textbf{Carico} & \textbf{Giri} & \textbf{Data} \\ \hline
+    4 minerali & & \\ \hline
+    2 minerali & & \\ \hline
+    secchio vuoto & & \\ \hline
+  \end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+  \begin{tcolorbox}[colback=carta, colframe=carta, arc=3mm]
+    {\bfseries\color{arancio} Lo sapevi?}\par\smallskip
+    \small Nelle miniere vere i pozzi erano profondi centinaia di metri, e i carichi salivano
+    con argani giganti, girati da cavalli o da macchine a vapore. Se l'argano scappava, il
+    carico precipitava: per questo avevano tutti un \textbf{freno}. La prossima missione ti
+    fa costruire un ascensore che si frena da solo\ldots
+  \end{tcolorbox}
+\end{minipage}
+\end{document}
