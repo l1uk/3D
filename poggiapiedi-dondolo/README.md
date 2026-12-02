@@ -52,6 +52,8 @@ Quando trovi l'angolo comodo, stampa i piedini di quell'angolo (o generali per u
 
 ## Stampa
 
+- Ugello: va bene **0,6 mm** (strato 0,3): più veloce e pareti più robuste. In quel caso stampa i test
+  di incastro con lo stesso ugello (di solito serve un po' più gioco) e alza la temperatura di 5–10 °C.
 - Materiale: **PETG** (niente PLA: sotto carico costante si deforma nel tempo).
 - Fianchi: 3–4 perimetri, riempimento 25–30 %.
 - Listelli: 3 perimetri, riempimento 20 %.

@@ -71,15 +71,16 @@ module fianco_post2d() {
 // La tacca che tocca il pavimento indica l'inclinazione del piano in quel momento.
 scala_min = 6; scala_max = 24; scala_lab = [8, 12, 15, 18, 22];
 inc = 0.6;     // profondità incisione
+scala_txt = 6; // altezza numeri della scala (6 mm: leggibili anche con ugello 0,6)
 function contatto(ang) = let(th = a - ang) [D/2 + R*sin(th), R - R*cos(th)];
 module tacca2d(ang, specchia) {
     th = a - ang; p = contatto(ang);
     lungo = len(search(ang, scala_lab)) > 0;
     translate(p) rotate(th) {
-        translate([-0.6, -1]) square([1.2, lungo ? 7 : 4]);
+        translate([-0.6, -1]) square([1.2, lungo ? 5.5 : 3.5]);
         // vicino al giunto centrale l'etichetta si sposta sulla metà posteriore per non essere tagliata
-        if (lungo) translate([abs(p[0] - D/2) < 10 ? 11 : 0, 10.5]) mirror([specchia ? 1 : 0, 0])
-            text(str(ang), size = 4.5, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
+        if (lungo) translate([abs(p[0] - D/2) < 10 ? 12 : 0, 9.5]) mirror([specchia ? 1 : 0, 0])
+            text(str(ang), size = scala_txt, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
     }
 }
 module scala2d(specchia) { for (g = [scala_min:scala_max]) tacca2d(g, specchia); }
