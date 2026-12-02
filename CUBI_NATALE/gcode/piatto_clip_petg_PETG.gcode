@@ -34,6 +34,7 @@ G1 Z2.0 F3000 ; Si alza solo ora, con l'ugello pulito e asciutto!
 M82 ;absolute extrusion mode
 G92 E0
 G92 E0
+G92 E-2.00 ; filo ritirato nello start G-code: il primo ripristino di Cura lo rimette
 G1 F2400 E-5
 ;LAYER_COUNT:19
 ;LAYER:0
@@ -16621,7 +16622,7 @@ G1 X137.712 Y113.192 E628.69902
 G1 X138.033 Y113.682 E628.73339
 G1 F2400 E623.73339
 G1 F300 Z0.48
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G0 F6000 X137.002 Y116.798
 ;TYPE:WALL-OUTER
 G1 F300 Z0.28
@@ -18459,7 +18460,7 @@ G0 F6000 X57.5 Y90.7
 ;LAYER:1
 M106 S51
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E698.5389
 G1 F2018.8 X57.5 Y91.392 E698.55973
@@ -20936,7 +20937,7 @@ G0 F7500 X53.148 Y91.852
 ;LAYER:2
 M106 S102
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E773.12287
 G1 F2230.1 X56.7 Y91.856 E773.25636
@@ -24238,7 +24239,7 @@ G0 F9000 X53.209 Y91.791
 ;TIME_ELAPSED:1207.449491
 ;LAYER:3
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E853.54438
 G1 F1750 X56.7 Y91.792 E853.71158
@@ -27480,7 +27481,7 @@ G0 F9000 X53.252 Y91.748
 ;TIME_ELAPSED:1399.278499
 ;LAYER:4
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E939.20904
 G1 F1518.1 X56.7 Y91.748 E939.39941
@@ -30925,7 +30926,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:1617.073187
 ;LAYER:5
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1026.08966
 G1 F2784.5 X57.5 Y90.976 E1026.09797
@@ -34943,7 +34944,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:1816.554061
 ;LAYER:6
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1117.2324
 G1 F2784.5 X57.5 Y90.91 E1117.23872
@@ -38868,7 +38869,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:2018.054431
 ;LAYER:7
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1210.93622
 G1 F2784.5 X57.5 Y90.888 E1210.94188
@@ -42736,7 +42737,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:2220.286285
 ;LAYER:8
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1305.67943
 G1 F2784.5 X57.5 Y90.864 E1305.68436
@@ -46544,7 +46545,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:2422.397345
 ;LAYER:9
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1401.27939
 G1 F2784.5 X57.5 Y90.86 E1401.28421
@@ -50292,7 +50293,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:2625.358102
 ;LAYER:10
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1497.01172
 G1 F2784.5 X57.5 Y90.884 E1497.01726
@@ -54108,7 +54109,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:2827.629644
 ;LAYER:11
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1591.98319
 G1 F2784.5 X57.5 Y90.906 E1591.98939
@@ -58027,7 +58028,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:3029.227294
 ;LAYER:12
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1685.92463
 G1 F2784.5 X57.5 Y90.96 E1685.93246
@@ -61921,7 +61922,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:3230.036123
 ;LAYER:13
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1777.69028
 G1 F2784.5 X57.5 Y91.032 E1777.70028
@@ -65597,7 +65598,7 @@ G0 F9000 X53.222 Y91.778
 ;TIME_ELAPSED:3457.903770
 ;LAYER:14
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1866.00004
 G1 F1668.9 X56.7 Y91.778 E1866.17472
@@ -69012,7 +69013,7 @@ G0 F9000 X53.159 Y91.841
 ;TIME_ELAPSED:3674.495540
 ;LAYER:15
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E1950.923
 G1 F2122.1 X56.7 Y91.844 E1951.06285
@@ -72404,7 +72405,7 @@ G0 F9000 X53.101 Y91.899
 ;TIME_ELAPSED:3863.415586
 ;LAYER:16
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E2032.29843
 G1 F2855.5 X53.248 Y91.908 E2032.30276
@@ -75706,7 +75707,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:4050.907227
 ;LAYER:17
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E2107.37252
 G1 F2784.5 X57.5 Y91.556 E2107.39829
@@ -78452,7 +78453,7 @@ G0 F9000 X57.5 Y90.7
 ;TIME_ELAPSED:4193.855020
 ;LAYER:18
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_6kq9ekg5/piatto_clip_petg.stl
+;MESH:/tmp/slice_vvh8_xk9/piatto_clip_petg.stl
 G1 F300
 G1 F2400 E2174.06004
 G1 F2784.5 X57.5 Y91.764 E2174.09207

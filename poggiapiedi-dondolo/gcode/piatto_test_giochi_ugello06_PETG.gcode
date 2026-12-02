@@ -34,6 +34,7 @@ G1 Z2.0 F3000 ; Si alza solo ora, con l'ugello pulito e asciutto!
 M82 ;absolute extrusion mode
 G92 E0
 G92 E0
+G92 E-2.00 ; filo ritirato nello start G-code: il primo ripristino di Cura lo rimette
 G1 F2400 E-5
 ;LAYER_COUNT:60
 ;LAYER:0
@@ -6230,7 +6231,7 @@ G1 X35.061 Y66.793 E1506.84439
 G1 X77.367 Y78.129 E1510.77759
 G1 F2400 E1505.77759
 G1 F300 Z0.5
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 F6000 X70.719 Y91.958
 ;TYPE:WALL-INNER
 G1 F300 Z0.3
@@ -8734,7 +8735,7 @@ G0 F6000 X63.376 Y40.112
 ;TIME_ELAPSED:1631.321290
 ;LAYER:1
 M106 S51
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 F7500 Z0.8
 ;TYPE:WALL-INNER
 G1 F300 Z0.6
@@ -11364,7 +11365,7 @@ G0 F7500 X63.376 Y40.112
 ;TIME_ELAPSED:2231.773498
 ;LAYER:2
 M106 S102
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 F9000 Z1.1
 ;TYPE:WALL-INNER
 G1 F300 Z0.9
@@ -13920,7 +13921,7 @@ G1 F300 Z1.1
 G0 F9000 X63.376 Y40.112
 ;TIME_ELAPSED:2822.668087
 ;LAYER:3
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z1.4
 ;TYPE:WALL-INNER
 G1 F300 Z1.2
@@ -16549,7 +16550,7 @@ G1 F300 Z1.4
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:3330.042378
 ;LAYER:4
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z1.7
 ;TYPE:WALL-INNER
 G1 F300 Z1.5
@@ -18490,7 +18491,7 @@ G1 F300 Z1.7
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:3678.945079
 ;LAYER:5
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z2
 ;TYPE:WALL-INNER
 G1 F300 Z1.8
@@ -20413,7 +20414,7 @@ G1 F300 Z2
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:4025.987801
 ;LAYER:6
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z2.3
 ;TYPE:WALL-INNER
 G1 F300 Z2.1
@@ -22336,7 +22337,7 @@ G1 F300 Z2.3
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:4373.539521
 ;LAYER:7
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z2.6
 ;TYPE:WALL-INNER
 G1 F300 Z2.4
@@ -24259,7 +24260,7 @@ G1 F300 Z2.6
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:4720.582243
 ;LAYER:8
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z2.9
 ;TYPE:WALL-INNER
 G1 F300 Z2.7
@@ -25805,7 +25806,7 @@ G1 F300 Z2.9
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:4986.573362
 ;LAYER:9
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z3.2
 ;TYPE:WALL-INNER
 G1 F300 Z3
@@ -27352,7 +27353,7 @@ G1 F300 Z3.2
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:5334.665216
 ;LAYER:10
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z3.5
 ;TYPE:WALL-INNER
 G1 F300 Z3.3
@@ -28898,7 +28899,7 @@ G1 F300 Z3.5
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:5600.656335
 ;LAYER:11
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z3.8
 ;TYPE:WALL-INNER
 G1 F300 Z3.6
@@ -30444,7 +30445,7 @@ G1 F300 Z3.8
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:5866.647454
 ;LAYER:12
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z4.1
 ;TYPE:WALL-INNER
 G1 F300 Z3.9
@@ -31990,7 +31991,7 @@ G1 F300 Z4.1
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:6132.638573
 ;LAYER:13
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z4.4
 ;TYPE:WALL-INNER
 G1 F300 Z4.2
@@ -33536,7 +33537,7 @@ G1 F300 Z4.4
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:6398.629693
 ;LAYER:14
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z4.7
 ;TYPE:WALL-INNER
 G1 F300 Z4.5
@@ -35082,7 +35083,7 @@ G1 F300 Z4.7
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:6664.620812
 ;LAYER:15
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z5
 ;TYPE:WALL-INNER
 G1 F300 Z4.8
@@ -36628,7 +36629,7 @@ G1 F300 Z5
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:6930.611931
 ;LAYER:16
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z5.3
 ;TYPE:WALL-INNER
 G1 F300 Z5.1
@@ -38174,7 +38175,7 @@ G1 F300 Z5.3
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:7196.603050
 ;LAYER:17
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z5.6
 ;TYPE:WALL-INNER
 G1 F300 Z5.4
@@ -39720,7 +39721,7 @@ G1 F300 Z5.6
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:7462.594170
 ;LAYER:18
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z5.9
 ;TYPE:WALL-INNER
 G1 F300 Z5.7
@@ -41267,7 +41268,7 @@ G1 F300 Z5.9
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:7811.726355
 ;LAYER:19
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z6.2
 ;TYPE:WALL-INNER
 G1 F300 Z6
@@ -42813,7 +42814,7 @@ G1 F300 Z6.2
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:8077.717475
 ;LAYER:20
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z6.5
 ;TYPE:WALL-INNER
 G1 F300 Z6.3
@@ -44359,7 +44360,7 @@ G1 F300 Z6.5
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:8343.708594
 ;LAYER:21
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z6.8
 ;TYPE:WALL-INNER
 G1 F300 Z6.6
@@ -45905,7 +45906,7 @@ G1 F300 Z6.8
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:8609.699713
 ;LAYER:22
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z7.1
 ;TYPE:WALL-INNER
 G1 F300 Z6.9
@@ -47451,7 +47452,7 @@ G1 F300 Z7.1
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:8875.690832
 ;LAYER:23
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z7.4
 ;TYPE:WALL-INNER
 G1 F300 Z7.2
@@ -48997,7 +48998,7 @@ G1 F300 Z7.4
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:9141.681952
 ;LAYER:24
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z7.7
 ;TYPE:WALL-INNER
 G1 F300 Z7.5
@@ -50543,7 +50544,7 @@ G1 F300 Z7.7
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:9407.673071
 ;LAYER:25
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z8
 ;TYPE:WALL-INNER
 G1 F300 Z7.8
@@ -52089,7 +52090,7 @@ G1 F300 Z8
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:9673.664190
 ;LAYER:26
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z8.3
 ;TYPE:WALL-INNER
 G1 F300 Z8.1
@@ -53635,7 +53636,7 @@ G1 F300 Z8.3
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:9939.655309
 ;LAYER:27
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z8.6
 ;TYPE:WALL-INNER
 G1 F300 Z8.4
@@ -55182,7 +55183,7 @@ G1 F300 Z8.6
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:10288.616543
 ;LAYER:28
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z8.9
 ;TYPE:WALL-INNER
 G1 F300 Z8.7
@@ -56728,7 +56729,7 @@ G1 F300 Z8.9
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:10554.607663
 ;LAYER:29
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z9.2
 ;TYPE:WALL-INNER
 G1 F300 Z9
@@ -58274,7 +58275,7 @@ G1 F300 Z9.2
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:10820.598782
 ;LAYER:30
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z9.5
 ;TYPE:WALL-INNER
 G1 F300 Z9.3
@@ -59820,7 +59821,7 @@ G1 F300 Z9.5
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:11086.589901
 ;LAYER:31
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z9.8
 ;TYPE:WALL-INNER
 G1 F300 Z9.6
@@ -61366,7 +61367,7 @@ G1 F300 Z9.8
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:11352.581020
 ;LAYER:32
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z10.1
 ;TYPE:WALL-INNER
 G1 F300 Z9.9
@@ -62912,7 +62913,7 @@ G1 F300 Z10.1
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:11618.572140
 ;LAYER:33
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z10.4
 ;TYPE:WALL-INNER
 G1 F300 Z10.2
@@ -64726,7 +64727,7 @@ G1 F300 Z10.4
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:11948.981456
 ;LAYER:34
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z10.7
 ;TYPE:WALL-INNER
 G1 F300 Z10.5
@@ -66818,7 +66819,7 @@ G1 F300 Z10.7
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:12258.691910
 ;LAYER:35
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z11
 ;TYPE:WALL-INNER
 G1 F300 Z10.8
@@ -69818,7 +69819,7 @@ G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:13081.349704
 ;LAYER:36
 M106 S102
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z11.3
 ;TYPE:WALL-INNER
 G1 F300 Z11.1
@@ -72524,7 +72525,7 @@ G1 F300 Z11.3
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:13617.710095
 ;LAYER:37
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z11.6
 ;TYPE:WALL-INNER
 G1 F300 Z11.4
@@ -75300,7 +75301,7 @@ G1 F300 Z11.6
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:14153.598735
 ;LAYER:38
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z11.9
 ;TYPE:WALL-INNER
 G1 F300 Z11.7
@@ -80014,7 +80015,7 @@ G1 F300 Z11.9
 G0 F9000 X63.476 Y56.212
 ;TIME_ELAPSED:14742.598069
 ;LAYER:39
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z12.2
 ;TYPE:WALL-INNER
 G1 F300 Z12
@@ -84726,7 +84727,7 @@ G1 F300 Z12.2
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15412.329521
 ;LAYER:40
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z12.5
 ;TYPE:WALL-INNER
 G1 F300 Z12.3
@@ -84845,7 +84846,7 @@ G1 F300 Z12.5
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15442.666397
 ;LAYER:41
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z12.8
 ;TYPE:WALL-INNER
 G1 F300 Z12.6
@@ -84964,7 +84965,7 @@ G1 F300 Z12.8
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15473.003274
 ;LAYER:42
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z13.1
 ;TYPE:WALL-INNER
 G1 F300 Z12.9
@@ -85083,7 +85084,7 @@ G1 F300 Z13.1
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15503.340151
 ;LAYER:43
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z13.4
 ;TYPE:WALL-INNER
 G1 F300 Z13.2
@@ -85202,7 +85203,7 @@ G1 F300 Z13.4
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15533.677028
 ;LAYER:44
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z13.7
 ;TYPE:WALL-INNER
 G1 F300 Z13.5
@@ -85321,7 +85322,7 @@ G1 F300 Z13.7
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15564.013904
 ;LAYER:45
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z14
 ;TYPE:WALL-INNER
 G1 F300 Z13.8
@@ -85440,7 +85441,7 @@ G1 F300 Z14
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15594.350781
 ;LAYER:46
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z14.3
 ;TYPE:WALL-INNER
 G1 F300 Z14.1
@@ -85559,7 +85560,7 @@ G1 F300 Z14.3
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15624.687658
 ;LAYER:47
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z14.6
 ;TYPE:WALL-INNER
 G1 F300 Z14.4
@@ -85678,7 +85679,7 @@ G1 F300 Z14.6
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15655.024535
 ;LAYER:48
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z14.9
 ;TYPE:WALL-INNER
 G1 F300 Z14.7
@@ -85797,7 +85798,7 @@ G1 F300 Z14.9
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15685.361411
 ;LAYER:49
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z15.2
 ;TYPE:WALL-INNER
 G1 F300 Z15
@@ -85916,7 +85917,7 @@ G1 F300 Z15.2
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15715.698288
 ;LAYER:50
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z15.5
 ;TYPE:WALL-INNER
 G1 F300 Z15.3
@@ -86035,7 +86036,7 @@ G1 F300 Z15.5
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15746.035165
 ;LAYER:51
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z15.8
 ;TYPE:WALL-INNER
 G1 F300 Z15.6
@@ -86154,7 +86155,7 @@ G1 F300 Z15.8
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15776.372042
 ;LAYER:52
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z16.1
 ;TYPE:WALL-INNER
 G1 F300 Z15.9
@@ -86273,7 +86274,7 @@ G1 F300 Z16.1
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15806.708918
 ;LAYER:53
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z16.4
 ;TYPE:WALL-INNER
 G1 F300 Z16.2
@@ -86392,7 +86393,7 @@ G1 F300 Z16.4
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15837.045795
 ;LAYER:54
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z16.7
 ;TYPE:WALL-INNER
 G1 F300 Z16.5
@@ -86511,7 +86512,7 @@ G1 F300 Z16.7
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15867.382672
 ;LAYER:55
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z17
 ;TYPE:WALL-INNER
 G1 F300 Z16.8
@@ -86630,7 +86631,7 @@ G1 F300 Z17
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15897.719549
 ;LAYER:56
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z17.3
 ;TYPE:WALL-INNER
 G1 F300 Z17.1
@@ -86749,7 +86750,7 @@ G1 F300 Z17.3
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15928.056425
 ;LAYER:57
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z17.6
 ;TYPE:WALL-INNER
 G1 F300 Z17.4
@@ -86868,7 +86869,7 @@ G1 F300 Z17.6
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15958.393302
 ;LAYER:58
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z17.9
 ;TYPE:WALL-INNER
 G1 F300 Z17.7
@@ -86987,7 +86988,7 @@ G1 F300 Z17.9
 G0 F9000 X33.376 Y56.712
 ;TIME_ELAPSED:15988.730179
 ;LAYER:59
-;MESH:/tmp/slice_8z0n3a5t/piatto_test_giochi_ugello06.stl
+;MESH:/tmp/slice_3en8p8_k/piatto_test_giochi_ugello06.stl
 G0 Z18.2
 ;TYPE:WALL-INNER
 G1 F300 Z18

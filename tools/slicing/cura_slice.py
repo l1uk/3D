@@ -163,6 +163,31 @@ if off:
     righe[i + 1:i + 1] = [f"G1 Z5 F600 ; z_offset_materiale {off:+.2f} mm (dal profilo, non dal firmware)",
                           f"G92 Z{5 - off:.3f} ; da qui ogni Z comandata e' {off:+.2f} mm piu' in alto"]
     g = "\n".join(righe)
+# Filo ritirato nello start G-code (es. "G1 E28" dopo lo spurgo a E30, poi G92 E0): Cura non lo sa e al
+# primo punto ripristina solo la sua ritrazione, quindi i primi ~2 mm di filo del primo strato non uscivano
+# (la prima linea veniva "disegnata" a vuoto). Si somma quanto è rimasto ritirato a ogni G92 E0 dello
+# start G-code e, dopo l'ultimo G92 prima del primo strato, si dichiara E negativo: così il ripristino di
+# Cura al primo punto rimette anche quei mm.
+righe = g.split("\n")
+fine = next(n for n, l in enumerate(righe) if l.startswith(";LAYER:0"))
+e = emax = ritirato = 0.0
+ultimo_g92 = None
+for n in range(fine):
+    cmd = righe[n].split(";")[0].split()
+    if not cmd:
+        continue
+    if cmd[0] == "G92" and any(c.startswith("E") for c in cmd):
+        ritirato += max(emax - e, 0.0)
+        e = emax = float(next(c for c in cmd if c.startswith("E"))[1:])
+        ultimo_g92 = n
+    elif cmd[0] in ("G0", "G1"):
+        for c in cmd[1:]:
+            if c.startswith("E"):
+                e = float(c[1:]); emax = max(emax, e)
+if ritirato > 0.01 and ultimo_g92 is not None:
+    assert ritirato <= 5, f"filo ritirato nello start G-code {ritirato:.2f} mm: troppo, controlla lo start G-code"
+    righe.insert(ultimo_g92 + 1, f"G92 E-{ritirato:.2f} ; filo ritirato nello start G-code: il primo ripristino di Cura lo rimette")
+    g = "\n".join(righe)
 for a, b2 in {"{machine_depth}": str(glob["machine_depth"]), "{machine_width}": str(glob["machine_width"]),
               **cfg.get("replace_in_gcode", {})}.items():
     g = g.replace(a, b2)

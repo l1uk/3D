@@ -34,6 +34,7 @@ G1 Z2.0 F3000 ; Si alza solo ora, con l'ugello pulito e asciutto!
 M82 ;absolute extrusion mode
 G92 E0
 G92 E0
+G92 E-2.00 ; filo ritirato nello start G-code: il primo ripristino di Cura lo rimette
 G1 F2400 E-5
 ;LAYER_COUNT:19
 ;LAYER:0
@@ -3895,7 +3896,7 @@ G1 X97.448 Y106.963 E158.997
 G1 X97.288 Y106.808 E159.01007
 G1 F2400 E154.01007
 G1 F300 Z0.48
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G0 F6000 X97.999 Y103.201
 ;TYPE:WALL-OUTER
 G1 F300 Z0.28
@@ -4265,7 +4266,7 @@ G0 F6000 X87.5 Y101.9
 ;LAYER:1
 M106 S51
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E172.97117
 G1 F2018.8 X87.5 Y102.592 E172.992
@@ -4766,7 +4767,7 @@ G0 F7500 X83.148 Y103.052
 ;LAYER:2
 M106 S102
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E187.88797
 G1 F2230.1 X86.7 Y103.056 E188.02147
@@ -5420,7 +5421,7 @@ G0 F9000 X83.209 Y102.991
 ;TIME_ELAPSED:275.704013
 ;LAYER:3
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E203.97227
 G1 F1750 X86.7 Y102.992 E204.13947
@@ -6062,7 +6063,7 @@ G0 F9000 X83.252 Y102.948
 ;TIME_ELAPSED:313.061650
 ;LAYER:4
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E221.1052
 G1 F1518.1 X86.7 Y102.948 E221.29557
@@ -6761,7 +6762,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:358.053242
 ;LAYER:5
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E238.48111
 G1 F2784.5 X87.5 Y102.176 E238.48942
@@ -7573,7 +7574,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:399.016748
 ;LAYER:6
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E256.71048
 G1 F2784.5 X87.5 Y102.11 E256.7168
@@ -8365,7 +8366,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:440.402239
 ;LAYER:7
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E275.45246
 G1 F2784.5 X87.5 Y102.088 E275.45812
@@ -9147,7 +9148,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:481.914970
 ;LAYER:8
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E294.4011
 G1 F2784.5 X87.5 Y102.064 E294.40604
@@ -9917,7 +9918,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:523.403822
 ;LAYER:9
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E313.52109
 G1 F2784.5 X87.5 Y102.06 E313.52591
@@ -10675,7 +10676,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:565.062573
 ;LAYER:10
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E332.66746
 G1 F2784.5 X87.5 Y102.084 E332.67299
@@ -11446,7 +11447,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:606.584209
 ;LAYER:11
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E351.66187
 G1 F2784.5 X87.5 Y102.106 E351.66807
@@ -12236,7 +12237,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:647.995652
 ;LAYER:12
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E370.45083
 G1 F2784.5 X87.5 Y102.16 E370.45866
@@ -13024,7 +13025,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:689.213824
 ;LAYER:13
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E388.8041
 G1 F2784.5 X87.5 Y102.232 E388.8141
@@ -13766,7 +13767,7 @@ G0 F9000 X83.222 Y102.978
 ;TIME_ELAPSED:735.483415
 ;LAYER:14
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E406.46624
 G1 F1668.9 X86.7 Y102.978 E406.64092
@@ -14459,7 +14460,7 @@ G0 F9000 X83.159 Y103.041
 ;TIME_ELAPSED:780.260606
 ;LAYER:15
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E423.45083
 G1 F2122.1 X86.7 Y103.044 E423.59069
@@ -15131,7 +15132,7 @@ G0 F9000 X83.101 Y103.099
 ;TIME_ELAPSED:817.044382
 ;LAYER:16
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E439.72561
 G1 F2855.5 X83.248 Y103.108 E439.72993
@@ -15785,7 +15786,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:853.527509
 ;LAYER:17
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E454.74042
 G1 F2784.5 X87.5 Y102.756 E454.76619
@@ -16339,7 +16340,7 @@ G0 F9000 X87.5 Y101.9
 ;TIME_ELAPSED:882.660005
 ;LAYER:18
 ;TYPE:WALL-INNER
-;MESH:/tmp/slice_btuueaxf/prova_collare_2_petg.stl
+;MESH:/tmp/slice_1uq1cwo2/prova_collare_2_petg.stl
 G1 F300
 G1 F2400 E468.07793
 G1 F2784.5 X87.5 Y102.964 E468.10995
