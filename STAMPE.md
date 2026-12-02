@@ -3,7 +3,7 @@
 Aggiornato al 2026-12-01: **scadenza di tutto domenica 13/12** (piano a giorni più sotto). Bobine: PETG nero montato (~870 g), PLA bianco ~430 g, PLA nero e rovere disponibili. Stampante: Ender 3 V2, ugello **0,4** montato salvo dove indicato.
 Tempi e grammi ricalcolati dai G-code (l'intestazione `;TIME:` di CuraEngine da riga di comando è
 un segnaposto: per tutti dice 111 min). Il tempo reale dei pezzi grandi di solito è un po' più lungo.
-PLA alla bobina nuova: 205 °C. Tutti i G-code della lista sono affettati a 205 (bomboniere riaffettate il 27/11).
+PLA alla bobina nuova: 205 °C; **PLA nero: 215 °C** (3/12: fianchi, Manneken e carbone riaffettati a 215). Dal 3/12 tutti i G-code in coda sono riaffettati con la ritrazione sugli spostamenti sopra il pezzo. Tutti i G-code della lista sono affettati a 205 (bomboniere riaffettate il 27/11).
 
 Segna `[x]` quando una stampa è fatta e aggiungi l'esito in una riga.
 

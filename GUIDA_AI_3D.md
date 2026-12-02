@@ -133,6 +133,7 @@ tools/slicing/affetta.sh abs PROGETTO/pezzo.stl        # oppure ./slice_abs.sh p
 8. **Supporti:** con `support_enable=true` e angolo di default, Cura mette supporti anche sotto pareti inclinate a 55° che si stampano da sole, allungando la stampa di ore. Usa `support_type=buildplate` e `support_angle=80`: così supporta solo le superfici quasi orizzontali.
 9. **Ingombro:** il pezzo con brim e dischetti deve stare tra circa **X 3 e 217**. Le linee di spurgo dello start G-code sono a X 0,1–0,4 e Y 20–200, quindi il brim non deve arrivarci.
 10. **Lo start G-code è quello personalizzato** (in `profili/*.json`): due linee di spurgo a sinistra, ritiro di 2 mm, pulizia strisciando a terra e solo dopo risalita. Non sostituirlo con quello standard di Creality.
+11. **Spostamenti a vuoto (dal 3/12/2026):** `retraction_combing = "infill"` e `retraction_combing_max_distance = 15` in tutti i profili. Con il default (`all`) Cura passava sopra i pezzi senza ritrarre anche per 15 cm: l'ugello sbavava, il movimento era a scatti (migliaia di tratti corti) e sui fianchi delle bomboniere il primo strato si arricciava. Ora fuori dal riempimento ritrae sempre: circa il 50% di ritrazioni in più, stampe un po' più corte.
 
 ### Profili materiale (`tools/slicing/profili/`)
 | | PLA (`pla.json`) | ABS (`abs.json`) | PETG (`petg.json`, **in prova**) |

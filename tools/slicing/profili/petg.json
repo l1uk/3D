@@ -45,6 +45,7 @@
  "brim_width": 6,
  "retraction_hop_enabled": true,
  "retraction_hop": 0.2,
- "retraction_combing": "no_outer_surfaces",
- "z_offset_materiale": 0.04
+ "retraction_combing": "infill",
+ "z_offset_materiale": 0.04,
+ "retraction_combing_max_distance": 15
 }
