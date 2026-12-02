@@ -15,7 +15,7 @@ zc  = 80;      // altezza del piano al centro (bordo sup. fianco)
 t   = 12;      // spessore fianchi
 band = 14;     // spessore cornice dei fianchi
 web  = 22;     // mezza larghezza del montante centrale pieno
-n_l = 11;      // numero listelli (dispari: uno cade sul giunto)
+n_l = 9;       // numero listelli (dispari: uno cade sul giunto); 9 = spazi da ~10 mm, meno materiale
 sw  = 20;      // larghezza listello
 st  = 8;       // spessore listello sopra il fianco
 nd  = 4;       // profondità tacca nel fianco
@@ -24,6 +24,9 @@ lip = 3;       // aletta esterna del listello
 conca = 0;     // profondità conca del listello [mm] (0 = piatto; >0 = variante per stampa non planare)
 cl  = 0.2;     // gioco incastri
 b_t = 4;       // spessore minimo dei piedini sotto la curva
+v_l = 12;      // larghezza della scanalatura a V sotto il listello a conca (alta v_l/2, lati a 45°)
+p_par = 4;     // pareti della vasca nei piedini
+p_fon = 3;     // fondo della vasca nei piedini
 $fn = 96;
 
 function top(u) = zc + (u - D/2) * tan(a);
@@ -106,8 +109,12 @@ module listello() {
         // conca trasversale
         if (conca > 0) let(c = W/2 + lip, Rc = (c*c + conca*conca) / (2*conca))
             translate([W/2, 0, st - conca + Rc]) rotate([90, 0, 0]) cylinder(r = Rc, h = 2*sw, center = true, $fn = 720);
-        // scanalature antiscivolo
-        for (y = [-5, 0, 5]) translate([-lip - 1, y - 1, st - nd - 1.2]) cube([W + 2*lip + 2, 2, 2]);
+        // scalanatura a V sotto il listello a conca (stampato dritto): toglie materiale senza ponti
+        if (conca > 0) translate([t + cl + 3, 0, -nd - leg - 0.01]) rotate([90, 0, 90])
+            linear_extrude(W - 2*t - 2*cl - 6) polygon([[-v_l/2, 0], [v_l/2, 0], [0, v_l/2]]);
+        // scanalature antiscivolo sulla faccia d'appoggio (1,2 mm); non sul listello a conca,
+        // che ha la faccia liscia fatta dagli strati non planari
+        if (conca == 0) for (y = [-5, 0, 5]) translate([-lip - 1, y - 1, st - 1.2]) cube([W + 2*lip + 2, 2, 2]);
     }
 }
 module listelli_montati() {
@@ -133,6 +140,14 @@ module piedino2d(th, lato, walls) {
                        translate([D/2, R]) circle(r = R - (walls ? 10 : 0), $fn = 720); }
     }
 }
+// vasca aperta in alto nella traversa: il carico passa dalle scarpette, la traversa le collega
+module vasca2d(th, lato) {
+    f = finestra(lato);
+    intersection() {
+        translate(P(th)) rotate(th) translate([-1000, -b_t + p_fon]) square([2000, 400]);
+        translate([f[0] + p_par, -100]) square([f[1] - f[0] - 2*p_par, 300]);
+    }
+}
 module piedino(ang, lato) {
     th = th_of(ang);
     difference() {
@@ -140,6 +155,7 @@ module piedino(ang, lato) {
             for (x0 = [-4, W - t - 4]) estrudi(x0, t + 8) piedino2d(th, lato, true);   // scarpette sui fianchi
             estrudi(0, W) piedino2d(th, lato, false);                                // traversa
         }
+        estrudi(t + 4 + 2, W - 2*(t + 4 + 2)) vasca2d(th, lato);
         for (x0 = [-cl, W - t - cl]) estrudi(x0, t + 2*cl) offset(delta = cl) outer2d();
         // angolo inciso sotto (leggibile da sotto)
         f = finestra(lato);

@@ -1,0 +1,32 @@
+{
+ "profile": "../../tools/slicing/profili/petg.json",
+ "_nota": "Ugello 0,6 in PETG: linea 0,6, strati 0,3, 235 °C; velocità limitate a ~8 mm3/s (testina stock). Prove dei giochi 0,2/0,3/0,4 (colonne da sinistra).",
+ "global": {
+  "machine_nozzle_size": 0.6,
+  "line_width": 0.6,
+  "layer_height": 0.3,
+  "layer_height_0": 0.3,
+  "xy_offset_layer_0": -0.1,
+  "wall_line_count": 3,
+  "top_layers": 4,
+  "bottom_layers": 4,
+  "infill_sparse_density": 20,
+  "material_print_temperature": 235,
+  "material_print_temperature_layer_0": 235,
+  "material_initial_print_temperature": 235,
+  "material_final_print_temperature": 235,
+  "speed_print": 40,
+  "speed_infill": 45,
+  "speed_wall_0": 25,
+  "speed_wall_x": 35,
+  "speed_topbottom": 35,
+  "speed_layer_0": 18,
+  "speed_print_layer_0": 18
+ },
+ "meshes": [
+  {
+   "file": "../stl/piatto_test_giochi_ugello06.stl"
+  }
+ ],
+ "output": "../gcode/piatto_test_giochi_ugello06_PETG.gcode"
+}

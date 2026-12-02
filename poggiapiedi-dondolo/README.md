@@ -28,7 +28,7 @@ Quando trovi l'angolo comodo, stampa i piedini di quell'angolo (o generali per u
 - `normale/`: listelli piatti, stampa normale (strati piani).
 - `non_planare/`: listelli **a conca** (4 mm) da finire con gli ultimi strati non planari. Gli altri pezzi sono identici a `normale/`.
 - `*/piedini/`: coppie di piedini per bloccare l'angolo (`piedino_<angolo>gradi_tallone/punte.stl`).
-- `*/test/`: pezzi di prova per tarare il gioco degli incastri (0,1 / 0,2 / 0,3 mm, inciso sul pezzo).
+- `*/test/`: pezzi di prova per tarare il gioco degli incastri (0,2 / 0,3 / 0,4 mm, inciso sul pezzo: valori per l'ugello 0,6).
 - `sorgenti/`: modello OpenSCAD parametrico (`poggiapiedi_dondolo.scad`) e sezione illustrativa (`sezione_np.scad`).
 - `render/`: immagini.
 
@@ -38,8 +38,8 @@ Quando trovi l'angolo comodo, stampa i piedini di quell'angolo (o generali per u
 |---|---|---|---|
 | `fianco_anteriore.stl` | 2 | 4 | già in piano |
 | `fianco_posteriore.stl` | 2 | 4 | già in piano |
-| `listello.stl` (normale) | 11 | 22 | faccia d'appoggio sul piatto |
-| `listello_conca.stl` (non planare) | 11 | 22 | faccia d'appoggio verso l'alto, fondo pieno |
+| `listello.stl` (normale) | 9 | 18 | faccia d'appoggio sul piatto |
+| `listello_conca.stl` (non planare) | 9 | 18 | faccia d'appoggio verso l'alto, scanalatura a V sotto (niente ponti) |
 | `piedini/piedino_<N>gradi_tallone.stl` + `_punte.stl` | 1 coppia per angolo (opzionale) | 2 coppie per angolo | fondo piatto sul piatto, già orientati |
 
 ## Ordine consigliato
@@ -47,17 +47,23 @@ Quando trovi l'angolo comodo, stampa i piedini di quell'angolo (o generali per u
 1. **Test del gioco**: stampa `test/test_coda_*` e `test/test_listello_*` nei tre giochi.
    Scegli il più piccolo che si monta a mano senza forzare.
    Se non è 0,2 mm, rigenera gli STL con `-D cl=<valore>`.
-2. Versione non planare: stampa **un solo** `listello_conca.stl` come prova prima degli altri 21.
+2. Versione non planare: stampa **un solo** `listello_conca.stl` come prova prima degli altri 17.
 3. Fianchi e listelli, poi solo i piedini degli angoli che ti servono (non serve stamparli tutti).
 
 ## Stampa
+
+**Modifiche del 2/12/2026** (rispetto al primo disegno): 9 listelli invece di 11 (spazi da ~10 mm);
+scanalature antiscivolo spostate sulla faccia d'appoggio (prima erano tunnel chiusi dentro il listello);
+listello a conca con scanalatura a V sotto; piedini svuotati (quello da 22° punte da 285 a 133 cm³);
+prove del gioco 0,2 / 0,3 / 0,4 per l'ugello 0,6. Impostazioni di stampa con l'ugello 0,6 (PETG 235 °C,
+linea 0,6, strati 0,3) in `stampa/piatto_test_giochi_ugello06_PETG.json`.
 
 - Ugello: va bene **0,6 mm** (strato 0,3): più veloce e pareti più robuste. In quel caso stampa i test
   di incastro con lo stesso ugello (di solito serve un po' più gioco) e alza la temperatura di 5–10 °C.
 - Materiale: **PETG** (niente PLA: sotto carico costante si deforma nel tempo).
 - Fianchi: 3–4 perimetri, riempimento 25–30 %.
 - Listelli: 3 perimetri, riempimento 20 %.
-- Piedini: 3 perimetri, riempimento 10–15 % (i più alti, 8° tallone e 22° punte, sono pezzi pieni da ~50 mm).
+- Piedini: 3 perimetri, riempimento 10–15 %. La traversa è una vasca aperta in alto (pareti 4, fondo 3): il carico passa dalle scarpette sui fianchi.
 - Sotto i fianchi e sotto i piedini: gomma o feltro adesivo (silenzio, niente graffi, niente scivolamenti).
 
 ## Montaggio

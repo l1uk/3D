@@ -80,7 +80,7 @@ Totale: nero ~133 g (fianchi 125 + Manneken 8), rovere ~200 g. Circa 44 h con l'
 ## Poggiapiedi a dondolo (poggiapiedi-dondolo)
 | Fatto | Stampa | Tempo | Filamento | Note |
 |---|---|---|---|---|
-| — | ~~`poggiapiedi-dondolo/gcode/piatto_test_giochi_PETG.gcode`~~ (ugello 0,4) | 6 h 47 | ~68 g PETG | **Tolto dalla coda il 2/12**: il poggiapiedi si stampa con l'ugello 0,6, quindi le prove del gioco vanno rifatte con quell'ugello |
+| [ ] | `poggiapiedi-dondolo/gcode/piatto_test_giochi_ugello06_PETG.gcode` (coda, priorità 1, **PETG nero**, **ugello 0,6**: dopo il 13/12) | 4 h 17 | ~79 g PETG | Prove del gioco (coda di rondine e listello), colonne da sinistra **0,2 / 0,3 / 0,4**. Scegliere il più piccolo che entra a mano, poi STL definitivi con `-D cl=...`. Poi 1 listello a conca non planare di prova |
 
 ## Bassa priorità: riempitivi
 | Fatto | Stampa | Tempo | PLA |
