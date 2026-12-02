@@ -59,9 +59,9 @@ tarati sul PLA bianco. Stampare per primi `schienale_x1` in rovere e un piatto `
 provare l'incastro della linguetta: se entra come nella prova 2, avanti con il resto.
 | Fatto | Stampa | Colore | Tempo | PLA | Dà |
 |---|---|---|---|---|---|
-| [ ] | `BOMBONIERA/gcode/schienale_x1_PLA.gcode` | rovere | 1 h 25 | 15 g | 1 schienale + prova incastro |
-| [ ] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` | nero | 5 h 52 | 31 g | 4 fianchi destri |
-| [ ] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` (2ª volta) | nero | 5 h 52 | 31 g | 4 fianchi destri |
+| [x] | `BOMBONIERA/gcode/schienale_x1_PLA.gcode` | rovere | 1 h 25 | 15 g | 1 schienale + prova incastro. 2/12: stampato |
+| [ ] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` | nero | 5 h 43 | 31 g | 4 fianchi destri. 2/12 primo tentativo fallito al primo strato (flusso fermo, film sul piatto): riaffettato col primo strato **0,28** (era 0,2) |
+| [ ] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` (2ª volta) | nero | 5 h 43 | 31 g | 4 fianchi destri |
 | [ ] | `BOMBONIERA/gcode/fianchi_sx_x4_PLA.gcode` | nero | 5 h 56 | 31 g | 4 fianchi sinistri |
 | [ ] | `BOMBONIERA/gcode/fianchi_sx_x4_PLA.gcode` (2ª volta) | nero | 5 h 56 | 31 g | 4 fianchi sinistri |
 | [ ] | `BOMBONIERA/gcode/sedute_x8_PLA.gcode` | rovere | 8 h 50 | 80 g | 8 sedute |
