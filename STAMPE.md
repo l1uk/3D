@@ -77,6 +77,11 @@ Totale: nero ~133 g (fianchi 125 + Manneken 8), rovere ~200 g. Circa 44 h con l'
 | [ ] | Clip (perni) | da preparare | Per ora in PLA (prototipi); PETG solo se serve o alla fine, per i colori |
 | [ ] | Produzione dei pezzi del kit | ~35–40 h in tutto, ~400 g (stima) | Dopo calibro e perni; piatti corti da fare **di giorno** |
 
+## Poggiapiedi a dondolo (poggiapiedi-dondolo)
+| Fatto | Stampa | Tempo | Filamento | Note |
+|---|---|---|---|---|
+| [ ] | `poggiapiedi-dondolo/gcode/piatto_test_giochi_PETG.gcode` (coda, priorità 2, **PETG nero**, ugello 0,4) | 6 h 47 | ~68 g PETG | Prove del gioco: coda di rondine e listello. Colonne da sinistra **0,1 / 0,2 / 0,3** (numero inciso su un pezzo per coppia). Scegliere il più piccolo che entra a mano, poi STL definitivi con `-D cl=...` |
+
 ## Bassa priorità: riempitivi
 | Fatto | Stampa | Tempo | PLA |
 |---|---|---|---|
