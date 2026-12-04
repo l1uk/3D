@@ -16,7 +16,7 @@ Configurazione JSON (i percorsi relativi sono rispetto al file JSON):
 }
 Percorsi di CuraEngine (in ordine): campo "engine"/"resources" nel JSON, variabili d'ambiente
 CURAENGINE e CURA_RESOURCES, poi i default di questa macchina:
-  motore:  ~/.local/bin/curaengine   (script che avvia ~/.local/opt/curaengine/CuraEngine col loader e
+  motore:  ~/.local/bin/curaengine   (script che avvia ~/.local/opt/curaengine/CuraEngine col loader di sistema e
            le librerie estratte dall'AppImage: il binario lanciato direttamente NON parte)
   risorse: ~/.local/opt/curaengine/resources   (definitions/, extruders/)
 """

@@ -60,13 +60,13 @@ provare l'incastro della linguetta: se entra come nella prova 2, avanti con il r
 | Fatto | Stampa | Colore | Tempo | PLA | Dà |
 |---|---|---|---|---|---|
 | [x] | `BOMBONIERA/gcode/schienale_x1_PLA.gcode` | rovere | 1 h 25 | 15 g | 1 schienale + prova incastro. 2/12: stampato |
-| [ ] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` | nero | 5 h 43 | 31 g | 4 fianchi destri. 2/12 primo tentativo fallito al primo strato (flusso fermo, film sul piatto): riaffettato col primo strato **0,28** (era 0,2) |
-| [ ] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` (2ª volta) | nero | 5 h 43 | 31 g | 4 fianchi destri |
-| [ ] | `BOMBONIERA/gcode/fianchi_sx_x4_PLA.gcode` | nero | 5 h 56 | 31 g | 4 fianchi sinistri |
-| [ ] | `BOMBONIERA/gcode/fianchi_sx_x4_PLA.gcode` (2ª volta) | nero | 5 h 56 | 31 g | 4 fianchi sinistri |
-| [ ] | `BOMBONIERA/gcode/sedute_x8_PLA.gcode` | rovere | 8 h 50 | 80 g | 8 sedute |
-| [ ] | `BOMBONIERA/gcode/schienali_x6_PLA.gcode` | rovere | 8 h 31 | 90 g | 6 schienali (con il primo: 7, + 1 da fare o la scorta) |
-| [ ] | `BOMBONIERA/gcode/schienale_x1_PLA.gcode` (2ª volta) | rovere | 1 h 25 | 15 g | l'8° schienale |
+| [x] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` | nero | 5 h 43 | 31 g | 4 fianchi destri. 2/12 primo tentativo fallito al primo strato (flusso fermo, film sul piatto): riaffettato col primo strato **0,28** (era 0,2). 3/12: stampato (OctoPrint) |
+| [x] | `BOMBONIERA/gcode/fianchi_dx_x4_PLA.gcode` (2ª volta) | nero | 5 h 43 | 31 g | 4 fianchi destri. 3/12: stampato; fili sottili e grumi sui riccioli (foto in `BOMBONIERA/quality control/`): si tolgono con aria calda e taglierino |
+| [x] | `BOMBONIERA/gcode/fianchi_sx_x4_PLA.gcode` | nero | 5 h 56 | 31 g | 4 fianchi sinistri. Stampato (OctoPrint) |
+| [x] | `BOMBONIERA/gcode/fianchi_sx_x4_PLA.gcode` (2ª volta) | nero | 5 h 56 | 31 g | 4 fianchi sinistri. 4/12: stampato, stessi fili dei destri |
+| [x] | `BOMBONIERA/gcode/sedute_x8_PLA.gcode` | rovere | 8 h 50 | 80 g | 8 sedute. 4/12: stampate; sopra si vedono le linee a spina di pesce e righe dell'ugello trascinato, "·" della scritta imperfetto |
+| [ ] | `BOMBONIERA/gcode/schienali_x6_PLA.gcode` | rovere | 10 h 16 | 90 g | 6 schienali (con il primo: 7, + 1 da fare o la scorta). 4/12: fermato all'1,5 % e riaffettato con **stiratura** dell'ultimo strato (40 mm/s, passo 0,15) e **z-hop** 0,2 per non avere la superficie delle sedute |
+| [ ] | `BOMBONIERA/gcode/schienale_x1_PLA.gcode` (2ª volta) | rovere | 1 h 42 | 15 g | l'8° schienale. Riaffettato il 4/12 come il piatto da 6 (stiratura + z-hop) |
 | [ ] | `BOMBONIERA/gcode/manneken_x10_coppie_ugello02_PLA.gcode` (**ugello 0,2**) | nero | 6 h 50 | 8 g | 10 coppie (8 + 2 di scorta). Profilo 0,2 nuovo, mai provato: guardare il primo strato |
 
 Totale: nero ~133 g (fianchi 125 + Manneken 8), rovere ~200 g. Circa 44 h con l'ugello 0,4 più 6 h 50 con lo 0,2.

@@ -20,7 +20,6 @@ Testato su Ubuntu 24.04, Python 3.12.
    mkdir -p ~/.local/opt/curaengine/lib
    cp squashfs-root/CuraEngine ~/.local/opt/curaengine/
    cp -r squashfs-root/share/cura/resources ~/.local/opt/curaengine/resources   # definitions/, extruders/
-   cp squashfs-root/runtime/default/lib64/ld-linux-x86-64.so.2 ~/.local/opt/curaengine/lib/  # loader dell'AppImage
    cd squashfs-root && cp libArcus.so libcrypto.so.3 libpolyclipping.so.22 libssl.so.3 \
       libtbb.so.12 libtbbmalloc.so.2 libtbbmalloc_proxy.so.2 ~/.local/opt/curaengine/lib/
    rm -rf /tmp/squashfs-root      # il resto dell'AppImage (~1 GB estratto) non serve
@@ -29,8 +28,9 @@ Testato su Ubuntu 24.04, Python 3.12.
    ```bash
    #!/usr/bin/env bash
    O="$HOME/.local/opt/curaengine"
-   exec "$O/lib/ld-linux-x86-64.so.2" --library-path "$O/lib:/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu" "$O/CuraEngine" "$@"
+   exec /lib64/ld-linux-x86-64.so.2 --library-path "$O/lib:/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu" "$O/CuraEngine" "$@"
    ```
+   Il loader è quello **del sistema**: quello dell'AppImage (glibc 2.39) va in segfault con la glibc 2.43 di sistema (4/12/2026).
    `cura_slice.py` usa questi percorsi per default; altrove imposta `CURAENGINE` (lo script) e `CURA_RESOURCES` (la cartella `resources`). Se si aggiorna Cura, rifare l'estrazione.
 3. **OpenSCAD nightly** (solo per i progetti `.scad`) e **Blender 4.0.2** (render del portfolio, forme scultoree): installazione e comandi in `.kiro/steering/3d-printing.md`.
 4. **Viewer** `tools/viewer/viewer.html`: carica three.js da unpkg, quindi serve **internet** la prima volta che lo si apre.
