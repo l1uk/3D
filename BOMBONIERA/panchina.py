@@ -22,6 +22,7 @@
 #  Selezione con --params parte=...:
 #    assemblato | fianco | fianco_sx | seduta | schienale | manneken   (pezzi singoli)
 #    piatto_panchina_x1 | piatto_fianchi_x4 (destri) | piatto_fianchi_sx_x4 | piatto_sedute_x8 |
+#    piatto_sedute_x2 (ristampa) |
 #    piatto_schienali_x6 | piatto_manneken                      (piatti di stampa)
 #    test_giunti | test_tenone                                  (provini dei giochi)
 #
@@ -50,6 +51,8 @@ mostra_telefono = False   # solo "assemblato": ingombro del telefono e del cavo,
 frase = "BRUXELLES · 2026"
 h_frase = 4.2             # altezza delle maiuscole (mm): minimo ~4 per l'ugello 0.4
 prof_frase = 0.6          # profondita' dell'incisione (3 strati)
+punto_frase = 1.8         # (4/12) diametro del punto "·" della frase; 0 = quello del font. Il punto del
+                          # font (0,82 x 0,87) e' un foro di 2 linee: Cura ci gira attorno e viene un grumo
 mostra_frase = True
 mostra_waffle = True      # waffle di Bruxelles inciso nella doga alta dello schienale
 waffle_righe, waffle_colonne = 4, 4   # quadrato, 20.4 x 20.4 mm
@@ -500,8 +503,21 @@ def seduta():
         s = s - Pos(sgn * x_manneken - 3 - mp_c, w_fermo_in - t_tenone - mp_c, -1) * \
             Box(6 + 2 * mp_c, t_tenone + 2 * mp_c, sp + 2, align=Align.MIN)
     if mostra_frase:
-        s = s - Pos(0, w_front + doga_s / 2, sp - prof_frase) * testo(frase, h_frase, FontStyle.BOLD, h=1.0)
+        s = s - Pos(0, w_front + doga_s / 2, sp - prof_frase) * frase_incisa()
     return s
+
+
+def frase_incisa():
+    """La frase della seduta, estrusa 1 mm; il punto "·" del font diventa un tondo di punto_frase."""
+    t = testo(frase, h_frase, FontStyle.BOLD, h=1.0)
+    if not punto_frase:
+        return t
+    solidi = list(t.solids())
+    punti = [x for x in solidi if max(x.bounding_box().size.X, x.bounding_box().size.Y) < 1.2]
+    assert len(punti) == 1, f"punto della frase non trovato ({len(punti)} candidati)"
+    c = punti[0].bounding_box().center()
+    tondo = Pos(c.X, c.Y, 0) * Cylinder(punto_frase / 2, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return Compound([x for x in solidi if x is not punti[0]] + [tondo])
 
 
 # =====================================================================
@@ -784,6 +800,8 @@ elif parte == "piatto_fianchi_sx_x4":     # 4 fianchi SINISTRI: lo stesso piatto
                 options={"expect_solids": 4})
 elif parte == "piatto_sedute_x8":
     show_object(griglia("seduta", 2, 4, 102, 44), options={"expect_solids": 8})
+elif parte == "piatto_sedute_x2":           # (4/12) ristampa di 2 sedute
+    show_object(griglia("seduta", 2, 1, 102, 44), options={"expect_solids": 2})
 elif parte == "piatto_schienali_x6":
     show_object(griglia("schienale", 2, 3, 102, 65), options={"expect_solids": 6})
 elif parte == "piatto_manneken":

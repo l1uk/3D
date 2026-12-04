@@ -321,7 +321,25 @@
       "label": "piatto_manneken",
       "status": "success",
       "path": "v53_piatto_manneken/"
+    },
+    {
+      "version": 54,
+      "label": "seduta",
+      "status": "success",
+      "path": "v54_seduta/"
+    },
+    {
+      "version": 55,
+      "label": "piatto_sedute_x2",
+      "status": "success",
+      "path": "v55_piatto_sedute_x2/"
+    },
+    {
+      "version": 56,
+      "label": "piatto_sedute_x8",
+      "status": "success",
+      "path": "v56_piatto_sedute_x8/"
     }
   ],
-  "current": "piatto_manneken"
+  "current": "piatto_sedute_x8"
 }

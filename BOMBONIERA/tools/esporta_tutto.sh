@@ -21,6 +21,7 @@ ELENCO=(
   "piatto_fianchi_x4|piatti|fianchi_dx_x4_ugello04"
   "piatto_fianchi_sx_x4|piatti|fianchi_sx_x4_ugello04"
   "piatto_sedute_x8|piatti|sedute_x8_ugello04"
+  "piatto_sedute_x2|piatti|sedute_x2_ugello04"
   "piatto_schienali_x6|piatti|schienali_x6_ugello04"
   "piatto_manneken|piatti|manneken_x10_coppie_ugello02"
   "test_giunti|test|test_giunti_ugello04"
